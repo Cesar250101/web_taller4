@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Favorites page switch (T059, FR-022a): on Taller4 the native #wrap
+         of the website_sale_wishlist page is replaced by
+         web_taller4.t4_wishlist_page; other websites keep the native page.
+         Guests keep the native session favorites. -->
+    <template id="t4_wishlist_switch" inherit_id="website_sale_wishlist.product_wishlist" name="Taller4 Favoritos (switch)">
+        <xpath expr="//div[@id='wrap']" position="before">
+            <t t-if="website and website._t4_is_taller4()" t-call="web_taller4.t4_wishlist_page"/>
+        </xpath>
+        <xpath expr="//div[@id='wrap']" position="attributes">
+            <attribute name="t-if">not (website and website._t4_is_taller4())</attribute>
+        </xpath>
+    </template>
+
+    <!-- The native ProductWishlist widget drives this page: it needs
+         .oe_website_sale, .wishlist-section, one tr[data-wish-id]
+         [data-product-id] per favorite, .o_wish_rm, .o_wish_add and
+         #b2b_wish. The table is laid out as a card grid in
+         t4_wishlist.scss. -->
+    <template id="t4_wishlist_page" name="Taller4 Mis favoritos">
+        <div id="wrap" class="js_sale t4-shop-wrapper t4-wishlist-page">
+            <div class="oe_structure" id="oe_structure_website_sale_wishlist_product_wishlist_1"/>
+            <div class="t4-container oe_website_sale">
+                <section class="wishlist-section t4-wishlist">
+                    <ol class="t4-breadcrumb">
+                        <li><a href="/">Inicio</a></li>
+                        <li><a href="/my">Mi cuenta</a></li>
+                        <li><span>Mis favoritos</span></li>
+                    </ol>
+                    <h1 class="t4-wishlist-title">Mis favoritos</h1>
+                    <p t-if="request.website.is_public_user()" class="t4-wishlist-note">
+                        Tus favoritos se guardan durante esta visita.
+                        <a href="/web/login?redirect=/shop/wishlist">Inicia sesión</a> para conservarlos en tu cuenta.
+                    </p>
+                    <t t-if="wishes">
+                        <label class="t4-wishlist-keep">
+                            <input type="checkbox" id="b2b_wish" value="1"/>
+                            <span>Mantener en favoritos al agregar al carro</span>
+                        </label>
+                        <table class="t4-wishlist-grid" id="o_comparelist_table">
+                            <tbody>
+                                <t t-foreach="wishes" t-as="wish">
+                                    <t t-set="t4_variant" t-value="wish.product_id"/>
+                                    <t t-set="combination_info" t-value="t4_variant._get_combination_info_variant()"/>
+                                    <t t-set="t4_on_sale" t-value="combination_info['has_discounted_price'] and combination_info['price'] &lt; combination_info['list_price']"/>
+                                    <t t-set="t4_brand" t-value="t4_variant.product_tmpl_id.sudo().marca_id"/>
+                                    <tr class="t4-wish-card" t-att-data-wish-id="wish.id" t-att-data-product-id="t4_variant.id"
+                                        t-att-data-product-tracking-info="json.dumps(request.env['product.template'].get_google_analytics_data(combination_info))">
+                                        <td class="t4-wish-media">
+                                            <a t-att-href="t4_variant.website_url">
+                                                <img t-attf-src="/web/image/product.product/#{t4_variant.id}/image_512" t-att-alt="t4_variant.name" loading="lazy"/>
+                                            </a>
+                                            <span t-if="t4_on_sale" class="t4-badges"><span class="t4-badge t4-badge-sale">-<t t-esc="t4_variant.product_tmpl_id._t4_discount_percent(combination_info['list_price'], combination_info['price'])"/>%</span></span>
+                                        </td>
+                                        <td class="t4-wish-info">
+                                            <p t-if="t4_brand" class="t4-product-cat" t-esc="t4_brand.name"/>
+                                            <a class="t4-product-name" t-att-href="t4_variant.website_url" t-esc="t4_variant.with_context(display_default_code=False).display_name"/>
+                                            <p class="t4-product-price o_wish_price">
+                                                <span t-if="combination_info['prevent_zero_price_sale']" t-field="website.prevent_zero_price_sale_text"/>
+                                                <t t-else="">
+                                                    <span t-attf-class="#{'t4-price-sale' if t4_on_sale else ''}" t-esc="combination_info['price']"
+                                                          t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                                                    <del t-if="t4_on_sale" class="t4-product-price-old" t-esc="combination_info['list_price']"
+                                                         t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                                                </t>
+                                            </p>
+                                        </td>
+                                        <td class="t4-wish-actions">
+                                            <input name="product_id" t-att-value="t4_variant.id" type="hidden"/>
+                                            <a t-if="combination_info['prevent_zero_price_sale']" t-att-href="website.contact_us_button_url" class="t4-btn t4-btn-outline">Contáctanos</a>
+                                            <button t-else="" type="button" class="t4-btn t4-btn-dark o_wish_add">AGREGAR AL CARRO</button>
+                                            <button type="button" class="t4-wish-remove o_wish_rm">Quitar de favoritos</button>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </t>
+                    <div t-else="" class="t4-wishlist-empty">
+                        <p>Aún no tienes favoritos. Toca el corazón de un producto para guardarlo aquí.</p>
+                        <a href="/shop" class="t4-btn t4-btn-dark">Ir a la tienda</a>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </template>
+
+    <!-- "Mis favoritos" in Mi cuenta (portal home), Taller4 only. Always
+         visible: the native counters only reveal entries that have a
+         placeholder count. -->
+    <template id="t4_portal_my_home_favorites" inherit_id="portal.portal_my_home" name="Taller4 Mis favoritos en Mi cuenta">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+            <a t-if="website and website._t4_is_taller4()" href="/shop/wishlist" title="Mis favoritos"
+               class="list-group-item list-group-item-action d-flex align-items-center justify-content-between t4-portal-favorites">
+                Mis favoritos
+            </a>
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Product page switch (US3): on Taller4 the native #wrap of
+         website_sale.product is replaced by web_taller4.t4_product_page;
+         every other website renders the native #wrap unchanged
+         (research.md R1). Both stay inside the native
+         t-cache="pricelist,product": nothing here depends on the URL
+         category, and the visitor-dependent parts use t-nocache. -->
+    <template id="t4_product_switch" inherit_id="website_sale.product" name="Taller4 Página de producto (switch)">
+        <xpath expr="//div[@id='wrap']" position="before">
+            <t t-if="website and website._t4_is_taller4()" t-call="web_taller4.t4_product_page"/>
+        </xpath>
+        <xpath expr="//div[@id='wrap']" position="attributes">
+            <attribute name="t-if">not (website and website._t4_is_taller4())</attribute>
+        </xpath>
+    </template>
+
+    <!-- Taller4 product page (FR-021, FR-022, FR-022a, PDF p. 12).
+         The native variant widgets are kept as they are (sale.variants,
+         .js_product, input.product_id, #add_to_cart, .css_quantity,
+         #product_detail_main, the native image carousel), so the native
+         WebsiteSale JS keeps handling combinations, exclusions, images
+         and the cart. static/src/js/shop/t4_product.js only adds the
+         selected color name, the sale badge refresh and the heart. -->
+    <template id="t4_product_page" name="Taller4 Página de producto">
+        <t t-set="t4_brand" t-value="product.sudo().marca_id"/>
+        <t t-set="t4_on_sale" t-value="combination_info['has_discounted_price'] and not combination_info['compare_list_price'] and combination_info['price'] &lt; combination_info['list_price']"/>
+        <div itemscope="itemscope" itemtype="http://schema.org/Product" id="wrap"
+             class="js_sale o_wsale_product_page t4-shop-wrapper t4-product-page">
+            <div class="oe_structure oe_empty oe_structure_not_nearest" id="oe_structure_website_sale_product_1"/>
+            <section t-attf-class="t4-container t4-pdp oe_website_sale #{'discount' if t4_on_sale else ''}" id="product_detail"
+                     t-att-data-view-track="view_track and '1' or '0'"
+                     t-att-data-product-tracking-info="json.dumps(request.env['product.template'].get_google_analytics_data(combination_info))">
+                <t t-call="web_taller4.t4_product_breadcrumb"/>
+
+                <div class="t4-pdp-main" id="product_detail_main" data-name="Product Page"
+                     t-att-data-image_width="website.product_page_image_width if website.product_page_image_width != 'none' else '50_pc'"
+                     t-att-data-image_layout="website.product_page_image_layout">
+                    <div class="t4-pdp-gallery o_wsale_product_images position-relative">
+                        <t t-call="website_sale.shop_product_images"/>
+                    </div>
+
+                    <div class="t4-pdp-details" id="product_details">
+                        <t t-set="base_url" t-value="website.get_base_url()"/>
+                        <a t-if="t4_brand" class="t4-pdp-brand" t-att-href="'/shop?marca_ids=%s' % t4_brand.id" t-esc="t4_brand.name"/>
+                        <h1 class="t4-pdp-name" itemprop="name" t-field="product.name">Producto</h1>
+                        <span itemprop="url" style="display:none;" t-esc="base_url + product.website_url"/>
+                        <span itemprop="image" style="display:none;" t-esc="base_url + website.image_url(product, 'image_1920')"/>
+
+                        <form t-if="product._is_add_to_cart_possible()" action="/shop/cart/update" method="POST" class="t4-pdp-form">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()" t-nocache="The CSRF token must always be up to date."/>
+                            <div class="js_product js_main_product">
+                                <t t-call="web_taller4.t4_product_price"/>
+                                <p class="t4-pdp-payment">
+                                    <span>Paga con Webpay o Mercado Pago</span>
+                                    <span class="t4-pay-chip t4-pay-webpay">WEBPAY</span>
+                                    <span class="t4-pay-chip t4-pay-mp">MERCADO PAGO</span>
+                                </p>
+
+                                <input type="hidden" class="product_id" name="product_id" t-att-value="product_variant.id"/>
+                                <input type="hidden" class="product_template_id" name="product_template_id" t-att-value="product.id"/>
+                                <input t-if="product.public_categ_ids.ids" type="hidden" class="product_category_id" name="product_category_id" t-att-value="product.public_categ_ids.ids[0]"/>
+                                <input t-if="product.product_tag_ids.ids" type="hidden" class="product_tag_id" name="product_tag_id" t-att-value="product.product_tag_ids.ids[0]"/>
+                                <t t-set="t4_color" t-value="combination.filtered(lambda ptav: ptav.attribute_id.display_type == 'color')[:1] if combination else False"/>
+                                <p t-if="t4_color" class="t4-color-selected">Color: <span class="t4-color-name" t-esc="t4_color.name"/></p>
+                                <div class="t4-pdp-variants">
+                                    <t t-if="combination" t-call="sale.variants">
+                                        <t t-set="ul_class" t-valuef="flex-column"/>
+                                        <t t-set="parent_combination" t-value="None"/>
+                                    </t>
+                                    <t t-else="">
+                                        <ul class="d-none js_add_cart_variants mb-0" t-att-data-attribute_exclusions="{'exclusions: []'}"/>
+                                    </t>
+                                    <a t-if="product._t4_has_size_attribute()" href="/guia-de-tallas" class="t4-size-guide">Guía de tallas</a>
+                                </div>
+                                <p class="css_not_available_msg t4-pdp-unavailable">Esta combinación no está disponible.</p>
+
+                                <div id="o_wsale_cta_wrapper" class="t4-pdp-cta">
+                                    <div t-attf-class="css_quantity t4-qty #{'d-none' if combination_info['prevent_zero_price_sale'] else ''}" contenteditable="false">
+                                        <a href="#" class="js_add_cart_json t4-qty-btn" aria-label="Quitar uno" title="Quitar uno">−</a>
+                                        <input type="text" class="form-control quantity t4-qty-input" data-min="1" name="add_qty" t-att-value="add_qty or 1" aria-label="Cantidad"/>
+                                        <a href="#" class="js_add_cart_json t4-qty-btn" aria-label="Agregar uno" title="Agregar uno">+</a>
+                                    </div>
+                                    <div id="add_to_cart_wrap" t-attf-class="t4-pdp-add #{'d-none' if combination_info['prevent_zero_price_sale'] else ''}">
+                                        <a data-animation-selector=".o_wsale_product_images" role="button" id="add_to_cart"
+                                           class="t4-btn t4-btn-dark js_check_product a-submit" href="#">AGREGAR AL CARRO</a>
+                                    </div>
+                                    <t t-call="web_taller4.t4_product_wish_button"/>
+                                    <div id="product_option_block" class="d-none"/>
+                                </div>
+                                <p class="t4-pdp-wish-feedback" role="status" aria-live="polite"/>
+                                <div class="availability_messages o_not_editable"/>
+                                <div id="contact_us_wrapper" t-attf-class="#{'' if combination_info['prevent_zero_price_sale'] else 'd-none'} t4-pdp-contact">
+                                    <a t-att-href="website.contact_us_button_url" class="t4-btn t4-btn-outline">Contáctanos</a>
+                                </div>
+                            </div>
+                        </form>
+                        <p t-elif="not product.active" class="t4-pdp-unavailable d-block">Este producto ya no está disponible.</p>
+                        <p t-else="" class="t4-pdp-unavailable d-block">Este producto no tiene combinaciones disponibles.</p>
+                        <input id="wsale_user_email" type="hidden" t-att-value="user_email" t-nocache="user_email changes between users"/>
+
+                        <ul class="t4-pdp-services">
+                            <li><strong>Retiro gratis en tienda</strong><span>Retira tu compra sin costo en nuestra tienda.</span></li>
+                            <li><strong>Despacho a todo Chile</strong><span>Costo según comuna, calculado al pagar.</span></li>
+                            <li><strong>Compra 100% segura</strong><span>Tus datos y pagos están protegidos.</span></li>
+                        </ul>
+
+                        <div class="t4-accordions">
+                            <details class="t4-accordion" open="open">
+                                <summary>Descripción</summary>
+                                <div class="t4-accordion-body">
+                                    <p t-if="product.description_sale" t-field="product.description_sale"/>
+                                    <div itemprop="description" t-field="product.website_description" class="t4-pdp-description"/>
+                                </div>
+                            </details>
+                            <details t-if="product._t4_has_materials_care()" class="t4-accordion">
+                                <summary>Materiales y cuidados</summary>
+                                <div class="t4-accordion-body" t-field="product.t4_materials_care"/>
+                            </details>
+                            <details class="t4-accordion">
+                                <summary>Cambios y devoluciones</summary>
+                                <div class="t4-accordion-body">
+                                    <p>Puedes cambiar o devolver tu compra según nuestra política de cambios y devoluciones.</p>
+                                    <a href="/cambios-y-devoluciones">Ver cambios y devoluciones</a>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <t t-call="web_taller4.t4_product_related"/>
+            <div class="oe_structure oe_empty oe_structure_not_nearest" id="oe_structure_website_sale_product_2"/>
+        </div>
+    </template>
+
+    <!-- Breadcrumb from the first public category's parent chain (FR-021);
+         without a category: Inicio / Tienda / product. -->
+    <template id="t4_product_breadcrumb" name="Taller4 Miga de pan de producto">
+        <ol class="t4-breadcrumb t4-product-breadcrumb">
+            <li><a href="/">Inicio</a></li>
+            <t t-set="t4_crumbs" t-value="product._t4_breadcrumb_categories()"/>
+            <li t-if="not t4_crumbs"><a href="/shop">Tienda</a></li>
+            <li t-foreach="t4_crumbs" t-as="t4_crumb">
+                <a t-att-href="'/shop/category/%s' % slug(t4_crumb)" t-field="t4_crumb.name"/>
+            </li>
+            <li><span t-field="product.name"/></li>
+        </ol>
+    </template>
+
+    <!-- Price with the Taller4 sale styling (FR-019): red current price,
+         struck regular price and "-XX%" badge. The native classes
+         (oe_price, oe_default_price, product_price) are kept so the native
+         JS refreshes the prices; t4_product.js refreshes the badge. -->
+    <template id="t4_product_price" name="Taller4 Precio de producto">
+        <div itemprop="offers" itemscope="itemscope" itemtype="http://schema.org/Offer"
+             t-attf-class="product_price t4-pdp-price #{'d-none' if combination_info['prevent_zero_price_sale'] else ''}">
+            <span t-attf-class="oe_price #{'t4-price-sale' if t4_on_sale else ''}" t-esc="combination_info['price']"
+                  t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+            <span itemprop="price" style="display:none;" t-esc="combination_info['price']"/>
+            <span itemprop="priceCurrency" style="display:none;" t-esc="website.currency_id.name"/>
+            <span t-attf-class="oe_default_price t4-product-price-old #{'' if t4_on_sale else 'd-none'}"
+                  t-esc="combination_info['list_price']" itemprop="listPrice"
+                  t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+            <span t-attf-class="t4-badge t4-badge-sale #{'' if t4_on_sale else 'd-none'}">-<t t-esc="product._t4_discount_percent(combination_info['list_price'], combination_info['price']) if t4_on_sale else 0"/>%</span>
+            <del t-if="combination_info['compare_list_price'] and combination_info['compare_list_price'] &gt; combination_info['price']"
+                 class="t4-product-price-old" groups="website_sale.group_product_price_comparison">
+                <span t-esc="combination_info['compare_list_price']"
+                      t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+            </del>
+            <span class="decimal_precision d-none" t-att-data-precision="str(website.currency_id.decimal_places)"/>
+        </div>
+        <div id="product_unavailable" t-attf-class="#{'' if combination_info['prevent_zero_price_sale'] else 'd-none'}">
+            <p class="t4-pdp-unavailable d-block" t-field="website.prevent_zero_price_sale_text"/>
+        </div>
+    </template>
+
+    <!-- Wishlist heart (FR-022a). Favorites depend on the visitor, so the
+         block is rendered outside the page cache. data-t4-wished lists the
+         variants of this product already in the favorites. -->
+    <template id="t4_product_wish_button" name="Taller4 Corazón de favoritos">
+        <t t-nocache="Favorites depend on the visitor and must not be shared.">
+            <t t-set="t4_wished" t-value="request.env['product.wishlist'].current().filtered(lambda wish: wish.product_id.product_tmpl_id.id == product.id).product_id.ids"/>
+            <t t-set="t4_first_variant" t-value="product._get_first_possible_variant_id()"/>
+            <button type="button" class="t4-wish-toggle"
+                    t-att-data-t4-wished="json.dumps(t4_wished)"
+                    t-att-aria-pressed="'true' if t4_first_variant in t4_wished else 'false'"
+                    aria-label="Agregar a favoritos" title="Favoritos">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>
+            </button>
+        </t>
+    </template>
+
+    <!-- "También te puede gustar" from the alternative products. -->
+    <template id="t4_product_related" name="Taller4 También te puede gustar">
+        <t t-set="t4_related" t-value="product._t4_related_products()"/>
+        <section t-if="t4_related" class="t4-pdp-related">
+            <div class="t4-container">
+                <h2 class="t4-pdp-related-title">También te puede gustar</h2>
+                <div class="t4-pdp-related-grid">
+                    <t t-foreach="t4_related" t-as="t4_item">
+                        <t t-set="t4_info" t-value="t4_item._t4_sale_info(website, pricelist)"/>
+                        <t t-set="t4_item_label" t-value="website._t4_product_category_label(t4_item)"/>
+                        <article class="t4-product-card">
+                            <a class="t4-product-media" t-att-href="t4_item.website_url" tabindex="-1">
+                                <img t-att-src="'/web/image/product.template/%s/image_512' % t4_item.id" t-att-alt="t4_item.name" loading="lazy"/>
+                                <span t-if="t4_info['on_sale']" class="t4-badges"><span class="t4-badge t4-badge-sale">-<t t-esc="t4_info['percent']"/>%</span></span>
+                            </a>
+                            <p t-if="t4_item_label" class="t4-product-cat" t-esc="t4_item_label"/>
+                            <a class="t4-product-name" t-att-href="t4_item.website_url" t-esc="t4_item.name"/>
+                            <p class="t4-product-price">
+                                <span t-attf-class="#{'t4-price-sale' if t4_info['on_sale'] else ''}" t-esc="t4_info['price']"
+                                      t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                                <del t-if="t4_info['on_sale']" class="t4-product-price-old" t-esc="t4_info['list_price']"
+                                     t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                            </p>
+                        </article>
+                    </t>
+                </div>
+            </div>
+        </section>
+    </template>
+</odoo>

@@ -3,6 +3,7 @@ from odoo.http import request
 from odoo.osv import expression
 from odoo.addons.http_routing.models.ir_http import slug
 from odoo.addons.website_sale.controllers.main import WebsiteSale
+from odoo.addons.website_sale_wishlist.controllers.main import WebsiteSaleWishlist
 
 from ..models.product_template import t4_normalize
 
@@ -278,3 +279,36 @@ class WebsiteSaleMarca(WebsiteSale):
             with_products = {group['marca_id'][0] for group in groups if group['marca_id']}
             brands = brands.filtered(lambda brand: brand.id in with_products)
         return [(brand.id, brand.name) for brand in brands]
+
+
+class T4WebsiteSaleWishlist(WebsiteSaleWishlist):
+    """Favorites on Taller4 (FR-022a): an empty favorites page instead of
+    the native redirect to /shop, and removal by product for the product
+    page heart. Other websites keep the native behaviour."""
+
+    @http.route()
+    def get_wishlist(self, count=False, **kw):
+        if count or not request.website._t4_is_taller4():
+            return super().get_wishlist(count=count, **kw)
+        wishes = request.env['product.wishlist'].with_context(display_default_code=False).current()
+        return request.render('website_sale_wishlist.product_wishlist', {'wishes': wishes})
+
+    @http.route(['/t4/wishlist/remove'], type='json', auth='public', website=True)
+    def t4_wishlist_remove(self, product_id, **kw):
+        """Remove ``product_id`` (a variant) from the visitor's favorites;
+        guests only reach the favorites of their session."""
+        if not request.website._t4_is_taller4():
+            return False
+        try:
+            product_id = int(product_id)
+        except (TypeError, ValueError):
+            return False
+        wishes = request.env['product.wishlist'].current().filtered(
+            lambda wish: wish.product_id.id == product_id)
+        if request.website.is_public_user():
+            session_ids = request.session.get('wishlist_ids') or []
+            request.session['wishlist_ids'] = [wish_id for wish_id in session_ids if wish_id not in wishes.ids]
+            wishes.sudo().unlink()
+        else:
+            wishes.unlink()
+        return True

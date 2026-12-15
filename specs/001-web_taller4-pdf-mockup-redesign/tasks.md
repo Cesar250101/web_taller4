@@ -234,7 +234,7 @@ description: "Task list for the Taller4 website redesign to the developer mockup
 
 ### Tests for User Story 3
 
-- [ ] T056 [P] [US3] Write the failing HttpCase test `tests/test_http_product.py`:
+- [x] T056 (2026-12-15: 15 tests; RED 1 setUpClass error of 85 before the field existed, then 10 failed + 3 errors of 100 after T057; GREEN 0 failed of 100) [P] [US3] Write the failing HttpCase test `tests/test_http_product.py`:
   - the page of a product in Mujer > Sweaters y polerones contains breadcrumb links to both category levels;
   - a product with no category falls back to Inicio / Tienda;
   - a discounted product shows the badge and the struck-through price;
@@ -242,8 +242,8 @@ description: "Task list for the Taller4 website redesign to the developer mockup
 
 ### Implementation for User Story 3
 
-- [ ] T057 [US3] Add `t4_materials_care` (data-model.md `product.template.t4_materials_care`) to `models/product_template.py`, and show it on the product form in `views/product_template_views.xml` under the eCommerce tab.
-- [ ] T058 [US3] Rebuild `views/shop/t4_product.xml`, inheriting `website_sale.product` and `website_sale.product_price` behind the guard (FR-021/022):
+- [x] T057 (2026-12-15: Odoo 16 has no eCommerce tab, so the field sits next to the native "eCommerce Shop" group of the Sales tab; form test passes) [US3] Add `t4_materials_care` (data-model.md `product.template.t4_materials_care`) to `models/product_template.py`, and show it on the product form in `views/product_template_views.xml` under the eCommerce tab.
+- [x] T058 (2026-12-15: guarded switch replaces the native #wrap on Taller4 only, keeping the native variant widgets; `description_ecommerce` does not exist in Odoo 16, so Descripción shows `description_sale` + `website_description`; the price block is a Taller4 template keeping the native price classes instead of inheriting `website_sale.product_price`; Materiales y cuidados hidden when empty; heart removal via `/t4/wishlist/remove`; product tests green) [US3] Rebuild `views/shop/t4_product.xml`, inheriting `website_sale.product` and `website_sale.product_price` behind the guard (FR-021/022):
   - an automatic breadcrumb from the first public category's parent chain;
   - thumbnail gallery, brand name (hidden when there is none), price with the sale styling, and "Paga con Webpay o Mercado Pago";
   - color swatches showing the selected color name, size buttons and a "Guía de tallas" link to `/guia-de-tallas`;
@@ -251,9 +251,9 @@ description: "Task list for the Taller4 website redesign to the developer mockup
   - the service notes box;
   - accordions for Descripción (`description_ecommerce`), Materiales y cuidados (`t4_materials_care`) and Cambios y devoluciones (link to `/cambios-y-devoluciones`);
   - "También te puede gustar" from `alternative_product_ids`.
-- [ ] T059 [P] [US3] Create `views/shop/t4_wishlist.xml`, which restyles the `website_sale_wishlist` page and makes it reachable from "Mi cuenta" on Taller4 (FR-022a). Guest favorites follow the native session behaviour.
-- [ ] T060 [P] [US3] Add `static/src/scss/shop/t4_product.scss` and `static/src/scss/shop/t4_wishlist.scss`, and register them in `__manifest__.py`.
-- [ ] T061 [US3] Upgrade, run the tests, and run quickstart check 8 against PDF p.12.
+- [x] T059 (2026-12-15: Taller4 favorites page with empty state instead of the native redirect, "Mis favoritos" in the portal home and the side menu; guest and signed-in favorites tests green) [P] [US3] Create `views/shop/t4_wishlist.xml`, which restyles the `website_sale_wishlist` page and makes it reachable from "Mi cuenta" on Taller4 (FR-022a). Guest favorites follow the native session behaviour.
+- [x] T060 (2026-12-15: both files compile standalone with libsass, scoped under `.t4-body`; registered with `static/src/js/shop/t4_product.js`) [P] [US3] Add `static/src/scss/shop/t4_product.scss` and `static/src/scss/shop/t4_wishlist.scss`, and register them in `__manifest__.py`.
+- [ ] T061 (2026-12-15: upgrade to 16.0.2.0.5 and `/web_taller4` tests 0 failed of 100; Node cart test 9/9; browser check 8 pending) [US3] Upgrade, run the tests, and run quickstart check 8 against PDF p.12.
 
 **Checkpoint**: US3 works. Work-unit commit.
 

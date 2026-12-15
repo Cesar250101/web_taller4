@@ -5,6 +5,7 @@ from datetime import timedelta
 
 from odoo import api, fields, models
 from odoo.osv import expression
+from odoo.tools import is_html_empty
 
 _logger = logging.getLogger(__name__)
 
@@ -12,6 +13,8 @@ _logger = logging.getLogger(__name__)
 T4_SALES_DAYS = 90
 # Page size of the Taller4 listings (FR-017).
 T4_SHOP_PPG = 12
+# Attribute names treated as sizes (filters, "Guía de tallas" link).
+T4_SIZE_NAMES = ('talla', 'tallas', 'size')
 
 
 def t4_normalize(text):
@@ -43,6 +46,38 @@ class ProductTemplate(models.Model):
         help='Nombre, marca y categorías en minúsculas y sin tildes, para la '
              'búsqueda tolerante de Taller4.',
     )
+    t4_materials_care = fields.Html(
+        string='Materiales y cuidados',
+        translate=True,
+        help='Sección "Materiales y cuidados" de la página de producto de Taller4.',
+    )
+
+    # ------------------------------------------------------------------
+    # Product page (US3, FR-021/FR-022)
+    # ------------------------------------------------------------------
+
+    def _t4_breadcrumb_categories(self):
+        """Parent chain (root first) of the first public category; empty
+        when the product has no category."""
+        self.ensure_one()
+        return self.public_categ_ids[:1].parents_and_self
+
+    def _t4_has_size_attribute(self):
+        """Whether one of the product's selectable attributes is a size."""
+        self.ensure_one()
+        return any(
+            (line.attribute_id.name or '').strip().lower() in T4_SIZE_NAMES
+            for line in self.valid_product_template_attribute_line_ids
+        )
+
+    def _t4_has_materials_care(self):
+        self.ensure_one()
+        return not is_html_empty(self.t4_materials_care)
+
+    def _t4_related_products(self, limit=4):
+        """Published alternative products ("También te puede gustar")."""
+        self.ensure_one()
+        return self._get_website_alternative_product().filtered('is_published')[:limit]
 
     # ------------------------------------------------------------------
     # Tolerant search (FR-020, research.md R6)

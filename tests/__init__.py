@@ -8,3 +8,4 @@ from . import test_offers
 from . import test_search_text
 from . import test_sales_qty
 from . import test_http_shop
+from . import test_http_product

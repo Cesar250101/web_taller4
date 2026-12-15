@@ -45,6 +45,12 @@
                             <span>Mi cuenta</span>
                         </a>
                     </li>
+                    <li>
+                        <a href="/shop/wishlist" class="t4-side-extra-link t4-side-favorites">
+                            <t t-call="web_taller4.t4_icon"><t t-set="_icon" t-valuef="heart"/></t>
+                            <span>Mis favoritos</span>
+                        </a>
+                    </li>
                 </ul>
             </nav>
         </div>

@@ -1,0 +1,74 @@
+// Favorites page (T059, FR-022a) and the "Mis favoritos" entry of
+// Mi cuenta. The native table is laid out as a card grid. Taller4 only.
+.t4-body {
+    .t4-wishlist-page { padding: 28px 0 64px; }
+    .t4-wishlist {
+        .t4-breadcrumb {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 0;
+            margin: 0 0 20px;
+            list-style: none;
+            font-size: 13px;
+            color: var(--t4-fg-muted);
+            li + li::before { content: '/'; margin-right: 8px; }
+            a { color: inherit; }
+        }
+    }
+    .t4-wishlist-title { margin: 0 0 12px; font-size: clamp(28px, 3vw, 42px); font-weight: 400; }
+    .t4-wishlist-note { margin: 0 0 20px; font-size: 13px; color: var(--t4-fg-muted); a { color: var(--t4-fg); text-decoration: underline; } }
+    .t4-wishlist-keep { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 24px; font-size: 13px; cursor: pointer; }
+
+    .t4-wishlist-grid {
+        width: 100%;
+        border: 0;
+        tbody { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; }
+        tr { display: flex; flex-direction: column; min-width: 0; }
+        td { display: block; padding: 0; border: 0; }
+    }
+    .t4-wish-media {
+        position: relative;
+        aspect-ratio: 4 / 5;
+        overflow: hidden;
+        background: #f5f2ef;
+        img { width: 100%; height: 100%; object-fit: cover; }
+        .t4-badges { position: absolute; top: 12px; left: 12px; }
+        .t4-badge { padding: 4px 8px; font-size: 10px; letter-spacing: .08em; background: var(--t4-graphite); color: white; }
+        .t4-badge-sale { background: var(--t4-red); }
+    }
+    .t4-wish-info {
+        padding-top: 12px !important;
+        .t4-product-cat { margin: 0 0 4px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--t4-fg-muted); }
+        .t4-product-name { display: block; color: var(--t4-fg); font-size: 14px; }
+        .t4-product-price { display: flex; gap: 8px; margin: 6px 0 12px; font-size: 14px; }
+        .t4-price-sale { color: var(--t4-red); }
+        .t4-product-price-old { color: var(--t4-fg-muted); }
+    }
+    .t4-wish-actions {
+        display: grid !important;
+        gap: 8px;
+        margin-top: auto;
+        .t4-btn { width: 100%; justify-content: center; }
+    }
+    .t4-wish-remove {
+        padding: 0;
+        background: none;
+        border: 0;
+        font-size: 12px;
+        text-decoration: underline;
+        color: var(--t4-fg-muted);
+    }
+    .t4-wishlist-empty {
+        display: grid;
+        justify-items: start;
+        gap: 16px;
+        padding: 32px 0;
+        p { margin: 0; color: var(--t4-fg-muted); }
+    }
+    .t4-portal-favorites { font-weight: 500; }
+
+    @media (max-width: 991.98px) {
+        .t4-wishlist-grid tbody { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+    }
+}

@@ -1,6 +1,6 @@
 {
     'name': 'Web Taller4',
-    'version': '16.0.2.0.4',
+    'version': '16.0.2.0.5',
     'summary': 'Sitio web del marketplace chileno Taller4',
     'description': 'Módulo que implementa el sitio web Taller4 con snippets reutilizables y override visual de website_sale.',
     'category': 'Website',
@@ -42,8 +42,11 @@
         'views/pages/devoluciones.xml',
         'views/pages/coleccion_nuevo.xml',
         'views/shop/t4_products.xml',
+        'views/shop/t4_product.xml',
+        'views/shop/t4_wishlist.xml',
         'views/website_sale_templates.xml',
         'views/product_ribbon_views.xml',
+        'views/product_template_views.xml',
         'views/res_config_settings_views.xml',
     ],
     'assets': {
@@ -80,6 +83,8 @@
             # eCommerce override
             'web_taller4/static/src/scss/website_sale.scss',
             'web_taller4/static/src/scss/shop/t4_products.scss',
+            'web_taller4/static/src/scss/shop/t4_product.scss',
+            'web_taller4/static/src/scss/shop/t4_wishlist.scss',
             # JavaScript
             'web_taller4/static/src/js/snippets/s_t4_hero/000.js',
             'web_taller4/static/src/js/snippets/s_t4_new_arrivals/000.js',
@@ -87,6 +92,7 @@
             'web_taller4/static/src/js/t4_header.js',
             'web_taller4/static/src/js/t4_marquee.js',
             'web_taller4/static/src/js/shop/t4_products.js',
+            'web_taller4/static/src/js/shop/t4_product.js',
         ],
     },
     'installable': True,

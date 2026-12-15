@@ -49,6 +49,7 @@
             <t t-elif="_icon == 'chevron-right'"><path d="m9 6 6 6-6 6"/></t>
             <t t-elif="_icon == 'close'"><path d="M6 6l12 12M18 6 6 18"/></t>
             <t t-elif="_icon == 'arrow-right'"><path d="M4 12h16m-6-6 6 6-6 6"/></t>
+            <t t-elif="_icon == 'heart'"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></t>
             <t t-elif="_icon == 'lock'"><rect x="5" y="11" width="14" height="9" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></t>
         </svg>
     </template>
