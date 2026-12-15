@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Black info ribbon below the hero (FR-011). The messages are plain
+         editable HTML; t4_marquee.js makes the track scroll and pause on hover. -->
+    <template id="s_t4_ribbon" name="Taller4 Cinta informativa">
+        <section class="s_t4_ribbon t4-ribbon" data-snippet="s_t4_ribbon">
+            <div class="t4-marquee" aria-label="Información de la tienda">
+                <div class="t4-marquee-track">
+                    <span class="t4-ribbon-item">
+                        <svg class="t4-ribbon-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        COMPRA 100% SEGURA CON WEBPAY Y MERCADO PAGO
+                    </span>
+                    <span class="t4-ribbon-sep" aria-hidden="true">•</span>
+                    <span class="t4-ribbon-item">
+                        <svg class="t4-ribbon-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.4 6.7 19.1l1-5.8-4.2-4.1 5.9-.9z"/></svg>
+                        NUEVAS MARCAS EN TIENDA
+                    </span>
+                    <span class="t4-ribbon-sep" aria-hidden="true">•</span>
+                    <span class="t4-ribbon-item">
+                        <svg class="t4-ribbon-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        RETIRO EN TIENDA: LUIS PASTEUR 6677, VITACURA
+                    </span>
+                    <span class="t4-ribbon-sep" aria-hidden="true">•</span>
+                </div>
+            </div>
+        </section>
+    </template>
+</odoo>

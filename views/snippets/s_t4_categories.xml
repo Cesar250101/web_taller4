@@ -1,43 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- "Explora por categoría": the first 6 top public categories of the
+         website with their image; 6 in a row on desktop, 3x2 on mobile. -->
     <template id="s_t4_categories" name="Taller4 Categorías">
-        <t t-set="t4_cats" t-value="request.env['product.public.category'].sudo().search([('parent_id', '=', False)], order='sequence asc, name asc', limit=6)"/>
-        <section class="s_t4_categories t4-section" data-snippet="s_t4_categories">
-            <div class="t4-section-head">
-                <div>
-                    <div class="t4-section-eyebrow">Compra por categoría</div>
-                    <h2 class="t4-section-title">Encuentra lo que <em>buscas</em></h2>
+        <t t-set="t4_cats" t-value="[top for top, _children in website._t4_category_tree()][:6]"/>
+        <section class="s_t4_categories t4-home-section t4-bg-offwhite" data-snippet="s_t4_categories">
+            <div class="t4-container">
+                <div class="t4-home-head">
+                    <div>
+                        <p class="t4-eyebrow">CATEGORÍAS</p>
+                        <h2 class="t4-home-title">Explora por categoría</h2>
+                    </div>
+                    <a class="t4-link-underline" href="/shop">VER TODAS <span class="t4-arrow">→</span></a>
                 </div>
-                <a class="t4-section-link" href="/shop">
-                    Ver todas
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="m9 6 6 6-6 6"/>
-                    </svg>
-                </a>
-            </div>
-            <div class="t4-cats">
-                <t t-foreach="t4_cats" t-as="cat">
-                    <t t-set="cat_count" t-value="request.env['product.template'].sudo().search_count([('public_categ_ids', 'child_of', cat.id), ('website_published', '=', True)])"/>
-                    <a class="t4-cat" t-att-href="'/shop/category/%s' % cat.id">
-                        <div class="t4-cat-img">
-                            <img t-att-src="'/web/image/product.public.category/%s/image_1024' % cat.id"
+                <div class="t4-cat-grid">
+                    <a t-foreach="t4_cats" t-as="cat" class="t4-cat-tile"
+                       t-att-href="'/shop/category/%s' % slug(cat)">
+                        <span class="t4-cat-img">
+                            <img t-att-src="'/web/image/product.public.category/%s/image_512' % cat.id"
                                  t-att-alt="cat.name" loading="lazy"/>
-                        </div>
-                        <div class="t4-cat-label">
-                            <div>
-                                <span t-esc="cat.name"/>
-                                <div class="t4-cat-count">
-                                    <t t-esc="cat_count"/> productos
-                                </div>
-                            </div>
-                            <span class="t4-cat-arrow">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="m9 6 6 6-6 6"/>
-                                </svg>
-                            </span>
-                        </div>
+                        </span>
+                        <span class="t4-cat-label"><t t-esc="cat.name"/> <span class="t4-arrow">→</span></span>
                     </a>
-                </t>
+                </div>
             </div>
         </section>
     </template>

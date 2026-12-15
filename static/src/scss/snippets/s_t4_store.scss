@@ -1,0 +1,21 @@
+// ============================================================
+// "Nuestra tienda" (PDF p.6): photo left, rose panel right with address
+// and opening hours. Layout from .t4-split. Scoped to .t4-body.
+// ============================================================
+.t4-body .s_t4_store {
+    .t4-store-info {
+        list-style: none;
+        padding: 0;
+        margin: 8px 0 28px;
+
+        li {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+            font: var(--t4-fw-light) var(--t4-fs-15) / 1.6 var(--t4-font-sans);
+            color: var(--t4-graphite);
+        }
+
+        svg { width: 18px; height: 18px; flex: none; margin-top: 3px; }
+    }
+}

@@ -91,7 +91,7 @@ description: "Task list for the Taller4 website redesign to the developer mockup
 - [x] T015 (done 2026-12-15, W2a: RED 11/23 failing, GREEN 24/24 on `taller4`) [P] [US1] Write the failing test `tests/test_brands.py`:
   - `website._t4_brands_rotated()` returns only active brands that have a logo, keeps their relative alphabetical order, and puts a different brand first across seeded random offsets;
   - `_t4_brands_rotated(category)` returns only brands with published products under that top category (research.md R3).
-- [ ] T016 (partial 2026-12-15, W2a: `/t4/marca/<id>/logo` part written and green, plus the US1 layout checks in `TestHttpLayout`; the `/taller4` sections part is pending for W2b) [P] [US1] Write the failing HttpCase test `tests/test_http_pages.py`:
+- [x] T016 (W2a: logo route + layout checks; done 2026-12-15, W2b: RED 11/35 failing, GREEN 35/35 on `taller4` for the `/taller4` sections part, `TestHttpHome`) [P] [US1] Write the failing HttpCase test `tests/test_http_pages.py`:
   - `/taller4` returns 200 on Taller4 and contains `s_t4_hero`, `s_t4_ribbon`, `s_t4_new_arrivals`, `s_t4_categories`, `s_t4_shop_look`, `s_t4_brands`, `s_t4_about`, `s_t4_store`, `s_t4_join_banner` and `s_t4_instagram` in that order, with no text "despacho gratis";
   - `/t4/marca/<id>/logo` returns an image for an active brand and 404 for an inactive one.
 
@@ -120,30 +120,30 @@ description: "Task list for the Taller4 website redesign to the developer mockup
 - [x] T025 (done 2026-12-15, W2a: widget and SCSS ready; first consumer is the ribbon/brands snippets of W2b; assets compile, not browser-tested) [P] [US1] Create `static/src/js/t4_marquee.js` (publicWidget for `.t4-marquee`):
   - continuous scroll by duplicating the track, paused on hover;
   - no animation when `prefers-reduced-motion` is set (spec edge case).
-- [ ] T026 [P] [US1] Restyle the 3-slide `views/snippets/s_t4_hero.xml` as on PDF p.3 (FR-010):
+- [x] T026 (done 2026-12-15, W2b: RED 11/35 failing, GREEN 35/35 on `taller4`) [P] [US1] Restyle the 3-slide `views/snippets/s_t4_hero.xml` as on PDF p.3 (FR-010):
   - text block with "VER LO NUEVO" and "VER CATEGORÍAS";
   - image collage, arrows and dots;
   - update `static/src/js/snippets/s_t4_hero/000.js` to hide dots and arrows and skip autoplay when only 1 slide exists.
-- [ ] T027 [P] [US1] Create the snippet `views/snippets/s_t4_ribbon.xml`: a black, editor-editable info ribbon using `.t4-marquee` (FR-011). Default messages: compra 100% segura con Webpay y Mercado Pago, nuevas marcas en tienda, retiro en tienda Luis Pasteur 6677.
-- [ ] T028 [P] [US1] Create the snippet `views/snippets/s_t4_new_arrivals.xml`, which replaces `s_t4_top_sellers`:
+- [x] T027 (done 2026-12-15, W2b: RED 11/35 failing, GREEN 35/35 on `taller4`) [P] [US1] Create the snippet `views/snippets/s_t4_ribbon.xml`: a black, editor-editable info ribbon using `.t4-marquee` (FR-011). Default messages: compra 100% segura con Webpay y Mercado Pago, nuevas marcas en tienda, retiro en tienda Luis Pasteur 6677.
+- [x] T028 (done 2026-12-15, W2b: RED 11/35 failing, GREEN 35/35 on `taller4`) [P] [US1] Create the snippet `views/snippets/s_t4_new_arrivals.xml`, which replaces `s_t4_top_sellers`:
   - the 4 latest published products with a ribbon of `tipo='nuevo'`, a "NUEVO" badge, a quick-add button, the category label and the real price;
   - a "VER TODO LO NUEVO" link to `/coleccion/nuevo` (FR-012);
   - horizontal scroll on mobile.
-- [ ] T029 [P] [US1] Restyle `views/snippets/s_t4_categories.xml` as "Explora por categoría": 6 top categories with their images, a "VER TODAS" link, and a 3×2 grid on mobile.
-- [ ] T030 [P] [US1] Create the snippet `views/snippets/s_t4_shop_look.xml`, which replaces `s_t4_mid_banner`: an image beside a Warm Gray panel with "SHOP THE LOOK", the title "Combina marcas, *arma tu estilo*" and a "VER LOOKS" button whose link can be edited.
-- [ ] T031 [US1] Rebuild `views/snippets/s_t4_brands.xml` as "Nuestras marcas" on a Warm Gray 2C background (FR-013):
+- [x] T029 (done 2026-12-15, W2b: RED 11/35 failing, GREEN 35/35 on `taller4`) [P] [US1] Restyle `views/snippets/s_t4_categories.xml` as "Explora por categoría": 6 top categories with their images, a "VER TODAS" link, and a 3×2 grid on mobile.
+- [x] T030 (done 2026-12-15, W2b: RED 11/35 failing, GREEN 35/35 on `taller4`) [P] [US1] Create the snippet `views/snippets/s_t4_shop_look.xml`, which replaces `s_t4_mid_banner`: an image beside a Warm Gray panel with "SHOP THE LOOK", the title "Combina marcas, *arma tu estilo*" and a "VER LOOKS" button whose link can be edited.
+- [x] T031 (done 2026-12-15, W2b: RED 11/35 failing, GREEN 35/35 on `taller4`) [US1] Rebuild `views/snippets/s_t4_brands.xml` as "Nuestras marcas" on a Warm Gray 2C background (FR-013):
   - logos from `website._t4_brands_rotated()` through `/t4/marca/<id>/logo`, inside `.t4-marquee`;
   - a text tile for brands without a logo;
   - a "VER TODAS LAS MARCAS" link to `/marcas`.
-- [ ] T032 [P] [US1] Create the snippet `views/snippets/s_t4_about.xml`, which replaces `s_t4_spotlight`: "Más que una tienda colectiva" with an image, two paragraphs and a "CONOCE NUESTRA HISTORIA" link to `/contacto`.
-- [ ] T033 [P] [US1] Create the snippet `views/snippets/s_t4_store.xml` ("Nuestra tienda"): store photo, the text "Hay cosas que no caben en una foto", address, opening hours and a "CÓMO LLEGAR" link.
-- [ ] T034 [P] [US1] Create the snippet `views/snippets/s_t4_join_banner.xml` ("¿Tienes una marca? Sé parte de Taller 4") with a "QUIERO ESTAR EN TALLER 4" button linking to `/se-parte`.
-- [ ] T035 [P] [US1] Restyle `views/snippets/s_t4_instagram.xml` with "SÍGUENOS", "@taller4.cl" and a 6-image strip.
-- [ ] T036 [US1] Register the snippets in the "Taller4" panel of `views/snippets/snippets.xml`, using `static/src/img/thumb_*.svg` for the new ones. Remove `s_t4_value`, `s_t4_top_sellers`, `s_t4_newsletter`, `s_t4_mid_banner` and `s_t4_spotlight` (their XML, SCSS and thumbnails) and remove them from `__manifest__.py` (contracts/routes.md, editor contract).
-- [ ] T037 [US1] Rebuild `views/pages/home.xml` (`/taller4`) with the sections in the order of FR-009 and no "free shipping" text (FR-014). This makes T016 pass.
+- [x] T032 (done 2026-12-15, W2b: RED 11/35 failing, GREEN 35/35 on `taller4`) [P] [US1] Create the snippet `views/snippets/s_t4_about.xml`, which replaces `s_t4_spotlight`: "Más que una tienda colectiva" with an image, two paragraphs and a "CONOCE NUESTRA HISTORIA" link to `/contacto`.
+- [x] T033 (done 2026-12-15, W2b: RED 11/35 failing, GREEN 35/35 on `taller4`) [P] [US1] Create the snippet `views/snippets/s_t4_store.xml` ("Nuestra tienda"): store photo, the text "Hay cosas que no caben en una foto", address, opening hours and a "CÓMO LLEGAR" link.
+- [x] T034 (done 2026-12-15, W2b: RED 11/35 failing, GREEN 35/35 on `taller4`) [P] [US1] Create the snippet `views/snippets/s_t4_join_banner.xml` ("¿Tienes una marca? Sé parte de Taller 4") with a "QUIERO ESTAR EN TALLER 4" button linking to `/se-parte`.
+- [x] T035 (done 2026-12-15, W2b: RED 11/35 failing, GREEN 35/35 on `taller4`) [P] [US1] Restyle `views/snippets/s_t4_instagram.xml` with "SÍGUENOS", "@taller4.cl" and a 6-image strip.
+- [x] T036 (done 2026-12-15, W2b: RED 11/35 failing, GREEN 35/35 on `taller4`) [US1] Register the snippets in the "Taller4" panel of `views/snippets/snippets.xml`, using `static/src/img/thumb_*.svg` for the new ones. Remove `s_t4_value`, `s_t4_top_sellers`, `s_t4_newsletter`, `s_t4_mid_banner` and `s_t4_spotlight` (their XML, SCSS and thumbnails) and remove them from `__manifest__.py` (contracts/routes.md, editor contract).
+- [x] T037 (done 2026-12-15, W2b: RED 11/35 failing, GREEN 35/35 on `taller4`) [US1] Rebuild `views/pages/home.xml` (`/taller4`) with the sections in the order of FR-009 and no "free shipping" text (FR-014). This makes T016 pass.
 - [x] T038 (done 2026-12-15, W2a: RED 11/23 failing, GREEN 24/24 on `taller4`) [P] [US1] Add the SCSS for the header, side menu, mega-menu, footer and cookie bar under `static/src/scss/layout/` (desktop and 375 px), and register it in `__manifest__.py`.
-- [ ] T039 [P] [US1] Add one SCSS file per new or restyled snippet under `static/src/scss/snippets/s_t4_*.scss`, matching PDF pp. 3–7 and the mobile layout on p.25, and register them in `__manifest__.py`.
-- [ ] T040 [US1] Extend `migrations/16.0.2.0.0/post-migrate.py`:
+- [x] T039 (done 2026-12-15, W2b: RED 11/35 failing, GREEN 35/35 on `taller4`) [P] [US1] Add one SCSS file per new or restyled snippet under `static/src/scss/snippets/s_t4_*.scss`, matching PDF pp. 3–7 and the mobile layout on p.25, and register them in `__manifest__.py`.
+- [x] T040 (done 2026-12-15, W2b: RED 11/35 failing, GREEN 35/35 on `taller4`; version bumped to 16.0.2.0.1, steps in `migrations/16.0.2.0.1/post-migrate.py` calling `website._t4_upgrade_home()`, tested by `tests/test_migration.py`) [US1] Extend `migrations/16.0.2.0.0/post-migrate.py`:
   - set Taller4 `cookies_bar = True`;
   - rebuild the Taller4 top menu: LO NUEVO, CATEGORÍAS, MARCAS, OFERTAS, SÉ PARTE;
   - back up into an `ir.attachment` the HTML of each copy of a module page view that was edited in the website editor for the Taller4 website (keys `web_taller4.*`), then delete those copies (research.md R12).
@@ -151,13 +151,16 @@ description: "Task list for the Taller4 website redesign to the developer mockup
   - The step must be idempotent: a second run creates no duplicates.
   - Log every view and website it touches.
   - This makes the dependency part of T006 pass.
-- [ ] T041 [US1] Upgrade the module on the test database, run the tests, and review `/taller4` at 1440 px and 375 px against PDF pp. 3–9 and 25 (quickstart checks 1–4). Record the results.
-- [ ] T041a [US1] Verify the migration on the test database. Before upgrading, edit and save `/taller4` in the website editor so that a copy for the Taller4 website exists. After `-u web_taller4`, check that:
+- [ ] T041 (partial 2026-12-15, W2b: upgrade + tests GREEN 35/35 and HTML checks of `/taller4` done; the visual review at 1440 px / 375 px against the PDF is pending, no browser used) [US1] Upgrade the module on the test database, run the tests, and review `/taller4` at 1440 px and 375 px against PDF pp. 3–9 and 25 (quickstart checks 1–4). Record the results.
+- [x] T041a [US1] (done 2026-12-15, W2b: before = 1 editor copy `web_taller4.s_t4_hero` (view 2506, website 2), no backups, cookie bar off; after `-u` to 16.0.2.0.1 = attachment `web_taller4_backup_web_taller4.s_t4_hero_w2_v2506.xml` (res website 2, 2498 bytes), 0 `web_taller4.*` copies, `/taller4` sections test green, wishlist copies still inactive on websites 1 and 3 (13 each), cookie bar on, top menu = LO NUEVO/CATEGORÍAS/MARCAS/OFERTAS/SÉ PARTE; second `_t4_upgrade_home()` run returned all zero/False) Verify the migration on the test database. Before upgrading, edit and save `/taller4` in the website editor so that a copy for the Taller4 website exists. After `-u web_taller4`, check that:
   1. an `ir.attachment` holds the backed-up HTML;
   2. `/taller4` shows the new design;
   3. the "Other" website has the dependency views inactive;
   4. running the migration again changes nothing.
   - Record the observed results.
+- [ ] T041b [US1] (added after W2b; reason: once the Home is saved in the website editor, the QWeb inside `s_t4_new_arrivals` and `s_t4_brands` is stored as static HTML, so brands stop rotating and "Lo nuevo" stops updating. This breaks FR-012/FR-013/SC-005.)
+  - Make both sections load their content at view time: a small JSON route (e.g. `/t4/snippet/new_arrivals`, `/t4/snippet/brands`, Taller4 only) plus a publicWidget that fills the snippet body on start, in the same way as Odoo's dynamic snippets. The saved HTML then keeps only an empty shell.
+  - Add a test that saves the Home arch with static content in those sections and checks that the JSON routes return rotated and current data.
 
 **Checkpoint**: US1 works on its own. Work-unit commit.
 

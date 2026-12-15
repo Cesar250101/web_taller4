@@ -1,30 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <template id="s_t4_instagram" name="Taller4 Instagram Feed">
-        <section class="s_t4_instagram t4-section" data-snippet="s_t4_instagram">
-            <div class="t4-section-head centered">
-                <div class="t4-section-eyebrow">@taller4chile</div>
-                <h2 class="t4-section-title">Síguenos en <em>Instagram</em></h2>
+    <!-- "Síguenos": Instagram handle and a full-bleed strip of 6 images. -->
+    <template id="s_t4_instagram" name="Taller4 Instagram">
+        <section class="s_t4_instagram t4-home-section" data-snippet="s_t4_instagram">
+            <div class="t4-container t4-home-head t4-home-head-centered">
+                <p class="t4-eyebrow">SÍGUENOS</p>
+                <a class="t4-ig-handle" href="https://www.instagram.com/taller4.cl/" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                    <span>@taller4.cl</span>
+                </a>
             </div>
-            <div class="t4-ig-grid">
-                <a href="https://instagram.com/taller4chile" class="t4-ig-cell"
-                   style="background-image: url('/web_taller4/static/src/img/ig-1.jpg');"
-                   aria-label="Foto Instagram 1" target="_blank" rel="noopener"/>
-                <a href="https://instagram.com/taller4chile" class="t4-ig-cell"
-                   style="background-image: url('/web_taller4/static/src/img/ig-2.jpg');"
-                   aria-label="Foto Instagram 2" target="_blank" rel="noopener"/>
-                <a href="https://instagram.com/taller4chile" class="t4-ig-cell"
-                   style="background-image: url('/web_taller4/static/src/img/ig-3.jpg');"
-                   aria-label="Foto Instagram 3" target="_blank" rel="noopener"/>
-                <a href="https://instagram.com/taller4chile" class="t4-ig-cell"
-                   style="background-image: url('/web_taller4/static/src/img/ig-4.jpg');"
-                   aria-label="Foto Instagram 4" target="_blank" rel="noopener"/>
-                <a href="https://instagram.com/taller4chile" class="t4-ig-cell"
-                   style="background-image: url('/web_taller4/static/src/img/ig-5.jpg');"
-                   aria-label="Foto Instagram 5" target="_blank" rel="noopener"/>
-                <a href="https://instagram.com/taller4chile" class="t4-ig-cell"
-                   style="background-image: url('/web_taller4/static/src/img/ig-6.jpg');"
-                   aria-label="Foto Instagram 6" target="_blank" rel="noopener"/>
+            <div class="t4-ig-strip">
+                <a href="https://www.instagram.com/taller4.cl/" target="_blank" rel="noopener" class="t4-ig-cell"><img src="/web_taller4/static/src/img/ig-1.jpg" alt="Instagram Taller 4, foto 1" loading="lazy"/></a>
+                <a href="https://www.instagram.com/taller4.cl/" target="_blank" rel="noopener" class="t4-ig-cell"><img src="/web_taller4/static/src/img/ig-2.jpg" alt="Instagram Taller 4, foto 2" loading="lazy"/></a>
+                <a href="https://www.instagram.com/taller4.cl/" target="_blank" rel="noopener" class="t4-ig-cell"><img src="/web_taller4/static/src/img/ig-3.jpg" alt="Instagram Taller 4, foto 3" loading="lazy"/></a>
+                <a href="https://www.instagram.com/taller4.cl/" target="_blank" rel="noopener" class="t4-ig-cell"><img src="/web_taller4/static/src/img/ig-4.jpg" alt="Instagram Taller 4, foto 4" loading="lazy"/></a>
+                <a href="https://www.instagram.com/taller4.cl/" target="_blank" rel="noopener" class="t4-ig-cell"><img src="/web_taller4/static/src/img/ig-5.jpg" alt="Instagram Taller 4, foto 5" loading="lazy"/></a>
+                <a href="https://www.instagram.com/taller4.cl/" target="_blank" rel="noopener" class="t4-ig-cell"><img src="/web_taller4/static/src/img/ig-6.jpg" alt="Instagram Taller 4, foto 6" loading="lazy"/></a>
             </div>
         </section>
     </template>

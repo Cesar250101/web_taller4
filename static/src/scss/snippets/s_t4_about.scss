@@ -1,0 +1,25 @@
+// ============================================================
+// "Nosotros" (PDF p.6): image left, text right. Scoped to .t4-body.
+// ============================================================
+.t4-body .s_t4_about {
+    .t4-about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(32px, 6vw, 96px);
+        align-items: center;
+    }
+
+    .t4-about-media img {
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        display: block;
+    }
+
+    .t4-link-underline { display: inline-block; margin-top: 12px; }
+
+    @media (max-width: 820px) {
+        .t4-about-grid { grid-template-columns: 1fr; }
+        .t4-about-media img { aspect-ratio: 4 / 3; }
+    }
+}

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- "Lo nuevo" (FR-012): the 4 latest published products with a ribbon of
+         type "nuevo", with their real website price. Replaces s_t4_top_sellers. -->
+    <template id="s_t4_new_arrivals" name="Taller4 Lo nuevo">
+        <t t-set="t4_products" t-value="website._t4_new_arrivals(4)"/>
+        <t t-set="t4_pricelist" t-value="website.get_current_pricelist()"/>
+        <section class="s_t4_new_arrivals t4-home-section" data-snippet="s_t4_new_arrivals">
+            <div class="t4-container">
+                <div class="t4-home-head">
+                    <div>
+                        <p class="t4-eyebrow">RECIÉN LLEGADO</p>
+                        <h2 class="t4-home-title">Lo nuevo</h2>
+                    </div>
+                    <a class="t4-link-underline" href="/coleccion/nuevo">VER TODO LO NUEVO <span class="t4-arrow">→</span></a>
+                </div>
+                <div t-if="t4_products" class="t4-product-row">
+                    <t t-foreach="t4_products" t-as="product">
+                        <t t-set="t4_info" t-value="product._get_combination_info(only_template=True, add_qty=1, pricelist=t4_pricelist)"/>
+                        <t t-set="t4_categ_label" t-value="website._t4_product_category_label(product)"/>
+                        <article class="t4-product-card">
+                            <div class="t4-product-media">
+                                <a t-att-href="product.website_url" tabindex="-1">
+                                    <img t-att-src="'/web/image/product.template/%s/image_512' % product.id"
+                                         t-att-alt="product.name" loading="lazy"/>
+                                </a>
+                                <span class="t4-badge">NUEVO</span>
+                                <button t-if="product.product_variant_count == 1" type="button"
+                                        class="t4-quick-add" t-att-data-product-id="product.product_variant_id.id"
+                                        aria-label="Agregar al carro">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg>
+                                </button>
+                                <a t-else="" class="t4-quick-add" t-att-href="product.website_url"
+                                   aria-label="Elegir opciones">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg>
+                                </a>
+                            </div>
+                            <p t-if="t4_categ_label" class="t4-product-cat" t-esc="t4_categ_label"/>
+                            <a class="t4-product-name" t-att-href="product.website_url" t-esc="product.name"/>
+                            <p class="t4-product-price">
+                                <span t-esc="t4_info['price']"
+                                      t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                                <del t-if="t4_info['has_discounted_price']" class="t4-product-price-old"
+                                     t-esc="t4_info['list_price']"
+                                     t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                            </p>
+                        </article>
+                    </t>
+                </div>
+                <p t-else="" class="t4-home-empty">Pronto tendremos novedades en la tienda.</p>
+            </div>
+        </section>
+    </template>
+</odoo>

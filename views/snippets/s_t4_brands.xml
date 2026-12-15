@@ -1,33 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- "Nuestras marcas" (FR-013): Warm Gray band with a moving strip of
+         brand tiles, rotated on each render (research.md R3). Brands without
+         a logo get a text tile. Logos come from /t4/marca/<id>/logo. -->
     <template id="s_t4_brands" name="Taller4 Marcas">
-        <t t-set="t4_marcas" t-value="request.env['method_minori.marcas'].sudo().search([('active', '=', True), ('marca_imagen', '!=', False)], order='name asc', limit=8)"/>
-        <section class="s_t4_brands t4-brands" data-snippet="s_t4_brands">
-            <div class="t4-brands-inner">
-                <div class="t4-section-head centered">
-                    <div class="t4-section-eyebrow">Nuestras Marcas</div>
-                    <h2 class="t4-section-title">Diseño chileno, en <em>buena compañía</em></h2>
+        <t t-set="t4_brands" t-value="website._t4_brands_rotated(require_logo=False)"/>
+        <section class="s_t4_brands t4-home-section t4-bg-warm-gray" data-snippet="s_t4_brands">
+            <div class="t4-container">
+                <div class="t4-home-head t4-home-head-centered">
+                    <p class="t4-eyebrow">NUESTRAS MARCAS</p>
+                    <h2 class="t4-home-title">Más de 30 marcas <em>en un solo lugar</em></h2>
                 </div>
-                <div class="t4-brand-grid">
-                    <a t-foreach="t4_marcas" t-as="marca"
-                       class="t4-brand-cell"
-                       t-att-href="'/shop?marca_id=%s' % marca.id"
-                       t-att-aria-label="marca.name">
-                        <img class="t4-brand-img"
-                             t-att-src="'/web/image/method_minori.marcas/%s/marca_imagen' % marca.id"
-                             t-att-alt="marca.name"
-                             loading="lazy"/>
-                        <span class="t4-brand-name" t-esc="marca.name"/>
+            </div>
+            <div t-if="t4_brands" class="t4-marquee t4-brand-strip">
+                <div class="t4-marquee-track">
+                    <a t-foreach="t4_brands" t-as="brand" class="t4-brand-tile"
+                       t-att-href="'/shop?marca_id=%s' % brand.id" t-att-title="brand.name">
+                        <img t-if="brand.with_context(bin_size=True).marca_imagen"
+                             t-att-src="'/t4/marca/%s/logo' % brand.id"
+                             t-att-alt="brand.name" loading="lazy"/>
+                        <span t-else="" class="t4-brand-tile-text" t-esc="brand.name"/>
                     </a>
                 </div>
-                <div t-if="t4_marcas" class="t4-brands-cta">
-                    <a class="t4-section-link" href="/marcas">
-                        Ver todas las marcas
-                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="m9 6 6 6-6 6"/>
-                        </svg>
-                    </a>
-                </div>
+            </div>
+            <div class="t4-container t4-home-cta">
+                <a href="/marcas" class="t4-btn t4-btn-outline">VER TODAS LAS MARCAS <span class="t4-arrow">→</span></a>
             </div>
         </section>
     </template>

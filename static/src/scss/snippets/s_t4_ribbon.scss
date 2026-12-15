@@ -1,0 +1,24 @@
+// ============================================================
+// Black info ribbon (FR-011): white uppercase letter-spaced text,
+// moved by .t4-marquee. Scoped to .t4-body.
+// ============================================================
+.t4-body .s_t4_ribbon.t4-ribbon {
+    background: #000;
+    color: #fff;
+    padding: 14px 0;
+
+    .t4-marquee { --t4-marquee-gap: 28px; --t4-marquee-duration: 35s; }
+
+    .t4-ribbon-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        white-space: nowrap;
+        font: var(--t4-fw-regular) var(--t4-fs-12) / 1 var(--t4-font-sans);
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+    }
+
+    .t4-ribbon-ic { width: 16px; height: 16px; flex: none; }
+    .t4-ribbon-sep { opacity: 0.7; }
+}

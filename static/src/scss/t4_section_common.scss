@@ -69,3 +69,152 @@
 
     &:hover { color: var(--t4-accent); border-color: var(--t4-accent); gap: 12px; }
 }
+
+// ============================================================
+// Home section helpers (PDF pp. 3-7, mobile p.25), scoped to .t4-body.
+// ============================================================
+.t4-body {
+    --t4-offwhite: #FAF6F3;
+
+    .t4-container {
+        max-width: var(--t4-page-max);
+        margin: 0 auto;
+        padding: 0 var(--t4-page-pad);
+    }
+
+    .t4-home-section { padding: clamp(48px, 6vw, 88px) 0; }
+
+    .t4-bg-offwhite { background: var(--t4-offwhite); }
+    .t4-bg-warm-gray { background: var(--t4-warm-gray); }
+    .t4-bg-rose { background: var(--t4-rose); }
+    .t4-bg-moon-rock { background: var(--t4-moon-rock); color: #fff; }
+
+    .t4-eyebrow {
+        font: var(--t4-fw-medium) var(--t4-fs-12) / 1.4 var(--t4-font-sans);
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--t4-fg-muted);
+        margin: 0 0 12px;
+    }
+
+    .t4-home-title {
+        font: var(--t4-fw-regular) clamp(28px, 3.2vw, 44px) / 1.15 var(--t4-font-sans);
+        color: var(--t4-fg-strong);
+        margin: 0 0 16px;
+
+        em {
+            font-family: var(--t4-font-accent);
+            font-style: italic;
+            font-weight: var(--t4-fw-regular);
+        }
+    }
+
+    .t4-home-text {
+        font: var(--t4-fw-light) var(--t4-fs-16) / 1.7 var(--t4-font-sans);
+        color: var(--t4-fg);
+        margin: 0 0 16px;
+        max-width: 52ch;
+    }
+
+    .t4-home-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 32px;
+
+        .t4-home-title { margin: 0; }
+    }
+
+    .t4-home-head-centered {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .t4-home-cta { text-align: center; margin-top: 40px; }
+    .t4-home-empty { color: var(--t4-fg-muted); margin: 0; }
+
+    .t4-link-underline {
+        font: var(--t4-fw-medium) var(--t4-fs-13) / 1 var(--t4-font-sans);
+        letter-spacing: var(--t4-ls-caps);
+        text-transform: uppercase;
+        color: var(--t4-fg-strong);
+        text-decoration: underline;
+        text-underline-offset: 6px;
+        white-space: nowrap;
+
+        &:hover { color: var(--t4-moon-rock); }
+    }
+
+    .t4-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 15px 28px;
+        border: 1px solid var(--t4-graphite);
+        border-radius: var(--t4-radius-0);
+        font: var(--t4-fw-medium) var(--t4-fs-13) / 1 var(--t4-font-sans);
+        letter-spacing: var(--t4-ls-caps);
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: background-color 0.15s, color 0.15s;
+    }
+
+    .t4-btn-dark {
+        background: var(--t4-graphite);
+        color: #fff;
+
+        &:hover { background: #000; color: #fff; }
+    }
+
+    .t4-btn-outline {
+        background: transparent;
+        color: var(--t4-graphite);
+
+        &:hover { background: var(--t4-graphite); color: #fff; }
+    }
+
+    .t4-btn-light {
+        background: #fff;
+        border-color: #fff;
+        color: var(--t4-graphite);
+
+        &:hover { background: transparent; color: #fff; }
+    }
+
+    .t4-btn-block { display: flex; width: 100%; }
+
+    // Image beside a colored panel (Shop the look, Nuestra tienda).
+    .t4-split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        min-height: 520px;
+    }
+
+    .t4-split-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .t4-split-panel {
+        display: flex;
+        align-items: center;
+        padding: clamp(40px, 6vw, 96px);
+    }
+
+    .t4-split-content { max-width: 480px; }
+
+    @media (max-width: 820px) {
+        .t4-home-head:not(.t4-home-head-centered) {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .t4-split { grid-template-columns: 1fr; min-height: 0; }
+        .t4-split-media img { aspect-ratio: 4 / 3; height: auto; }
+    }
+}

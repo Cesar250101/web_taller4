@@ -4,8 +4,17 @@ import publicWidget from "@web/legacy/js/public/public_widget";
 
 const AUTOPLAY_INTERVAL = 6000;
 
+/**
+ * Taller4 hero carousel (FR-010). Autoplay, arrows and dots.
+ *
+ * Edge cases (spec): dots without a matching slide are hidden; with a single
+ * slide the controls are hidden and there is no autoplay. In edit mode the
+ * arrows and dots still work so every slide can be edited, but nothing
+ * moves on its own.
+ */
 publicWidget.registry.sT4Hero = publicWidget.Widget.extend({
     selector: ".s_t4_hero",
+    disabledInEditableMode: false,
     events: {
         "click [data-hero-prev]": "_onPrev",
         "click [data-hero-next]": "_onNext",
@@ -13,11 +22,18 @@ publicWidget.registry.sT4Hero = publicWidget.Widget.extend({
     },
 
     start() {
-        this._current = 0;
-        this._slides = this.el.querySelectorAll(".t4-hero-slide");
-        this._dots = this.el.querySelectorAll(".t4-hero-dot");
-        this._counter = this.el.querySelector(".t4-hero-current");
+        this._slides = Array.from(this.el.querySelectorAll(".t4-hero-slide"));
+        this._dots = Array.from(this.el.querySelectorAll(".t4-hero-dot"));
         this._total = this._slides.length;
+        this._current = Math.max(0, this._slides.findIndex((s) => s.classList.contains("active")));
+        this._dots.forEach((dot, index) => dot.classList.toggle("d-none", index >= this._total));
+        const controls = this.el.querySelector(".t4-hero-controls");
+        if (controls) {
+            controls.classList.toggle("d-none", this._total <= 1);
+        }
+        if (this._total) {
+            this._goTo(this._current);
+        }
         this._startAutoplay();
         return this._super(...arguments);
     },
@@ -28,37 +44,40 @@ publicWidget.registry.sT4Hero = publicWidget.Widget.extend({
     },
 
     _goTo(index) {
-        this._slides[this._current].classList.remove("active");
-        this._dots[this._current].classList.remove("active");
-        this._current = (index + this._total) % this._total;
-        this._slides[this._current].classList.add("active");
-        this._dots[this._current].classList.add("active");
-        if (this._counter) {
-            this._counter.textContent = String(this._current + 1).padStart(2, "0");
+        if (!this._total) {
+            return;
         }
+        this._current = (index + this._total) % this._total;
+        this._slides.forEach((slide, i) => slide.classList.toggle("active", i === this._current));
+        this._dots.forEach((dot, i) => {
+            dot.classList.toggle("active", i === this._current);
+            dot.setAttribute("aria-selected", i === this._current ? "true" : "false");
+        });
     },
 
-    _onPrev() {
-        this._stopAutoplay();
+    _onPrev(ev) {
+        ev.preventDefault();
         this._goTo(this._current - 1);
         this._startAutoplay();
     },
 
-    _onNext() {
-        this._stopAutoplay();
+    _onNext(ev) {
+        ev.preventDefault();
         this._goTo(this._current + 1);
         this._startAutoplay();
     },
 
     _onDot(ev) {
-        const index = parseInt(ev.currentTarget.dataset.heroDot, 10);
-        this._stopAutoplay();
-        this._goTo(index);
+        ev.preventDefault();
+        this._goTo(parseInt(ev.currentTarget.dataset.heroDot, 10));
         this._startAutoplay();
     },
 
     _startAutoplay() {
         this._stopAutoplay();
+        if (this.editableMode || this._total <= 1) {
+            return;
+        }
         this._timer = setInterval(() => this._goTo(this._current + 1), AUTOPLAY_INTERVAL);
     },
 

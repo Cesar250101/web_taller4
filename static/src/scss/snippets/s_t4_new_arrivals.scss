@@ -1,0 +1,101 @@
+// ============================================================
+// "Lo nuevo" (PDF p.4): 4 product cards; horizontal scroll on mobile.
+// Scoped to .t4-body.
+// ============================================================
+.t4-body .s_t4_new_arrivals {
+    .t4-product-row {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 24px;
+    }
+
+    .t4-product-media {
+        position: relative;
+        aspect-ratio: 4 / 5;
+        background: var(--t4-offwhite);
+        margin-bottom: 14px;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+    }
+
+    .t4-badge {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        background: #fff;
+        color: var(--t4-graphite);
+        padding: 6px 10px;
+        font: var(--t4-fw-medium) var(--t4-fs-11) / 1 var(--t4-font-sans);
+        letter-spacing: var(--t4-ls-caps);
+    }
+
+    .t4-quick-add {
+        position: absolute;
+        right: 12px;
+        bottom: 12px;
+        width: 42px;
+        height: 42px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        border-radius: 50%;
+        background: #fff;
+        color: var(--t4-graphite);
+        box-shadow: var(--t4-shadow-2);
+        cursor: pointer;
+
+        svg { width: 20px; height: 20px; }
+        &:hover { background: var(--t4-graphite); color: #fff; }
+        &.t4-quick-add-done { background: var(--t4-graphite); color: #fff; }
+    }
+
+    .t4-product-cat {
+        font: var(--t4-fw-regular) var(--t4-fs-11) / 1.4 var(--t4-font-sans);
+        letter-spacing: var(--t4-ls-caps);
+        text-transform: uppercase;
+        color: var(--t4-fg-muted);
+        margin: 0 0 6px;
+    }
+
+    .t4-product-name {
+        display: block;
+        font: var(--t4-fw-regular) var(--t4-fs-15) / 1.4 var(--t4-font-sans);
+        color: var(--t4-graphite);
+        text-decoration: none;
+        margin-bottom: 6px;
+    }
+
+    .t4-product-price {
+        font: var(--t4-fw-medium) var(--t4-fs-15) / 1 var(--t4-font-sans);
+        color: var(--t4-graphite);
+        margin: 0;
+        display: flex;
+        gap: 10px;
+    }
+
+    .t4-product-price-old {
+        color: var(--t4-fg-faint);
+        font-weight: var(--t4-fw-regular);
+    }
+
+    @media (max-width: 820px) {
+        .t4-product-row {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 16px;
+            padding-bottom: 8px;
+        }
+
+        .t4-product-card {
+            flex: 0 0 68%;
+            scroll-snap-align: start;
+        }
+    }
+}

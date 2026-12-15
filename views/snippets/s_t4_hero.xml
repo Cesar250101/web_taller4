@@ -1,58 +1,68 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <template id="s_t4_hero" name="Taller4 Hero Carousel">
+    <!-- Home hero (PDF p.3, FR-010): 3 slides, each with a text block and a
+         3-image collage; arrows and dots below. Text and images are editable. -->
+    <template id="s_t4_hero" name="Taller4 Hero">
         <section class="s_t4_hero t4-hero" data-snippet="s_t4_hero" aria-roledescription="carousel">
-            <!-- Slides -->
-            <div class="t4-hero-slide active"
-                 style="background-image: url('/web_taller4/static/src/img/hero-1.jpg');"
-                 data-slide="0">
-            </div>
-            <div class="t4-hero-slide"
-                 style="background-image: url('/web_taller4/static/src/img/hero-2.jpg');"
-                 data-slide="1">
-            </div>
-            <div class="t4-hero-slide"
-                 style="background-image: url('/web_taller4/static/src/img/hero-3.jpg');"
-                 data-slide="2">
+            <div class="t4-hero-stage">
+                <div class="t4-hero-slide active" data-slide="0">
+                    <div class="t4-hero-text">
+                        <p class="t4-eyebrow">CONCEPT STORE · LUIS PASTEUR, VITACURA</p>
+                        <h1 class="t4-hero-title">Ven, tenemos lo que buscas <em>y más.</em></h1>
+                        <p class="t4-hero-sub">Más de 30 marcas emergentes de moda y diseño en un solo lugar: ropa, accesorios, belleza, deco y regalos.</p>
+                        <div class="t4-hero-actions">
+                            <a href="/coleccion/nuevo" class="t4-btn t4-btn-dark">VER LO NUEVO <span class="t4-arrow">→</span></a>
+                            <a href="/shop" class="t4-btn t4-btn-outline t4-hero-secondary">VER CATEGORÍAS <span class="t4-arrow">→</span></a>
+                        </div>
+                    </div>
+                    <div class="t4-hero-collage">
+                        <img class="t4-collage-main" src="/web_taller4/static/src/img/hero-1.jpg" alt="Taller 4 concept store"/>
+                        <img class="t4-collage-top" src="/web_taller4/static/src/img/prod-vestido.jpg" alt="Moda de marcas emergentes"/>
+                        <img class="t4-collage-bottom" src="/web_taller4/static/src/img/prod-bracelet.jpg" alt="Accesorios"/>
+                    </div>
+                </div>
+                <div class="t4-hero-slide" data-slide="1">
+                    <div class="t4-hero-text">
+                        <p class="t4-eyebrow">RECIÉN LLEGADO</p>
+                        <h2 class="t4-hero-title">Nuevas marcas, <em>nuevas historias.</em></h2>
+                        <p class="t4-hero-sub">Cada semana se suman piezas y marcas nuevas a la tienda. Descubre lo último antes que nadie.</p>
+                        <div class="t4-hero-actions">
+                            <a href="/coleccion/nuevo" class="t4-btn t4-btn-dark">VER LO NUEVO <span class="t4-arrow">→</span></a>
+                            <a href="/shop" class="t4-btn t4-btn-outline t4-hero-secondary">VER CATEGORÍAS <span class="t4-arrow">→</span></a>
+                        </div>
+                    </div>
+                    <div class="t4-hero-collage">
+                        <img class="t4-collage-main" src="/web_taller4/static/src/img/hero-2.jpg" alt="Nuevas marcas en Taller 4"/>
+                        <img class="t4-collage-top" src="/web_taller4/static/src/img/prod-pyjama.jpg" alt="Ropa"/>
+                        <img class="t4-collage-bottom" src="/web_taller4/static/src/img/cat-joyas.jpg" alt="Joyas"/>
+                    </div>
+                </div>
+                <div class="t4-hero-slide" data-slide="2">
+                    <div class="t4-hero-text">
+                        <p class="t4-eyebrow">DECO Y REGALOS</p>
+                        <h2 class="t4-hero-title">Regalos con cariño <em>y buen gusto.</em></h2>
+                        <p class="t4-hero-sub">Objetos para la casa, belleza y detalles hechos por marcas que cuidan cada pieza.</p>
+                        <div class="t4-hero-actions">
+                            <a href="/coleccion/nuevo" class="t4-btn t4-btn-dark">VER LO NUEVO <span class="t4-arrow">→</span></a>
+                            <a href="/shop" class="t4-btn t4-btn-outline t4-hero-secondary">VER CATEGORÍAS <span class="t4-arrow">→</span></a>
+                        </div>
+                    </div>
+                    <div class="t4-hero-collage">
+                        <img class="t4-collage-main" src="/web_taller4/static/src/img/hero-3.jpg" alt="Deco y regalos"/>
+                        <img class="t4-collage-top" src="/web_taller4/static/src/img/prod-diffuser.jpg" alt="Deco"/>
+                        <img class="t4-collage-bottom" src="/web_taller4/static/src/img/cat-casa.jpg" alt="Casa"/>
+                    </div>
+                </div>
             </div>
 
-            <!-- Content -->
-            <div class="t4-hero-content">
-                <div class="t4-hero-eyebrow">Edición Otoño</div>
-                <h1 class="t4-hero-title">Creaciones <em>Chilenas</em> en un solo lugar</h1>
-                <p class="t4-hero-sub">Más de 20 marcas locales bajo un mismo techo. Ropa, joyas, accesorios y diseño para tu casa — con un solo despacho.</p>
-                <a href="/shop" class="t4-hero-cta">
-                    Ver todo
-                    <svg class="t4-hero-cta-arrow" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M1 6h16M11 1l5 5-5 5"/>
-                    </svg>
-                </a>
-            </div>
-
-            <!-- Controles -->
-            <button class="t4-hero-arrow prev" aria-label="Slide anterior" data-hero-prev="1">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="m15 6-6 6 6 6"/>
-                </svg>
-            </button>
-            <button class="t4-hero-arrow next" aria-label="Slide siguiente" data-hero-next="1">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="m9 6 6 6-6 6"/>
-                </svg>
-            </button>
-
-            <!-- Dots -->
-            <div class="t4-hero-dots" role="tablist">
-                <button class="t4-hero-dot active" data-hero-dot="0" aria-label="Slide 1"/>
-                <button class="t4-hero-dot" data-hero-dot="1" aria-label="Slide 2"/>
-                <button class="t4-hero-dot" data-hero-dot="2" aria-label="Slide 3"/>
-            </div>
-
-            <!-- Counter -->
-            <div class="t4-hero-slide-counter">
-                <b class="t4-hero-current">01</b>
-                <span>/</span>
-                <span>03</span>
+            <div class="t4-hero-controls">
+                <button type="button" class="t4-hero-arrow" aria-label="Anterior" data-hero-prev="1">‹</button>
+                <div class="t4-hero-dots" role="tablist">
+                    <button type="button" class="t4-hero-dot active" data-hero-dot="0" aria-label="Slide 1"/>
+                    <button type="button" class="t4-hero-dot" data-hero-dot="1" aria-label="Slide 2"/>
+                    <button type="button" class="t4-hero-dot" data-hero-dot="2" aria-label="Slide 3"/>
+                </div>
+                <button type="button" class="t4-hero-arrow" aria-label="Siguiente" data-hero-next="1">›</button>
             </div>
         </section>
     </template>

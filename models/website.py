@@ -2,6 +2,7 @@ import logging
 import random
 
 from odoo import api, fields, models
+from odoo.osv import expression
 
 _logger = logging.getLogger(__name__)
 
@@ -13,6 +14,18 @@ T4_SWITCHED_OFF_MODULES = ('website_sale_wishlist',)
 
 # Editor-only parents: not frontend markup, left untouched.
 T4_EDITOR_TEMPLATES = ('website.snippet_options', 'website.snippets')
+
+# Taller4 top menu (FR-003), in order: (label, url).
+T4_TOP_MENU = (
+    ('LO NUEVO', '/coleccion/nuevo'),
+    ('CATEGORÍAS', '/shop'),
+    ('MARCAS', '/marcas'),
+    ('OFERTAS', '/shop?ofertas=1'),
+    ('SÉ PARTE', '/se-parte'),
+)
+
+# Prefix of the attachments holding backups of editor-edited view copies.
+T4_BACKUP_PREFIX = 'web_taller4_backup_'
 
 
 class Website(models.Model):
@@ -65,6 +78,29 @@ class Website(models.Model):
         offset %= len(brands)
         return brands[offset:] + brands[:offset]
 
+    def _t4_new_arrivals(self, limit=4):
+        """Latest published products of this website whose ribbon is of type
+        ``nuevo`` (FR-012), for the Home "Lo nuevo" section. Searched with
+        sudo (the ribbon type is not readable by everyone) and returned
+        without sudo so prices and access follow the visitor."""
+        self.ensure_one()
+        domain = expression.AND([self.sale_product_domain(), [
+            ('is_published', '=', True),
+            ('website_ribbon_id.tipo', '=', 'nuevo'),
+        ]])
+        return self.env['product.template'].sudo().search(
+            domain, order='create_date desc, id desc', limit=limit).sudo(False)
+
+    @api.model
+    def _t4_product_category_label(self, product):
+        """"PARENT · CHILD" label of the product's first public category,
+        or an empty string (no placeholder text, FR-036)."""
+        category = product.public_categ_ids[:1]
+        if not category:
+            return ''
+        names = [category.parent_id.name, category.name] if category.parent_id else [category.name]
+        return ' · '.join(names)
+
     def _t4_category_tree(self):
         """Two-level public category tree of this website for the header
         mega-menu and side menu: ``[(top_category, children), ...]``.
@@ -90,6 +126,99 @@ class Website(models.Model):
                 return 'ofertas'
             return 'categorias'
         return ''
+
+    # ------------------------------------------------------------------
+    # 16.0.2.0.1 post-migration (T040, research.md R12). Each step is
+    # idempotent and logged; the migration script only calls
+    # ``_t4_upgrade_home``.
+    # ------------------------------------------------------------------
+
+    @api.model
+    def _t4_upgrade_home(self):
+        """Run the Home upgrade steps on the Taller4 website. Returns what
+        changed: ``{'views_reset': int, 'menu_rebuilt': bool,
+        'cookies_bar_set': bool}``."""
+        result = {'views_reset': 0, 'menu_rebuilt': False, 'cookies_bar_set': False}
+        taller4 = self.sudo().search([]).filtered(lambda w: w._t4_is_taller4())
+        if not taller4:
+            _logger.warning('web_taller4: no Taller4 website, Home upgrade skipped')
+            return result
+        for website in taller4:
+            # Views first: deleting an edited page copy also deletes the menus
+            # that pointed at its page copy, and the menu step rebuilds them.
+            result['views_reset'] += website._t4_reset_edited_views()
+            result['menu_rebuilt'] |= website._t4_rebuild_top_menu()
+            if not website.cookies_bar:
+                website.cookies_bar = True
+                result['cookies_bar_set'] = True
+                _logger.info('web_taller4: cookie bar switched on for website %s', website.id)
+            else:
+                _logger.info('web_taller4: cookie bar already on for website %s, skipped', website.id)
+        return result
+
+    def _t4_reset_edited_views(self):
+        """Back up into an ``ir.attachment`` the arch of every
+        website-specific copy of a ``web_taller4.*`` view of this website
+        (copies made by the website editor), then delete those copies so the
+        module design shows again. Copies of other websites are untouched.
+        Returns the number of copies deleted."""
+        self.ensure_one()
+        View = self.env['ir.ui.view'].sudo().with_context(active_test=False)
+        Attachment = self.env['ir.attachment'].sudo()
+        copies = View.search([
+            ('website_id', '=', self.id),
+            ('key', '=like', 'web_taller4.%'),
+        ], order='id')
+        if not copies:
+            _logger.info('web_taller4: no edited web_taller4 view copies on website %s', self.id)
+            return 0
+        for copy in copies:
+            name = '%s%s_w%s_v%s.xml' % (T4_BACKUP_PREFIX, copy.key, self.id, copy.id)
+            if not Attachment.search_count([('name', '=', name), ('res_model', '=', 'website')]):
+                Attachment.create({
+                    'name': name,
+                    'res_model': 'website',
+                    'res_id': self.id,
+                    'mimetype': 'application/xml',
+                    'raw': (copy.arch_db or '').encode(),
+                    'description': 'Backup of the editor-edited copy %s (view %s, website %s) '
+                                   'made by the web_taller4 16.0.2.0.1 upgrade.' % (copy.key, copy.id, self.id),
+                })
+            _logger.info('web_taller4: backed up view copy %s (%s) of website %s as %s',
+                         copy.id, copy.key, self.id, name)
+        count = len(copies)
+        copies.with_context(no_cow=True).unlink()
+        _logger.info('web_taller4: deleted %s edited view copies of website %s', count, self.id)
+        return count
+
+    def _t4_rebuild_top_menu(self):
+        """Make the children of this website's main menu exactly
+        ``T4_TOP_MENU``. Other websites' menus are never touched. Returns
+        True when the menu was rebuilt, False when it already matched."""
+        self.ensure_one()
+        Menu = self.env['website.menu'].sudo()
+        root = self.menu_id
+        if not root:
+            _logger.warning('web_taller4: website %s has no main menu, menu step skipped', self.id)
+            return False
+        current = root.child_id.sorted(lambda m: (m.sequence, m.id))
+        if [(m.name, m.url) for m in current] == list(T4_TOP_MENU) and not current.child_id:
+            _logger.info('web_taller4: top menu of website %s already up to date, skipped', self.id)
+            return False
+        _logger.info('web_taller4: replacing top menu entries %s of website %s',
+                     [(m.name, m.url) for m in current], self.id)
+        current.unlink()
+        for sequence, (label, url) in enumerate(T4_TOP_MENU, start=1):
+            Menu.create({
+                'name': label,
+                'url': url,
+                'parent_id': root.id,
+                'website_id': self.id,
+                'sequence': sequence * 10,
+            })
+        _logger.info('web_taller4: top menu of website %s rebuilt with %s', self.id,
+                     [label for label, _url in T4_TOP_MENU])
+        return True
 
     @api.model
     def _t4_switched_off_views(self):

@@ -1,55 +1,61 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Registro de snippets en el panel del editor de Odoo -->
+    <!-- "Taller4" panel of the website editor (contracts/routes.md, editor
+         contract), in the Home order of FR-009. -->
     <template id="snippets_taller4" inherit_id="website.snippets" name="Taller4 Snippets">
         <xpath expr="//div[@id='snippet_structure']" position="before">
             <div id="snippet_taller4" class="o_panel">
                 <div class="o_panel_header">Taller4</div>
                 <div class="o_panel_body">
                     <t t-snippet="web_taller4.s_t4_hero"
-                       string="Hero Carousel"
+                       string="Hero"
                        t-thumbnail="/web_taller4/static/src/img/thumb_hero.svg">
-                        <keywords>hero, carousel, portada, banner principal</keywords>
+                        <keywords>hero, carrusel, portada, banner principal</keywords>
+                    </t>
+                    <t t-snippet="web_taller4.s_t4_ribbon"
+                       string="Cinta informativa"
+                       t-thumbnail="/web_taller4/static/src/img/thumb_ribbon.svg">
+                        <keywords>cinta, mensajes, anuncio, marquesina</keywords>
+                    </t>
+                    <t t-snippet="web_taller4.s_t4_new_arrivals"
+                       string="Lo nuevo"
+                       t-thumbnail="/web_taller4/static/src/img/thumb_new_arrivals.svg">
+                        <keywords>nuevo, productos, novedades, recién llegado</keywords>
                     </t>
                     <t t-snippet="web_taller4.s_t4_categories"
                        string="Categorías"
                        t-thumbnail="/web_taller4/static/src/img/thumb_categories.svg">
-                        <keywords>categorías, shop, tienda, productos</keywords>
+                        <keywords>categorías, tienda, productos</keywords>
                     </t>
-                    <t t-snippet="web_taller4.s_t4_top_sellers"
-                       string="Más Vendidos"
-                       t-thumbnail="/web_taller4/static/src/img/thumb_topsellers.svg">
-                        <keywords>productos, vendidos, destacados, shop</keywords>
-                    </t>
-                    <t t-snippet="web_taller4.s_t4_value"
-                       string="Propuesta de Valor"
-                       t-thumbnail="/web_taller4/static/src/img/thumb_value.svg">
-                        <keywords>valor, beneficios, ventajas, iconos</keywords>
-                    </t>
-                    <t t-snippet="web_taller4.s_t4_mid_banner"
-                       string="Banner Editorial"
-                       t-thumbnail="/web_taller4/static/src/img/thumb_banner.svg">
-                        <keywords>banner, editorial, colección, cta</keywords>
+                    <t t-snippet="web_taller4.s_t4_shop_look"
+                       string="Shop the look"
+                       t-thumbnail="/web_taller4/static/src/img/thumb_shop_look.svg">
+                        <keywords>look, estilo, combinar, editorial</keywords>
                     </t>
                     <t t-snippet="web_taller4.s_t4_brands"
                        string="Marcas"
                        t-thumbnail="/web_taller4/static/src/img/thumb_brands.svg">
-                        <keywords>marcas, logos, partners, chilenas</keywords>
+                        <keywords>marcas, logos, marquesina</keywords>
                     </t>
-                    <t t-snippet="web_taller4.s_t4_spotlight"
-                       string="Marca Spotlight"
-                       t-thumbnail="/web_taller4/static/src/img/thumb_spotlight.svg">
-                        <keywords>marca, spotlight, historia, editorial</keywords>
+                    <t t-snippet="web_taller4.s_t4_about"
+                       string="Nosotros"
+                       t-thumbnail="/web_taller4/static/src/img/thumb_about.svg">
+                        <keywords>nosotros, historia, tienda colectiva</keywords>
+                    </t>
+                    <t t-snippet="web_taller4.s_t4_store"
+                       string="Nuestra tienda"
+                       t-thumbnail="/web_taller4/static/src/img/thumb_store.svg">
+                        <keywords>tienda, dirección, horario, cómo llegar</keywords>
+                    </t>
+                    <t t-snippet="web_taller4.s_t4_join_banner"
+                       string="Sé parte"
+                       t-thumbnail="/web_taller4/static/src/img/thumb_join.svg">
+                        <keywords>marcas, vender, sé parte, postular</keywords>
                     </t>
                     <t t-snippet="web_taller4.s_t4_instagram"
-                       string="Instagram Feed"
+                       string="Instagram"
                        t-thumbnail="/web_taller4/static/src/img/thumb_instagram.svg">
-                        <keywords>instagram, redes sociales, fotos, feed</keywords>
-                    </t>
-                    <t t-snippet="web_taller4.s_t4_newsletter"
-                       string="Newsletter"
-                       t-thumbnail="/web_taller4/static/src/img/thumb_newsletter.svg">
-                        <keywords>newsletter, suscripción, email, correo</keywords>
+                        <keywords>instagram, redes sociales, fotos</keywords>
                     </t>
                 </div>
             </div>

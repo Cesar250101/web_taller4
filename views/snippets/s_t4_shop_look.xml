@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- "Shop the look": image beside a Warm Gray panel. Replaces
+         s_t4_mid_banner. The button link is editable in the website editor. -->
+    <template id="s_t4_shop_look" name="Taller4 Shop the look">
+        <section class="s_t4_shop_look t4-split" data-snippet="s_t4_shop_look">
+            <div class="t4-split-media">
+                <img src="/web_taller4/static/src/img/banner-pyjama.jpg" alt="Look armado con piezas de distintas marcas" loading="lazy"/>
+            </div>
+            <div class="t4-split-panel t4-bg-warm-gray">
+                <div class="t4-split-content">
+                    <p class="t4-eyebrow">SHOP THE LOOK</p>
+                    <h2 class="t4-home-title">Combina marcas, <em>arma tu estilo</em></h2>
+                    <p class="t4-home-text">Looks completos armados por nuestro equipo con piezas de distintas marcas de la tienda. Compra el look entero o solo lo que más te guste.</p>
+                    <a href="/shop" class="t4-btn t4-btn-dark t4-btn-block">VER LOOKS <span class="t4-arrow">→</span></a>
+                </div>
+            </div>
+        </section>
+    </template>
+</odoo>
