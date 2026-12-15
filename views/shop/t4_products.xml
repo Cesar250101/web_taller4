@@ -6,7 +6,7 @@
          website_sale_templates.xml); other websites keep the native page.
          Values come from WebsiteSaleMarca._t4_listing_values. -->
     <template id="t4_products_listing" name="Taller4 Listado de productos">
-        <div id="wrap" class="t4-shop t4-shop-wrapper">
+        <div id="wrap" class="t4-shop t4-shop-wrapper oe_website_sale">
             <div class="oe_structure oe_empty oe_structure_not_nearest" id="oe_structure_t4_shop_1"/>
 
             <section class="t4-shop-head">
@@ -77,7 +77,7 @@
                         No hay resultados para «<t t-esc="original_search"/>». Mostrando resultados para «<t t-esc="search"/>».
                     </p>
 
-                    <div t-if="products" class="t4-product-grid">
+                    <div t-if="products" id="products_grid" class="t4-product-grid">
                         <t t-foreach="products" t-as="product">
                             <t t-call="web_taller4.t4_shop_card"/>
                         </t>
@@ -85,6 +85,7 @@
                     <t t-else="" t-call="web_taller4.t4_shop_empty"/>
 
                     <t t-call="web_taller4.t4_pager"/>
+                    <p class="t4-cart-feedback text-danger" role="status" aria-live="polite"/>
                 </div>
             </div>
 
@@ -194,12 +195,17 @@
 
     <!-- Product card: "NUEVO" and "-XX%" badges, red sale price with the
          struck-through regular price, round quick-add button (FR-018/019).
-         Products with variants link to their page to choose one. -->
+         Native forms also support dynamic, custom and no-variant choices. -->
     <template id="t4_shop_card" name="Taller4 Tarjeta de producto">
         <t t-set="t4_prices" t-value="get_product_prices(product)"/>
         <t t-set="t4_on_sale" t-value="'base_price' in t4_prices and t4_prices['base_price'] &gt; t4_prices['price_reduce']"/>
         <t t-set="t4_categ_label" t-value="website._t4_product_category_label(product)"/>
-        <article class="t4-product-card">
+        <t t-set="t4_variant_id" t-value="product._get_first_possible_variant_id()"/>
+        <form class="t4-product-card oe_product_cart" action="/shop/cart/update" method="post"
+              t-att-data-t4-configure="'1' if product.valid_product_template_attribute_line_ids else '0'">
+            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()" t-nocache="The CSRF token must stay current."/>
+            <input type="hidden" name="product_id" t-att-value="t4_variant_id"/>
+            <input type="hidden" name="product_template_id" class="product_template_id" t-att-value="product.id"/>
             <div class="t4-product-media">
                 <a t-att-href="product.website_url" tabindex="-1">
                     <img t-att-src="'/web/image/product.template/%s/image_512' % product.id"
@@ -209,16 +215,11 @@
                     <span t-if="product.sudo().website_ribbon_id.tipo == 'nuevo'" class="t4-badge">NUEVO</span>
                     <span t-if="t4_on_sale" class="t4-badge t4-badge-sale">-<t t-esc="product._t4_discount_percent(t4_prices['base_price'], t4_prices['price_reduce'])"/>%</span>
                 </div>
-                <t t-if="product._website_show_quick_add()">
-                    <button t-if="product.product_variant_count == 1" type="button"
-                            class="t4-quick-add" t-att-data-product-id="product.product_variant_id.id"
-                            aria-label="Agregar al carro">
+                <div t-if="t4_variant_id and product._website_show_quick_add()" class="o_wsale_product_btn">
+                    <button type="submit" class="t4-quick-add a-submit" aria-label="Agregar al carro">
                         <t t-call="web_taller4.t4_quick_add_icon"/>
                     </button>
-                    <a t-else="" class="t4-quick-add" t-att-href="product.website_url" aria-label="Elegir opciones">
-                        <t t-call="web_taller4.t4_quick_add_icon"/>
-                    </a>
-                </t>
+                </div>
             </div>
             <p t-if="t4_categ_label" class="t4-product-cat" t-esc="t4_categ_label"/>
             <a class="t4-product-name" t-att-href="product.website_url" t-esc="product.name"/>
@@ -231,7 +232,7 @@
                 </t>
                 <span t-else="" t-field="website.prevent_zero_price_sale_text"/>
             </p>
-        </article>
+        </form>
     </template>
 
     <template id="t4_quick_add_icon" name="Taller4 Ícono agregar al carro">

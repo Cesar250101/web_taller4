@@ -17,10 +17,18 @@ The technical approach reuses native Odoo 16 mechanisms wherever they exist: pri
 **Primary Dependencies**:
 - Already declared: `website`, `website_sale`.
 - New: `method_minori` (already used but undeclared), `website_sale_wishlist`, `website_sale_delivery`, `website_sale_loyalty`, `base_vat`.
+- T051 continuation: explicitly declare `website_sale_product_configurator` to
+  reuse the native chooser. Both it and `sale_product_configurator` were already
+  installed on the chosen local database; see research R2 for isolation impact.
 
 **Storage**: PostgreSQL. New fields on `website`, `product.template`, `res.partner` and `sale.order` ([data-model.md](data-model.md)).
 
 **Testing**: Odoo `TransactionCase` and `HttpCase`, run with `--test-tags /web_taller4` on an isolated test database. Visual fidelity is checked by a side-by-side review with the PDF ([quickstart.md](quickstart.md)).
+
+The listing cart adapter also has a standalone Node test for native delegation,
+confirmation/cancellation, retaining configured values, creating an empty cart,
+and visible error feedback. This tests the adapter with native dependencies
+mocked; it does not replace browser checks of the native modal.
 
 **Target Platform**: Odoo 16 server shared by several websites and companies; desktop and phone browsers.
 

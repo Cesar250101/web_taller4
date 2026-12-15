@@ -40,6 +40,22 @@ Rules:
   - `website_sale_delivery` needs no view switch-off. The Taller4 carriers MUST be created with `website_id = Taller4`, so they never show up on the other websites' checkout.
 - Other websites on that database: "My Website" (id 1) and "PJMS" (id 3).
 
+### T051 dependency verification (2026-12-15)
+
+- `sale_product_configurator` and `website_sale_product_configurator` were both
+  already installed on the local `taller4` database. Declare the website bridge
+  explicitly because the listing now imports its native modal and sale-widget
+  extension. No dependency installation or new frontend view activation occurs
+  on this database; other websites keep the bridge behavior they already had.
+- The integration overrides the native widget only when its root has both the
+  guarded `t4-shop` class and a `.t4-body` ancestor. Other pages and websites call
+  `super()`. The guarded listing supplies standard cart forms and `#products_grid`
+  so Odoo owns variant selection, exclusions, custom and no-variant values.
+- The native secondary modal action also adds products. Taller4 instead binds
+  only confirmation, so the button labeled "Cancelar" closes without adding.
+  Confirmation posts the native selected-product payload to `/shop/cart/update_option`;
+  simple products use `/shop/cart/update_json` with `force_create=True`.
+
 ## R3. Brands: logos, rotation, category filter, search
 
 - **Logos**: `method_minori.marcas.marca_imagen` holds them, but the model also has commission and rent fields, so the public user is not given read access. **Decision**: a dedicated route `/t4/marca/<id>/logo` reads with `sudo()` and returns only that image (with caching headers); active brands only.

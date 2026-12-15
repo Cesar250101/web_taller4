@@ -173,7 +173,7 @@ class TestHttpShop(T4HttpCase):
         self.assertEqual(set(self._card_names(tree)), set(self.products[:6:2].mapped('name')))
         self.assertEqual(len(tree.xpath('//input[@name="attrib"][@checked]')), 3)
 
-    def test_quick_add_button_or_options_link(self):
+    def test_quick_add_uses_native_cart_form_and_configurator(self):
         single = self.env['product.template'].create({
             # Keep this product on page 1 when sorting the 16-item fixture.
             'name': 'T4 Test Product 00 Single', 'type': 'consu', 'sale_ok': True, 'is_published': True,
@@ -182,9 +182,34 @@ class TestHttpShop(T4HttpCase):
         _html, tree = self._page(self.categ_url + '?order=name+asc')
         cards = {' '.join(c.xpath('.//*[contains(@class, "t4-product-name")]')[0].text_content().split()): c
                  for c in tree.xpath(CARD_XPATH)}
-        self.assertTrue(cards[single.name].xpath('.//button[contains(@class, "t4-quick-add")][@data-product-id="%s"]' % single.product_variant_id.id))
+        self.assertTrue(tree.xpath('//*[@id="wrap"][contains(@class, "oe_website_sale")]'))
+        self.assertTrue(tree.xpath('//*[@id="products_grid"][contains(@class, "t4-product-grid")]'))
+        self.assertTrue(cards[single.name].xpath('.//button[contains(@class, "t4-quick-add")][contains(@class, "a-submit")]'))
+        self.assertEqual(cards[single.name].tag, 'form')
+        self.assertEqual(cards[single.name].get('action'), '/shop/cart/update')
         variant_card = cards[self.products[0].name]
-        self.assertTrue(variant_card.xpath('.//a[contains(@class, "t4-quick-add")][@href]'))
+        self.assertTrue(variant_card.xpath('.//button[contains(@class, "t4-quick-add")][contains(@class, "a-submit")]'))
+        self.assertEqual(variant_card.get('data-t4-configure'), '1')
+        self.assertTrue(variant_card.xpath('.//input[@name="product_id"][@value!="False"]'))
+        self.assertFalse(variant_card.xpath('.//a[contains(@class, "t4-quick-add")]'))
+
+    def test_native_configurator_exposes_variant_and_no_variant_choices(self):
+        product = self.products[0]
+        payload = {'jsonrpc': '2.0', 'method': 'call', 'id': 1, 'params': {
+            'product_id': product.product_variant_ids[0].id,
+            'variant_values': [], 'pricelist_id': self.pricelist_discount.id,
+            'force_dialog': True, 'add_qty': 1,
+        }}
+        self.env.flush_all()
+        response = self.url_open('/sale_product_configurator/show_advanced_configurator_website',
+                                 data=json.dumps(payload), headers={'Content-Type': 'application/json'})
+        result = response.json()
+        self.assertNotIn('error', result, result.get('error'))
+        tree = lxml_html.fromstring(result['result'])
+        text = self._text(tree)
+        for attribute in (self.attr_color, self.attr_size, self.attr_material):
+            self.assertIn(attribute.name, text)
+        self.assertTrue(tree.xpath('//*[@data-attribute_exclusions]'))
 
     def test_empty_search_suggests_top_categories(self):
         _html, tree = self._page('/shop?search=zzqxyw')

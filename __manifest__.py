@@ -1,6 +1,6 @@
 {
     'name': 'Web Taller4',
-    'version': '16.0.2.0.3',
+    'version': '16.0.2.0.4',
     'summary': 'Sitio web del marketplace chileno Taller4',
     'description': 'Módulo que implementa el sitio web Taller4 con snippets reutilizables y override visual de website_sale.',
     'category': 'Website',
@@ -9,6 +9,7 @@
     'depends': [
         'website',
         'website_sale',
+        'website_sale_product_configurator',
         'method_minori',
         'website_sale_wishlist',
         'website_sale_delivery',

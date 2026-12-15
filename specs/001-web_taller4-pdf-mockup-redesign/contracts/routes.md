@@ -40,6 +40,14 @@ Page size: 12 (website `shop_ppg`). Pager keeps all params above.
 
 Native routes reused unchanged: `/shop/cart/update_json`, `/shop/update_carrier`, `/shop/payment/transaction/<order_id>` (guarded: refuses Taller4 orders without `t4_terms_accepted_at`), `/shop/wishlist`, `/website/form/mail.mail`.
 
+Listing quick-add also reuses the native
+`/sale_product_configurator/show_advanced_configurator_website` JSON route and
+`/shop/cart/update_option` HTTP POST. Configured selections retain custom and
+no-variant values and optional-product hierarchy. Only confirmation adds them;
+Cancel closes the chooser. Simple products use the JSON cart route with
+`force_create=True`. The adapter updates the header count and emits
+`t4:cart-updated` on its guarded listing root for the later US4 notice/drawer.
+
 ## Checkout
 
 `/shop/checkout` on Taller4 renders the single page `t4_checkout` (sections Tus datos / Entrega / Pago + summary). `/shop/address` and `/shop/payment` on Taller4 redirect to `/shop/checkout`. Other websites: native multi-step flow.
