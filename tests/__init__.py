@@ -1,2 +1,4 @@
 from . import test_website_settings
 from . import test_http_isolation
+from . import test_brands
+from . import test_http_pages

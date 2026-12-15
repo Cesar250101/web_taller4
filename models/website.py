@@ -1,4 +1,5 @@
 import logging
+import random
 
 from odoo import api, fields, models
 
@@ -32,6 +33,63 @@ class Website(models.Model):
         """Guard for every Taller4-only override (research.md R1)."""
         self.ensure_one()
         return self.name == TALLER4_WEBSITE_NAME
+
+    def _t4_brands_rotated(self, category=None, offset=None, rng=None, require_logo=True):
+        """Active brands sorted by name, rotated by an offset (research.md R3).
+
+        The rotation keeps the relative alphabetical order while every brand
+        can reach the first position. ``offset`` forces the rotation; when it
+        is not given, it is drawn from ``rng`` (``random`` by default) so
+        tests can seed it. ``category`` keeps only brands with published
+        products under that public category (``child_of``). Brands are read
+        with sudo: public users cannot read ``method_minori.marcas``.
+        """
+        self.ensure_one()
+        domain = [('active', '=', True)]
+        if require_logo:
+            domain.append(('marca_imagen', '!=', False))
+        if category:
+            product_domain = self.sale_product_domain() + [
+                ('is_published', '=', True),
+                ('marca_id', '!=', False),
+                ('public_categ_ids', 'child_of', category.id),
+            ]
+            groups = self.env['product.template'].sudo().read_group(
+                product_domain, ['marca_id'], ['marca_id'])
+            domain.append(('id', 'in', [g['marca_id'][0] for g in groups if g['marca_id']]))
+        brands = self.env['method_minori.marcas'].sudo().search(domain, order='name asc, id asc')
+        if not brands:
+            return brands
+        if offset is None:
+            offset = (rng or random).randrange(len(brands))
+        offset %= len(brands)
+        return brands[offset:] + brands[:offset]
+
+    def _t4_category_tree(self):
+        """Two-level public category tree of this website for the header
+        mega-menu and side menu: ``[(top_category, children), ...]``.
+        Read with sudo; only the names and ids are rendered."""
+        self.ensure_one()
+        Category = self.env['product.public.category'].sudo()
+        tops = Category.search(self.website_domain() + [('parent_id', '=', False)])
+        return [(top, top.child_id.filtered_domain(self.website_domain())) for top in tops]
+
+    @api.model
+    def _t4_nav_active(self, path, ofertas=False):
+        """Key of the top-menu entry matching the request path (FR-003).
+        ``ofertas`` is true when the ``ofertas`` query parameter is set."""
+        path = path or ''
+        if path.startswith('/coleccion/nuevo'):
+            return 'nuevo'
+        if path.startswith('/marcas'):
+            return 'marcas'
+        if path.startswith('/se-parte'):
+            return 'se_parte'
+        if path.startswith('/shop'):
+            if ofertas:
+                return 'ofertas'
+            return 'categorias'
+        return ''
 
     @api.model
     def _t4_switched_off_views(self):

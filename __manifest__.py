@@ -19,7 +19,10 @@
         'security/ir.model.access.csv',
         'data/website_data.xml',
         'views/layout/t4_header.xml',
+        'views/layout/t4_side_menu.xml',
+        'views/layout/t4_mega_menu.xml',
         'views/layout/t4_footer.xml',
+        'views/layout/t4_cookies.xml',
         'views/snippets/s_t4_hero.xml',
         'views/snippets/s_t4_categories.xml',
         'views/snippets/s_t4_top_sellers.xml',
@@ -47,6 +50,13 @@
             'web_taller4/static/src/scss/t4_tokens.scss',
             'web_taller4/static/src/scss/t4_layout.scss',
             'web_taller4/static/src/scss/t4_section_common.scss',
+            # Layout: header, side menu, mega-menu, footer, cookie bar, marquee
+            'web_taller4/static/src/scss/layout/t4_header.scss',
+            'web_taller4/static/src/scss/layout/t4_side_menu.scss',
+            'web_taller4/static/src/scss/layout/t4_mega_menu.scss',
+            'web_taller4/static/src/scss/layout/t4_footer.scss',
+            'web_taller4/static/src/scss/layout/t4_cookies.scss',
+            'web_taller4/static/src/scss/layout/t4_marquee.scss',
             # Snippets
             'web_taller4/static/src/scss/snippets/s_t4_hero.scss',
             'web_taller4/static/src/scss/snippets/s_t4_categories.scss',
@@ -66,6 +76,8 @@
             'web_taller4/static/src/scss/website_sale.scss',
             # JavaScript
             'web_taller4/static/src/js/snippets/s_t4_hero/000.js',
+            'web_taller4/static/src/js/t4_header.js',
+            'web_taller4/static/src/js/t4_marquee.js',
         ],
     },
     'installable': True,

@@ -1,0 +1,39 @@
+// ============================================================
+// Taller4 — Continuous marquee (.t4-marquee, t4_marquee.js).
+// Markup: .t4-marquee > .t4-marquee-track > items. The JS clones the
+// track once; both tracks slide left by their own width and loop.
+// Scoped to .t4-body.
+// ============================================================
+
+.t4-body {
+    .t4-marquee {
+        --t4-marquee-duration: 40s;
+        --t4-marquee-gap: 48px;
+        display: flex;
+        overflow: hidden;
+    }
+
+    .t4-marquee-track {
+        display: flex;
+        flex: none;
+        align-items: center;
+        gap: var(--t4-marquee-gap);
+        padding-right: var(--t4-marquee-gap);
+    }
+
+    .t4-marquee-running .t4-marquee-track {
+        animation: t4-marquee-scroll var(--t4-marquee-duration) linear infinite;
+    }
+
+    .t4-marquee-running:hover .t4-marquee-track { animation-play-state: paused; }
+
+    @media (prefers-reduced-motion: reduce) {
+        .t4-marquee { overflow-x: auto; }
+        .t4-marquee-track { animation: none !important; }
+    }
+}
+
+@keyframes t4-marquee-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-100%); }
+}

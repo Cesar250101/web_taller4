@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Native website cookie bar restyled for Taller4 (FR-007, research.md
+         R11). The native popup widget keeps handling consent and remembers
+         the choice: #cookies-consent-all = all cookies ("Aceptar"),
+         #cookies-consent-essential = essential only (inside "Configurar").
+         Other websites keep the native bar content. -->
+    <template id="t4_cookies_bar" inherit_id="website.cookies_bar" name="Taller4 Cookies Bar" priority="60">
+        <xpath expr="//div[@id='website_cookies_bar']//section" position="attributes">
+            <attribute name="t-if">not website._t4_is_taller4()</attribute>
+        </xpath>
+        <xpath expr="//div[@id='website_cookies_bar']//section" position="before">
+            <section t-if="website._t4_is_taller4()" class="t4-cookies o_colored_level">
+                <div class="t4-cookies-inner">
+                    <div class="t4-cookies-text">
+                        <p class="t4-cookies-title">Usamos cookies</p>
+                        <p>Usamos cookies propias y de terceros para que el sitio funcione y para mejorar tu experiencia. Puedes aceptarlas todas o configurar cuáles permites. <a href="/politica-de-cookies" class="o_cookies_bar_text_policy">Política de cookies</a></p>
+                        <div id="t4_cookies_config" class="collapse t4-cookies-config">
+                            <p>Las cookies esenciales son necesarias para el carro, el inicio de sesión y la seguridad del sitio, y siempre están activas. Las cookies opcionales (analítica y marketing) solo se usan si las aceptas.</p>
+                            <a href="#" id="cookies-consent-essential" role="button" class="js_close_popup t4-cookies-btn t4-cookies-btn-outline">Solo esenciales</a>
+                        </div>
+                    </div>
+                    <div class="t4-cookies-actions">
+                        <button type="button" class="t4-cookies-btn t4-cookies-btn-outline" data-bs-toggle="collapse" data-bs-target="#t4_cookies_config" aria-expanded="false" aria-controls="t4_cookies_config">Configurar</button>
+                        <a href="#" id="cookies-consent-all" role="button" class="js_close_popup t4-cookies-btn t4-cookies-btn-solid">Aceptar</a>
+                    </div>
+                </div>
+            </section>
+        </xpath>
+    </template>
+</odoo>

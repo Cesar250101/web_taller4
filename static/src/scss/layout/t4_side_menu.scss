@@ -1,0 +1,104 @@
+// ============================================================
+// Taller4 — Side menu, left off-canvas (FR-004, PDF p.8).
+// Scoped to .t4-body; the dimmed backdrop is Bootstrap's.
+// ============================================================
+
+.t4-body {
+    .t4-side-menu {
+        --bs-offcanvas-width: 380px;
+        background: var(--t4-paper);
+        color: var(--t4-graphite);
+        font-family: var(--t4-font-sans);
+        border-right: 0;
+    }
+
+    .t4-side-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 22px 28px;
+        border-bottom: 1px solid var(--t4-border);
+
+        .t4-logo .t4-logo-text { font-size: 22px; }
+    }
+
+    .t4-side-close {
+        border: 0;
+        background: transparent;
+        color: var(--t4-graphite);
+        padding: 4px;
+    }
+
+    .t4-side-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 8px 28px 28px;
+    }
+
+    .t4-side-list,
+    .t4-side-sublist,
+    .t4-side-extra {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .t4-side-list > li { border-bottom: 1px solid var(--t4-border); }
+
+    .t4-side-link {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 0;
+        border: 0;
+        background: transparent;
+        color: var(--t4-graphite);
+        font: var(--t4-fw-regular) var(--t4-fs-13) / 1 var(--t4-font-sans);
+        letter-spacing: 0.18em;
+        text-align: left;
+        text-decoration: none;
+
+        .t4-ic { width: 16px; height: 16px; }
+        &:hover { color: var(--t4-moon-rock); }
+    }
+
+    .t4-side-toggle .t4-ic { transition: transform 0.2s ease; }
+    .t4-side-toggle[aria-expanded="true"] .t4-ic { transform: rotate(180deg); }
+
+    .t4-side-sublist {
+        padding: 0 0 14px 14px;
+
+        li { margin-bottom: 12px; }
+    }
+
+    .t4-side-sublink {
+        color: var(--t4-fg-muted);
+        font: var(--t4-fw-light) var(--t4-fs-14) / 1.2 var(--t4-font-sans);
+        text-decoration: none;
+
+        &:hover { color: var(--t4-graphite); }
+    }
+
+    .t4-side-extra {
+        margin-top: 24px;
+
+        li { margin-bottom: 16px; }
+    }
+
+    .t4-side-extra-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--t4-graphite);
+        font: var(--t4-fw-light) var(--t4-fs-14) / 1.2 var(--t4-font-sans);
+        text-decoration: none;
+
+        small { color: var(--t4-fg-faint); }
+        &:hover { color: var(--t4-moon-rock); }
+    }
+
+    @media (max-width: 420px) {
+        .t4-side-menu { --bs-offcanvas-width: 88vw; }
+    }
+}

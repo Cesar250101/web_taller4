@@ -1,0 +1,77 @@
+// ============================================================
+// Taller4 — Cookie bar (FR-007). Restyles the native bar content.
+// Scoped to .t4-body.
+// ============================================================
+
+.t4-body {
+    #website_cookies_bar .t4-cookies {
+        background: var(--t4-paper);
+        color: var(--t4-graphite);
+        border-top: 1px solid var(--t4-border);
+        box-shadow: var(--t4-shadow-pop);
+        font-family: var(--t4-font-sans);
+    }
+
+    .t4-cookies-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+        max-width: var(--t4-page-max);
+        margin: 0 auto;
+        padding: 20px var(--t4-page-pad);
+    }
+
+    .t4-cookies-text p {
+        margin: 0 0 6px;
+        font: var(--t4-fw-light) var(--t4-fs-13) / 1.6 var(--t4-font-sans);
+
+        a { color: var(--t4-graphite); text-decoration: underline; }
+    }
+
+    .t4-cookies-title {
+        font-weight: var(--t4-fw-medium) !important;
+        letter-spacing: var(--t4-ls-caps);
+        text-transform: uppercase;
+    }
+
+    .t4-cookies-config { padding-top: 8px; }
+
+    .t4-cookies-actions {
+        display: flex;
+        flex: none;
+        gap: 12px;
+    }
+
+    .t4-cookies-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 130px;
+        padding: 12px 20px;
+        border: 1px solid var(--t4-graphite);
+        font: var(--t4-fw-regular) var(--t4-fs-12) / 1 var(--t4-font-sans);
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        text-decoration: none;
+    }
+
+    .t4-cookies-btn-outline {
+        background: transparent;
+        color: var(--t4-graphite);
+
+        &:hover { background: var(--t4-graphite); color: var(--t4-paper); }
+    }
+
+    .t4-cookies-btn-solid {
+        background: var(--t4-graphite);
+        color: var(--t4-paper);
+
+        &:hover { background: var(--t4-moon-rock); border-color: var(--t4-moon-rock); color: var(--t4-paper); }
+    }
+
+    @media (max-width: 820px) {
+        .t4-cookies-inner { flex-direction: column; align-items: stretch; gap: 16px; }
+        .t4-cookies-actions .t4-cookies-btn { flex: 1; min-width: 0; }
+    }
+}

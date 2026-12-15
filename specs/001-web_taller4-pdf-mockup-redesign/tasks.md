@@ -88,36 +88,36 @@ description: "Task list for the Taller4 website redesign to the developer mockup
 
 ### Tests for User Story 1
 
-- [ ] T015 [P] [US1] Write the failing test `tests/test_brands.py`:
+- [x] T015 (done 2026-12-15, W2a: RED 11/23 failing, GREEN 24/24 on `taller4`) [P] [US1] Write the failing test `tests/test_brands.py`:
   - `website._t4_brands_rotated()` returns only active brands that have a logo, keeps their relative alphabetical order, and puts a different brand first across seeded random offsets;
   - `_t4_brands_rotated(category)` returns only brands with published products under that top category (research.md R3).
-- [ ] T016 [P] [US1] Write the failing HttpCase test `tests/test_http_pages.py`:
+- [ ] T016 (partial 2026-12-15, W2a: `/t4/marca/<id>/logo` part written and green, plus the US1 layout checks in `TestHttpLayout`; the `/taller4` sections part is pending for W2b) [P] [US1] Write the failing HttpCase test `tests/test_http_pages.py`:
   - `/taller4` returns 200 on Taller4 and contains `s_t4_hero`, `s_t4_ribbon`, `s_t4_new_arrivals`, `s_t4_categories`, `s_t4_shop_look`, `s_t4_brands`, `s_t4_about`, `s_t4_store`, `s_t4_join_banner` and `s_t4_instagram` in that order, with no text "despacho gratis";
   - `/t4/marca/<id>/logo` returns an image for an active brand and 404 for an inactive one.
 
 ### Implementation for User Story 1
 
-- [ ] T017 [US1] Add `_t4_brands_rotated(category=None)` to `models/website.py`, following research.md R3: sudo read of `method_minori.marcas`, `read_group` on published products for the category filter, and a random-offset rotation. This makes T015 pass.
-- [ ] T018 [P] [US1] Create `controllers/t4_brand.py` with the route `/t4/marca/<int:marca_id>/logo` (contracts/routes.md): sudo, active brands only, returns `marca_imagen` with cache headers.
+- [x] T017 (done 2026-12-15, W2a: RED 11/23 failing, GREEN 24/24 on `taller4`) [US1] Add `_t4_brands_rotated(category=None)` to `models/website.py`, following research.md R3: sudo read of `method_minori.marcas`, `read_group` on published products for the category filter, and a random-offset rotation. This makes T015 pass.
+- [x] T018 (done 2026-12-15, W2a: RED 11/23 failing, GREEN 24/24 on `taller4`) [P] [US1] Create `controllers/t4_brand.py` with the route `/t4/marca/<int:marca_id>/logo` (contracts/routes.md): sudo, active brands only, returns `marca_imagen` with cache headers.
   - Register it in `controllers/__init__.py`.
-- [ ] T019 [US1] Rebuild the header in `views/layout/t4_header.xml`, overriding the header slot of `website.layout` behind the guard (FR-002/003):
+- [x] T019 (done 2026-12-15, W2a: RED 11/23 failing, GREEN 24/24 on `taller4`) [US1] Rebuild the header in `views/layout/t4_header.xml`, overriding the header slot of `website.layout` behind the guard (FR-002/003):
   - "Menú" button, larger logo, search bar wired to the native search with autocomplete;
   - Comunidad T.4 icon, hidden when `website.t4_community_url` is empty (FR-029); Mi cuenta icon; Carro icon with a red count;
   - top menu LO NUEVO, CATEGORÍAS, MARCAS, OFERTAS (`/shop?ofertas=1`), SÉ PARTE, with the active entry underlined according to the request path.
-- [ ] T020 [P] [US1] Create the side menu `views/layout/t4_side_menu.xml` as a Bootstrap 5 off-canvas from the left (FR-004). Entries: Inicio, Lo nuevo, Categorías (an expandable list of the top public categories), Marcas, Ofertas, Sé parte, Nosotros, Contacto, Comunidad T.4 and Mi cuenta.
-- [ ] T021 [P] [US1] Create the mega-menu `views/layout/t4_mega_menu.xml`, rendered from the 2-level `product.public.category` tree (FR-005): one column per top category with its subcategories, a "Ver todo …" link per column, and a bottom row with "Servicios · Quiero estar en Taller 4" (`/se-parte`) and "Cerrar".
-- [ ] T022 [P] [US1] Create `static/src/js/t4_header.js` (publicWidget):
+- [x] T020 (done 2026-12-15, W2a: RED 11/23 failing, GREEN 24/24 on `taller4`) [P] [US1] Create the side menu `views/layout/t4_side_menu.xml` as a Bootstrap 5 off-canvas from the left (FR-004). Entries: Inicio, Lo nuevo, Categorías (an expandable list of the top public categories), Marcas, Ofertas, Sé parte, Nosotros, Contacto, Comunidad T.4 and Mi cuenta.
+- [x] T021 (done 2026-12-15, W2a: RED 11/23 failing, GREEN 24/24 on `taller4`) [P] [US1] Create the mega-menu `views/layout/t4_mega_menu.xml`, rendered from the 2-level `product.public.category` tree (FR-005): one column per top category with its subcategories, a "Ver todo …" link per column, and a bottom row with "Servicios · Quiero estar en Taller 4" (`/se-parte`) and "Cerrar".
+- [x] T022 (done 2026-12-15, W2a: mobile search collapse is done in CSS (second grid row); JS covers mega-menu and active entry; assets compile, not browser-tested) [P] [US1] Create `static/src/js/t4_header.js` (publicWidget):
   - open and close the mega-menu (on click, and on Escape);
   - mark the active top-menu entry;
   - on mobile, collapse the search under the logo bar (PDF p.25).
-- [ ] T023 [US1] Rebuild the footer in `views/layout/t4_footer.xml`, overriding the footer slot behind the guard (FR-006):
+- [x] T023 (done 2026-12-15, W2a: RED 11/23 failing, GREEN 24/24 on `taller4`) [US1] Rebuild the footer in `views/layout/t4_footer.xml`, overriding the footer slot behind the guard (FR-006):
   - logo and tagline;
   - newsletter field plus a privacy checkbox (form posts to `/t4/newsletter`; the endpoint comes in US9);
   - the columns Tienda, Ayuda y legal (the 7 legal and help URLs in contracts/routes.md) and Contacto;
   - Webpay, Mercado Pago and "Sitio seguro" marks;
   - the copyright line, with legal name and RUT taken from `website.company_id` (FR-036 placeholder rule).
-- [ ] T024 [P] [US1] Create `views/layout/t4_cookies.xml`, restyling the native website cookie bar for Taller4 with the buttons "Aceptar" and "Configurar" (FR-007).
-- [ ] T025 [P] [US1] Create `static/src/js/t4_marquee.js` (publicWidget for `.t4-marquee`):
+- [x] T024 (done 2026-12-15, W2a: RED 11/23 failing, GREEN 24/24 on `taller4`) [P] [US1] Create `views/layout/t4_cookies.xml`, restyling the native website cookie bar for Taller4 with the buttons "Aceptar" and "Configurar" (FR-007).
+- [x] T025 (done 2026-12-15, W2a: widget and SCSS ready; first consumer is the ribbon/brands snippets of W2b; assets compile, not browser-tested) [P] [US1] Create `static/src/js/t4_marquee.js` (publicWidget for `.t4-marquee`):
   - continuous scroll by duplicating the track, paused on hover;
   - no animation when `prefers-reduced-motion` is set (spec edge case).
 - [ ] T026 [P] [US1] Restyle the 3-slide `views/snippets/s_t4_hero.xml` as on PDF p.3 (FR-010):
@@ -141,7 +141,7 @@ description: "Task list for the Taller4 website redesign to the developer mockup
 - [ ] T035 [P] [US1] Restyle `views/snippets/s_t4_instagram.xml` with "SÍGUENOS", "@taller4.cl" and a 6-image strip.
 - [ ] T036 [US1] Register the snippets in the "Taller4" panel of `views/snippets/snippets.xml`, using `static/src/img/thumb_*.svg` for the new ones. Remove `s_t4_value`, `s_t4_top_sellers`, `s_t4_newsletter`, `s_t4_mid_banner` and `s_t4_spotlight` (their XML, SCSS and thumbnails) and remove them from `__manifest__.py` (contracts/routes.md, editor contract).
 - [ ] T037 [US1] Rebuild `views/pages/home.xml` (`/taller4`) with the sections in the order of FR-009 and no "free shipping" text (FR-014). This makes T016 pass.
-- [ ] T038 [P] [US1] Add the SCSS for the header, side menu, mega-menu, footer and cookie bar under `static/src/scss/layout/` (desktop and 375 px), and register it in `__manifest__.py`.
+- [x] T038 (done 2026-12-15, W2a: RED 11/23 failing, GREEN 24/24 on `taller4`) [P] [US1] Add the SCSS for the header, side menu, mega-menu, footer and cookie bar under `static/src/scss/layout/` (desktop and 375 px), and register it in `__manifest__.py`.
 - [ ] T039 [P] [US1] Add one SCSS file per new or restyled snippet under `static/src/scss/snippets/s_t4_*.scss`, matching PDF pp. 3–7 and the mobile layout on p.25, and register them in `__manifest__.py`.
 - [ ] T040 [US1] Extend `migrations/16.0.2.0.0/post-migrate.py`:
   - set Taller4 `cookies_bar = True`;

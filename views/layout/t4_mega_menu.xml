@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- CATEGORÍAS mega-menu (FR-005, PDF p.9): one column per top public
+         category with its subcategories, built on the server from the
+         2-level product.public.category tree. Opened by t4_header.js. -->
+    <template id="t4_mega_menu" name="Taller4 Mega-menu">
+        <t t-set="t4_mega_tree" t-value="website._t4_category_tree()"/>
+        <div id="t4_mega_menu" class="t4-mega-menu" aria-hidden="true">
+            <div class="t4-mega-inner">
+                <div class="t4-mega-columns">
+                    <div t-foreach="t4_mega_tree" t-as="t4_node" class="t4-mega-col">
+                        <t t-set="t4_top_url" t-value="'/shop/category/%s' % slug(t4_node[0])"/>
+                        <a t-att-href="t4_top_url" class="t4-mega-heading" t-esc="t4_node[0].name"/>
+                        <ul class="t4-mega-list">
+                            <li t-foreach="t4_node[1]" t-as="t4_child">
+                                <a t-att-href="'/shop/category/%s' % slug(t4_child)" t-esc="t4_child.name"/>
+                            </li>
+                        </ul>
+                        <a t-att-href="t4_top_url" class="t4-mega-all">Ver todo <t t-esc="t4_node[0].name.lower()"/></a>
+                    </div>
+                </div>
+                <div class="t4-mega-footer">
+                    <span class="t4-mega-footer-label">SERVICIOS</span>
+                    <a href="/se-parte" class="t4-mega-join">Quiero estar en Taller 4: formulario para marcas y diseñadores <span aria-hidden="true">→</span></a>
+                    <button type="button" class="t4-mega-close">
+                        <t t-call="web_taller4.t4_icon"><t t-set="_icon" t-valuef="close"/><t t-set="_icon_class" t-valuef="t4-ic-sm"/></t>
+                        CERRAR
+                    </button>
+                </div>
+            </div>
+        </div>
+    </template>
+</odoo>

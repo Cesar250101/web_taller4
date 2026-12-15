@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Left side menu opened by the "Menú" button (FR-004, PDF p.8).
+         Bootstrap 5 off-canvas, rendered outside the header so a transformed
+         or sticky header never becomes its containing block. -->
+    <template id="t4_side_menu" name="Taller4 Side Menu">
+        <t t-set="t4_side_tree" t-value="website._t4_category_tree()"/>
+        <div id="t4_side_menu" class="offcanvas offcanvas-start t4-side-menu o_not_editable" tabindex="-1" aria-labelledby="t4_side_menu_title">
+            <div class="t4-side-head">
+                <a href="/" class="t4-logo" id="t4_side_menu_title" aria-label="Taller 4, ir al inicio">
+                    <span class="t4-logo-text">TALLER<span class="t4-logo-dot">·</span>4</span>
+                </a>
+                <button type="button" class="t4-side-close" data-bs-dismiss="offcanvas" aria-label="Cerrar menú">
+                    <t t-call="web_taller4.t4_icon"><t t-set="_icon" t-valuef="close"/></t>
+                </button>
+            </div>
+            <nav class="t4-side-body" aria-label="Menú lateral">
+                <ul class="t4-side-list">
+                    <li><a href="/" class="t4-side-link">INICIO<t t-call="web_taller4.t4_icon"><t t-set="_icon" t-valuef="chevron-right"/></t></a></li>
+                    <li><a href="/coleccion/nuevo" class="t4-side-link">LO NUEVO<t t-call="web_taller4.t4_icon"><t t-set="_icon" t-valuef="chevron-right"/></t></a></li>
+                    <li class="t4-side-group">
+                        <button type="button" class="t4-side-link t4-side-toggle" data-bs-toggle="collapse" data-bs-target="#t4_side_categories" aria-expanded="true" aria-controls="t4_side_categories">CATEGORÍAS<t t-call="web_taller4.t4_icon"><t t-set="_icon" t-valuef="chevron-down"/></t></button>
+                        <ul id="t4_side_categories" class="collapse show t4-side-sublist">
+                            <li t-foreach="t4_side_tree" t-as="t4_node">
+                                <a t-att-href="'/shop/category/%s' % slug(t4_node[0])" class="t4-side-sublink" t-esc="t4_node[0].name"/>
+                            </li>
+                        </ul>
+                    </li>
+                    <li><a href="/marcas" class="t4-side-link">MARCAS<t t-call="web_taller4.t4_icon"><t t-set="_icon" t-valuef="chevron-right"/></t></a></li>
+                    <li><a href="/shop?ofertas=1" class="t4-side-link">OFERTAS<t t-call="web_taller4.t4_icon"><t t-set="_icon" t-valuef="chevron-right"/></t></a></li>
+                    <li><a href="/se-parte" class="t4-side-link">SÉ PARTE<t t-call="web_taller4.t4_icon"><t t-set="_icon" t-valuef="chevron-right"/></t></a></li>
+                    <li><a href="/contacto" class="t4-side-link">NOSOTROS<t t-call="web_taller4.t4_icon"><t t-set="_icon" t-valuef="chevron-right"/></t></a></li>
+                    <li><a href="/contacto" class="t4-side-link">CONTACTO<t t-call="web_taller4.t4_icon"><t t-set="_icon" t-valuef="chevron-right"/></t></a></li>
+                </ul>
+                <ul class="t4-side-extra">
+                    <li t-if="website.t4_community_url">
+                        <a t-att-href="website.t4_community_url" class="t4-side-extra-link t4-community-link" target="_blank" rel="noopener">
+                            <t t-call="web_taller4.t4_icon"><t t-set="_icon" t-valuef="community"/></t>
+                            <span>Comunidad T.4 <small>(acceso marcas)</small></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/my" class="t4-side-extra-link">
+                            <t t-call="web_taller4.t4_icon"><t t-set="_icon" t-valuef="account"/></t>
+                            <span>Mi cuenta</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </template>
+</odoo>

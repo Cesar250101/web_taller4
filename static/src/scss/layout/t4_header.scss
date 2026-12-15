@@ -1,0 +1,224 @@
+// ============================================================
+// Taller4 — Header (FR-002/003, PDF pp. 3 and 25). Scoped to .t4-body.
+// Desktop: [Menú] [logo] [search] [icons] / centered top menu.
+// Mobile (≤ 820px): [Menú] [logo] [icons] / full-width search; the
+// top menu is reached through the side menu.
+// ============================================================
+
+.t4-body {
+    .t4-ic {
+        width: 22px;
+        height: 22px;
+        flex: none;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.4;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+
+        &.t4-ic-sm { width: 14px; height: 14px; }
+    }
+
+    .t4-logo {
+        display: inline-flex;
+        align-items: center;
+        color: var(--t4-graphite);
+        text-decoration: none;
+
+        .t4-logo-text {
+            font: var(--t4-fw-medium) 30px / 1 var(--t4-font-sans);
+            letter-spacing: 0.18em;
+            white-space: nowrap;
+        }
+
+        .t4-logo-dot { margin: 0 0.08em; }
+    }
+
+    .t4-header {
+        position: sticky;
+        top: 0;
+        z-index: 1030;
+        background: var(--t4-paper);
+        border-bottom: 1px solid var(--t4-border);
+        font-family: var(--t4-font-sans);
+        color: var(--t4-graphite);
+    }
+
+    .t4-header-bar {
+        display: grid;
+        grid-template-columns: auto auto minmax(220px, 1fr) auto;
+        grid-template-areas: "menu logo search icons";
+        align-items: center;
+        gap: 32px;
+        max-width: var(--t4-page-max);
+        margin: 0 auto;
+        padding: 18px var(--t4-page-pad);
+    }
+
+    .t4-menu-btn {
+        grid-area: menu;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 0;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font: var(--t4-fw-regular) var(--t4-fs-12) / 1 var(--t4-font-sans);
+        letter-spacing: var(--t4-ls-caps);
+
+        &:hover { color: var(--t4-moon-rock); }
+    }
+
+    .t4-header-bar > .t4-logo { grid-area: logo; }
+
+    .t4-header-search {
+        grid-area: search;
+        min-width: 0;
+
+        .t4-search-form { margin: 0; }
+
+        .input-group {
+            flex-wrap: nowrap;
+            border: 1px solid var(--t4-border-strong);
+            background: var(--t4-paper);
+        }
+
+        .t4-search-input {
+            height: 42px;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            padding: 0 16px;
+            font: var(--t4-fw-light) var(--t4-fs-14) / 1 var(--t4-font-sans);
+            color: var(--t4-graphite);
+            box-shadow: none;
+
+            &::placeholder { color: var(--t4-fg-faint); }
+        }
+
+        .t4-search-btn {
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            color: var(--t4-graphite);
+            padding: 0 14px;
+
+            &:hover { color: var(--t4-moon-rock); }
+        }
+
+        .oe_search_found { display: none; }
+    }
+
+    .t4-header-icons {
+        grid-area: icons;
+        display: flex;
+        align-items: flex-start;
+        gap: 26px;
+    }
+
+    .t4-icon-link {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        color: var(--t4-graphite);
+        text-decoration: none;
+
+        &:hover { color: var(--t4-moon-rock); }
+    }
+
+    .t4-icon-label {
+        font: var(--t4-fw-regular) 10px / 1 var(--t4-font-sans);
+        letter-spacing: var(--t4-ls-caps);
+        white-space: nowrap;
+    }
+
+    .t4-cart-icon { position: relative; display: inline-flex; }
+
+    .t4-cart-count {
+        position: absolute;
+        top: -6px;
+        right: -10px;
+        min-width: 18px;
+        height: 18px;
+        padding: 0 5px;
+        border-radius: var(--t4-radius-pill);
+        background: var(--t4-red);
+        color: #fff;
+        font: var(--t4-fw-medium) 10px / 18px var(--t4-font-sans);
+        text-align: center;
+
+        &:empty { display: none; }
+    }
+
+    // ---- Top menu ----
+    .t4-topnav {
+        display: flex;
+        justify-content: center;
+        gap: 48px;
+        padding: 0 var(--t4-page-pad) 14px;
+    }
+
+    .t4-topnav-link {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 0;
+        border: 0;
+        background: transparent;
+        color: var(--t4-graphite);
+        font: var(--t4-fw-regular) var(--t4-fs-12) / 1 var(--t4-font-sans);
+        letter-spacing: 0.2em;
+        text-decoration: none;
+
+        &::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 1px;
+            background: currentColor;
+            transform: scaleX(0);
+            transition: transform 0.2s ease;
+        }
+
+        &:hover::after,
+        &.active::after { transform: scaleX(1); }
+
+        .t4-ic { transition: transform 0.2s ease; }
+    }
+
+    .t4-header.t4-mega-open .t4-mega-toggle {
+        &::after { transform: scaleX(1); }
+        .t4-ic { transform: rotate(180deg); }
+    }
+
+    @media (max-width: 1100px) {
+        .t4-header-bar { gap: 20px; }
+        .t4-header-icons { gap: 18px; }
+        .t4-topnav { gap: 28px; }
+    }
+
+    @media (max-width: 820px) {
+        .t4-header-bar {
+            grid-template-columns: auto 1fr auto;
+            grid-template-areas:
+                "menu logo icons"
+                "search search search";
+            gap: 12px 14px;
+            padding: 12px var(--t4-page-pad);
+        }
+
+        .t4-header-bar > .t4-logo { justify-self: center; }
+        .t4-logo .t4-logo-text { font-size: 22px; }
+        .t4-menu-btn-label { display: none; }
+        .t4-icon-label { display: none; }
+        .t4-community-link { display: none; }
+        .t4-header-icons { align-items: center; gap: 16px; }
+        .t4-header-search .t4-search-input { height: 38px; }
+        .t4-topnav { display: none; }
+    }
+}
