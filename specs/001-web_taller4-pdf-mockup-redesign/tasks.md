@@ -32,16 +32,16 @@ description: "Task list for the Taller4 website redesign to the developer mockup
 **Purpose**: Dependencies, version and skeleton files.
 
 - [x] T001 (done 2026-12-15: database `taller4`, local, `odoo.conf` + `-d taller4`; results recorded in quickstart.md and research.md R2) Confirm with the user which local test database has `method_minori` and the `Taller4` website, and record the database name and conf file in `specs/001-web_taller4-pdf-mockup-redesign/quickstart.md`. Also record which of `website_sale_wishlist`, `website_sale_loyalty`, `website_sale_delivery`, `website_sale_stock` and `base_vat` are already installed there, and which other websites that database hosts (research.md R2, "Impact on the other websites"). This blocks every test run.
-- [ ] T002 Update `__manifest__.py`:
+- [x] T002 Update `__manifest__.py`:
   - set version `16.0.2.0.0`;
   - add `method_minori`, `website_sale_wishlist`, `website_sale_delivery`, `website_sale_loyalty` and `base_vat` to `depends` (research.md R2);
   - keep the existing data order.
-- [ ] T003 [P] Create the tests package `tests/__init__.py` and a shared fixture `tests/common.py`:
+- [x] T003 [P] Create the tests package `tests/__init__.py` and a shared fixture `tests/common.py`:
   - creates the Taller4 website (or reuses the existing one) and a second website named "Other";
   - creates 2-level public categories Mujer > Sweaters y polerones;
   - creates 2 brands with logos and 15 published products with brand, category and the attributes Color, Talla and Material;
   - creates a pricelist with `discount_policy = 'without_discount'` and one discount rule.
-- [ ] T004 [P] Create the migration skeleton `migrations/16.0.2.0.0/post-migrate.py`. It contains a `migrate(cr, version)` that locates the Taller4 website and logs each step; the steps are filled in by later tasks.
+- [x] T004 [P] Create the migration skeleton `migrations/16.0.2.0.0/post-migrate.py`. It contains a `migrate(cr, version)` that locates the Taller4 website and logs each step; the steps are filled in by later tasks.
 
 ---
 
@@ -51,30 +51,30 @@ description: "Task list for the Taller4 website redesign to the developer mockup
 
 **⚠️ CRITICAL**: no user story work starts until this phase is complete.
 
-- [ ] T005 [P] Write the failing test `tests/test_website_settings.py`:
+- [x] T005 [P] Write the failing test `tests/test_website_settings.py`:
   - `_t4_is_taller4()` is true only for Taller4;
   - `website.t4_contact_email` defaults to `contacto@taller4.cl`;
   - `website.t4_community_url` defaults to empty.
   - Cites data-model.md `website.t4_community_url` and `website.t4_contact_email`.
-- [ ] T006 [P] Write the failing test `tests/test_http_isolation.py` (HttpCase): on the "Other" website, `/`, `/shop`, a product page and `/shop/cart` contain no `t4-` class and no `s_t4_` markup (SC-006). They also contain no wishlist button (`o_add_wishlist`) and no Taller4 delivery carrier, i.e. nothing introduced by the newly installed dependencies. The coupon form and stock messages, which come from modules already installed, stay as they were (research.md R2).
-- [ ] T007 Create `models/website.py`:
+- [x] T006 [P] Write the failing test `tests/test_http_isolation.py` (HttpCase): on the "Other" website, `/`, `/shop`, a product page and `/shop/cart` contain no `t4-` class and no `s_t4_` markup (SC-006). They also contain no wishlist button (`o_add_wishlist`) and no Taller4 delivery carrier, i.e. nothing introduced by the newly installed dependencies. The coupon form and stock messages, which come from modules already installed, stay as they were (research.md R2).
+- [x] T007 Create `models/website.py`:
   - add `t4_community_url` and `t4_contact_email` (data-model.md `website.t4_community_url`, `website.t4_contact_email`) and the method `_t4_is_taller4()`;
   - register the file in `models/__init__.py`;
   - make T005 pass.
-- [ ] T008 [P] Create `models/res_config_settings.py` and `views/res_config_settings_views.xml`, exposing `t4_community_url` and `t4_contact_email` as related fields in the Website settings, inside a "Taller4" block.
-- [ ] T009 [P] Create `models/res_partner.py` with the consent fields `t4_first_name`, `t4_last_name`, `t4_circulo_member`, `t4_terms_accepted_at`, `t4_marketing_optin` and `t4_marketing_optin_at`, following data-model.md `res.partner.t4_first_name`, `res.partner.t4_last_name`, `res.partner.t4_circulo_member`, `res.partner.t4_terms_accepted_at`, `res.partner.t4_marketing_optin` and `res.partner.t4_marketing_optin_at`.
+- [x] T008 [P] Create `models/res_config_settings.py` and `views/res_config_settings_views.xml`, exposing `t4_community_url` and `t4_contact_email` as related fields in the Website settings, inside a "Taller4" block.
+- [x] T009 [P] Create `models/res_partner.py` with the consent fields `t4_first_name`, `t4_last_name`, `t4_circulo_member`, `t4_terms_accepted_at`, `t4_marketing_optin` and `t4_marketing_optin_at`, following data-model.md `res.partner.t4_first_name`, `res.partner.t4_last_name`, `res.partner.t4_circulo_member`, `res.partner.t4_terms_accepted_at`, `res.partner.t4_marketing_optin` and `res.partner.t4_marketing_optin_at`.
   - Add the helper `_t4_set_marketing_optin(value)`, which also stamps `t4_marketing_optin_at`.
-- [ ] T010 [P] Create `models/sale_order.py` with `t4_terms_accepted_at` (data-model.md `sale.order.t4_terms_accepted_at`).
-- [ ] T011 Fix the existing guards so markup does not leak to other websites:
+- [x] T010 [P] Create `models/sale_order.py` with `t4_terms_accepted_at` (data-model.md `sale.order.t4_terms_accepted_at`).
+- [x] T011 Fix the existing guards so markup does not leak to other websites:
   - in `views/website_sale_templates.xml`, wrap the existing `t4-shop-wrapper` classes and the brand-on-card block in `website._t4_is_taller4()`;
   - in `views/layout/t4_header.xml`, switch to the helper;
   - make T006 pass.
-- [ ] T012 [P] Rewrite `static/src/scss/t4_tokens.scss`:
+- [x] T012 [P] (Moon Rock set provisionally to `#6B625C` as `--t4-moon-rock`, pending client confirmation; spec FR-001 not edited) Rewrite `static/src/scss/t4_tokens.scss`:
   - the mockup palette (Moon Rock 17-1210, Warm Gray 2C `#CBC4BC`, rose `#F0DDD7`, graphite `#2A2624`, red `#C62828`) and the Jost and Cormorant Garamond type scale (FR-001), as `--t4-*` custom properties scoped to `.t4-body`;
   - leave `static/src/scss/primary_variables.scss` untouched (research.md R1);
   - Moon Rock has no hex in the spec: sample it from the PDF render (the "Sé parte de Taller 4" band, PDF p.6) with a color picker, use it provisionally, and record it as "pending client confirmation" in spec FR-001 until the client confirms it.
-- [ ] T013 Replace the Google Fonts link in `views/layout/t4_header.xml` (guarded) with Jost and Cormorant Garamond italic.
-- [ ] T014 Run the `web_taller4` tests on the test database and confirm T005 and T006 are green. Record the observed result in the ODD feature document.
+- [x] T013 Replace the Google Fonts link in `views/layout/t4_header.xml` (guarded) with Jost and Cormorant Garamond italic.
+- [x] T014 (done 2026-12-15: RED = both test classes errored in setUpClass on the missing `_t4_disable_wishlist_on_other_websites`; GREEN = 8 tests, 0 failed, 0 errors on `taller4`) Run the `web_taller4` tests on the test database and confirm T005 and T006 are green. Record the observed result in the ODD feature document.
 
 **Checkpoint**: the guard is centralized and the isolation test is green, so story work can start.
 
@@ -147,7 +147,7 @@ description: "Task list for the Taller4 website redesign to the developer mockup
   - set Taller4 `cookies_bar = True`;
   - rebuild the Taller4 top menu: LO NUEVO, CATEGORÍAS, MARCAS, OFERTAS, SÉ PARTE;
   - back up into an `ir.attachment` the HTML of each copy of a module page view that was edited in the website editor for the Taller4 website (keys `web_taller4.*`), then delete those copies (research.md R12).
-- [ ] T040a [US1] Extend `migrations/16.0.2.0.0/post-migrate.py`. For every website other than Taller4, create a website-specific copy with `active=False` of each frontend view that the **newly installed** dependencies add. On `taller4` that means only the `website_sale_wishlist` views that inherit `website_sale.*` or `website.*` templates. Never switch off views of already-installed modules such as loyalty and stock (research.md R2, "Impact on the other websites").
+- [x] T040a [US1] (done in W1 with the new dependency; logic lives in `website._t4_disable_wishlist_on_other_websites()`, which the migration and the test fixture call. It also switches off active website-specific wishlist copies that Odoo creates at install time for websites with an edited header) Extend `migrations/16.0.2.0.0/post-migrate.py`. For every website other than Taller4, create a website-specific copy with `active=False` of each frontend view that the **newly installed** dependencies add. On `taller4` that means only the `website_sale_wishlist` views that inherit `website_sale.*` or `website.*` templates. Never switch off views of already-installed modules such as loyalty and stock (research.md R2, "Impact on the other websites").
   - The step must be idempotent: a second run creates no duplicates.
   - Log every view and website it touches.
   - This makes the dependency part of T006 pass.

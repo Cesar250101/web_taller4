@@ -2,15 +2,19 @@
 <odoo>
     <!-- Override visual de la tienda: agrega wrapper .t4-shop-wrapper
          para aislar los estilos al sitio Taller4.
-         NO se modifica lógica de precios, carrito ni checkout. -->
+         NO se modifica lógica de precios, carrito ni checkout.
+         Guard: the class and the markup are rendered only when
+         website._t4_is_taller4() is true (research.md R1). A dynamic
+         t-attf-class replaces the static class in QWeb, so the original core
+         classes are repeated in it. -->
 
     <template id="t4_shop_products" inherit_id="website_sale.products" name="Taller4 Shop">
-        <xpath expr="//div[hasclass('container')]" position="attributes">
-            <attribute name="class" add="t4-shop-wrapper" separator=" "/>
+        <xpath expr="//div[hasclass('container')][hasclass('oe_website_sale')]" position="attributes">
+            <attribute name="t-attf-class">container oe_website_sale pt-2#{' t4-shop-wrapper' if website and website._t4_is_taller4() else ''}</attribute>
         </xpath>
         <!-- Encabezado de marca cuando se filtra por ?marca_id=X -->
         <xpath expr="//div[hasclass('products_header')]" position="before">
-            <div t-if="t4_marca" class="t4-shop-marca-head">
+            <div t-if="t4_marca and website and website._t4_is_taller4()" class="t4-shop-marca-head">
                 <a href="/marcas" class="t4-shop-marca-back">← Todas las marcas</a>
                 <div class="t4-shop-marca-inner">
                     <img t-if="t4_marca.marca_imagen"
@@ -26,31 +30,36 @@
         </xpath>
     </template>
 
-    <!-- Tarjeta de producto: muestra la marca arriba del nombre -->
+    <!-- Tarjeta de producto: muestra la marca arriba del nombre (solo Taller4) -->
     <template id="t4_products_item_marca" inherit_id="website_sale.products_item" name="Taller4 Marca en tarjeta">
         <xpath expr="//h6[hasclass('o_wsale_products_item_title')]" position="before">
-            <div t-if="product.marca_id" class="t4-card-marca">
-                <a t-att-href="'/shop?marca_id=%s' % product.marca_id.id"
-                   t-esc="product.marca_id.name"/>
-            </div>
+            <!-- Public users have no ACL on method_minori.marcas: read the
+                 brand name with sudo (name and id only). -->
+            <t t-if="website and website._t4_is_taller4()">
+                <t t-set="t4_card_brand" t-value="product.sudo().marca_id"/>
+                <div t-if="t4_card_brand" class="t4-card-marca">
+                    <a t-att-href="'/shop?marca_id=%s' % t4_card_brand.id"
+                       t-esc="t4_card_brand.name"/>
+                </div>
+            </t>
         </xpath>
     </template>
 
     <template id="t4_shop_product" inherit_id="website_sale.product" name="Taller4 Producto">
         <xpath expr="//div[@id='wrap']" position="attributes">
-            <attribute name="class" add="t4-shop-wrapper" separator=" "/>
+            <attribute name="t-attf-class">js_sale o_wsale_product_page#{' t4-shop-wrapper' if website and website._t4_is_taller4() else ''}</attribute>
         </xpath>
     </template>
 
     <template id="t4_cart" inherit_id="website_sale.cart" name="Taller4 Carrito">
         <xpath expr="//div[@id='wrap']" position="attributes">
-            <attribute name="class" add="t4-shop-wrapper" separator=" "/>
+            <attribute name="t-attf-class">#{'t4-shop-wrapper' if website and website._t4_is_taller4() else ''}</attribute>
         </xpath>
     </template>
 
     <template id="t4_checkout" inherit_id="website_sale.checkout" name="Taller4 Checkout">
         <xpath expr="//div[@id='wrap']" position="attributes">
-            <attribute name="class" add="t4-shop-wrapper" separator=" "/>
+            <attribute name="t-attf-class">#{'t4-shop-wrapper' if website and website._t4_is_taller4() else ''}</attribute>
         </xpath>
     </template>
 </odoo>
