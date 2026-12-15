@@ -3,6 +3,9 @@
 // Scoped to .t4-body.
 // ============================================================
 .t4-body .s_t4_new_arrivals {
+    // Body loaded at view time (T041b): reserve its height meanwhile.
+    .t4-snippet-body:empty { min-height: clamp(320px, 30vw, 460px); }
+
     .t4-product-row {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));

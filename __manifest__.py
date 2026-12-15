@@ -79,6 +79,7 @@
             # JavaScript
             'web_taller4/static/src/js/snippets/s_t4_hero/000.js',
             'web_taller4/static/src/js/snippets/s_t4_new_arrivals/000.js',
+            'web_taller4/static/src/js/snippets/s_t4_brands/000.js',
             'web_taller4/static/src/js/t4_header.js',
             'web_taller4/static/src/js/t4_marquee.js',
         ],

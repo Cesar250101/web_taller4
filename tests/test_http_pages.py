@@ -194,44 +194,16 @@ class TestHttpHome(T4HttpCase):
         self.assertIn('WEBPAY', text)
         self.assertIn('LUIS PASTEUR 6677', text)
 
-    def test_new_arrivals_list_new_products_with_real_price(self):
-        ribbon = self.env['product.ribbon'].create({
-            'html': 'Nuevo', 'tipo': 'nuevo',
-            'bg_color': '#FFFFFF', 'text_color': '#000000',
-        })
-        new_products = self.products[:5]
-        new_products.write({'website_ribbon_id': ribbon.id})
+    def test_dynamic_sections_link_to_listings(self):
+        """Products and brands load client-side (test_snippet_routes.py);
+        the static part of both sections stays in the page."""
         _page, tree = self._home()
-        section = self._section(tree, 's_t4_new_arrivals')
-        cards = section.xpath('.//*[contains(@class, "t4-product-card")]')
-        self.assertEqual(len(cards), 4)
-        names = {' '.join(c.xpath('.//*[contains(@class, "t4-product-name")]')[0].text_content().split())
-                 for c in cards}
-        self.assertTrue(names <= set(new_products.mapped('name')))
-        for card in cards:
-            self.assertIn('NUEVO', card.text_content().upper())
-            price = card.xpath('.//*[contains(@class, "t4-product-price")]')[0].text_content()
-            self.assertRegex(price, r'\d')
-            self.assertNotIn('XX', price)
-        self.assertTrue(section.xpath('.//a[@href="/coleccion/nuevo"]'))
-
-    def test_new_arrivals_ignore_products_not_marked_new(self):
-        _page, tree = self._home()
-        section = self._section(tree, 's_t4_new_arrivals')
-        names = ' '.join(section.text_content().split())
-        self.assertNotIn('T4 Test Product', names)
-
-    def test_brands_strip_with_logo_and_text_tiles(self):
-        brand_a, brand_b = self.brands
-        brand_b.marca_imagen = False
-        _page, tree = self._home()
-        section = self._section(tree, 's_t4_brands')
-        self.assertTrue(section.xpath('.//*[contains(@class, "t4-marquee")]'))
-        self.assertTrue(section.xpath('.//img[@src="/t4/marca/%s/logo"]' % brand_a.id))
-        text_tiles = [' '.join(t.text_content().split()) for t in section.xpath(
-            './/*[contains(@class, "t4-brand-tile-text")]')]
-        self.assertIn(brand_b.name, text_tiles)
-        self.assertTrue(section.xpath('.//a[@href="/marcas"]'))
+        new_arrivals = self._section(tree, 's_t4_new_arrivals')
+        self.assertIn('Lo nuevo', new_arrivals.text_content())
+        self.assertTrue(new_arrivals.xpath('.//a[@href="/coleccion/nuevo"]'))
+        brands = self._section(tree, 's_t4_brands')
+        self.assertIn('NUESTRAS MARCAS', brands.text_content())
+        self.assertTrue(brands.xpath('.//a[@href="/marcas"]'))
 
     def test_static_sections_copy_and_links(self):
         _page, tree = self._home()

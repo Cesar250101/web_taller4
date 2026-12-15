@@ -158,7 +158,7 @@ description: "Task list for the Taller4 website redesign to the developer mockup
   3. the "Other" website has the dependency views inactive;
   4. running the migration again changes nothing.
   - Record the observed results.
-- [ ] T041b [US1] (added after W2b; reason: once the Home is saved in the website editor, the QWeb inside `s_t4_new_arrivals` and `s_t4_brands` is stored as static HTML, so brands stop rotating and "Lo nuevo" stops updating. This breaks FR-012/FR-013/SC-005.)
+- [x] T041b [US1] (done 2026-12-15, W2c: routes `/t4/snippet/new_arrivals` and `/t4/snippet/brands` + publicWidgets `T4NewArrivals`/`T4Brands` on base `T4SnippetBody`; snippets keep an empty `.t4-snippet-body`; tests `test_snippet_routes.py` RED 12 failing of 42, GREEN 42/42) (added after W2b; reason: once the Home is saved in the website editor, the QWeb inside `s_t4_new_arrivals` and `s_t4_brands` is stored as static HTML, so brands stop rotating and "Lo nuevo" stops updating. This breaks FR-012/FR-013/SC-005.)
   - Make both sections load their content at view time: a small JSON route (e.g. `/t4/snippet/new_arrivals`, `/t4/snippet/brands`, Taller4 only) plus a publicWidget that fills the snippet body on start, in the same way as Odoo's dynamic snippets. The saved HTML then keeps only an empty shell.
   - Add a test that saves the Home arch with static content in those sections and checks that the JSON routes return rotated and current data.
 
