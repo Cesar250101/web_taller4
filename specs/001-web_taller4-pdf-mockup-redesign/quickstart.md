@@ -59,3 +59,43 @@ Expected: the upgrade runs without errors, the migration to `16.0.2.0.0` logs th
 ## Visual fidelity
 
 Take screenshots of each PDF view at 1440 px and 375 px and review them side by side with the PDF pages listed in the spec. The reviewer signs off view by view (SC-001).
+
+## US2 continuation — 2026-12-15
+
+- Resumed the existing uncommitted listing/search implementation (T042–T054).
+  No prior RED evidence accompanied these files; the continuation must not claim
+  that their original test-first cycle was observed.
+- Added the missing `static/src/scss/shop/t4_products.scss` asset, including the
+  three-column desktop grid, two-column phone grid, collapsible filters,
+  numbered pager, sale prices, and native autocomplete styling.
+- Reviewed the source PDF pages 10–11. The automated browser entry point returned
+  `No browser is available`; the 1440/375 px visual and interactive review of the
+  listing remains pending. SCSS compilation and HTTP assertions do not establish
+  visual fidelity or verify the client-side filter/quick-add interactions.
+- Local upgrade to `16.0.2.0.2` ran the listing migration: website 2 page size
+  changed from 20 to 12; `search_text_filled = 0`. Other website settings were
+  left unchanged by that migration.
+- The first full run executed 81 tests: 2 failures and 1 error. The sales-ordering
+  checks exposed SQL NULL quantities preceding numbers in descending order.
+  Added `default=0` and a `16.0.2.0.3` migration that initialized 22,938 legacy
+  quantities on the local database. The quick-add fixture also needed a name
+  that places its product on the first page. HTTP helpers now flush pending
+  fixture writes before making requests.
+- SC-003: all 10/10 queries passed against the controlled test catalog. This
+  measures search behavior with known products, not coverage of the live catalog.
+- Variant cards currently link to the product page to choose options. The
+  in-listing native variant configurator requested in research R4 remains open;
+  single-variant quick-add is implemented, with the US4 notice still pending.
+- Focused run on `16.0.2.0.3`: 26 tests, 0 failures, 0 errors
+  (`TestHttpShop`, `TestShopUpgrade`, `TestSalesQty`), including a new combined
+  brand/size/color/material/price filter test and legacy NULL migration test.
+  Logs: workspace `tmp/t4_us2_tests.log` (full initial run) and
+  `tmp/t4_us2_verify.log` (focused corrected run). A full suite was not repeated
+  after the correction. The pre-existing `queue.job.lock has no table` registry
+  error also appears, independently of the test result.
+- Added a separate rotation regression: selecting a brand incorrectly moved it
+  to the front. Observed RED 1/1, removed that promotion, then GREEN 4/4
+  `TestShopUpgrade` tests (migration checks plus brand order). Logs:
+  `tmp/t4_us2_rotation_red.log`, `tmp/t4_us2_rotation_green.log`.
+- Continuation point: finish T051 (variant configurator), then complete T055 in a browser
+  before closing US2. US3 and subsequent phases remain unstarted.

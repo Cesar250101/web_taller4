@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Daily update of product.template.t4_sales_qty, the units sold in
+         the last 90 days used by the "Más vendido" sort (research.md R4). -->
+    <data noupdate="1">
+        <record id="ir_cron_t4_update_sales_qty" model="ir.cron">
+            <field name="name">Taller4: actualizar unidades vendidas (Más vendido)</field>
+            <field name="model_id" ref="product.model_product_template"/>
+            <field name="state">code</field>
+            <field name="code">model._t4_cron_update_sales_qty()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="doall" eval="False"/>
+            <field name="active" eval="True"/>
+        </record>
+    </data>
+</odoo>

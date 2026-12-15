@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Taller4 product listing (US2, FR-015–FR-019, PDF pp. 10–11).
+         Rendered instead of the native #wrap of website_sale.products only
+         when website._t4_is_taller4() (see t4_shop_products in
+         website_sale_templates.xml); other websites keep the native page.
+         Values come from WebsiteSaleMarca._t4_listing_values. -->
+    <template id="t4_products_listing" name="Taller4 Listado de productos">
+        <div id="wrap" class="t4-shop t4-shop-wrapper">
+            <div class="oe_structure oe_empty oe_structure_not_nearest" id="oe_structure_t4_shop_1"/>
+
+            <section class="t4-shop-head">
+                <div class="t4-container">
+                    <ol class="t4-breadcrumb">
+                        <li><a href="/">Inicio</a></li>
+                        <t t-if="t4_ofertas and not category">
+                            <li><span>Ofertas</span></li>
+                        </t>
+                        <t t-else="">
+                            <li>
+                                <a t-if="category" href="/shop">Categorías</a>
+                                <span t-else="">Categorías</span>
+                            </li>
+                            <t t-if="category">
+                                <t t-foreach="category.parents_and_self" t-as="t4_crumb">
+                                    <li>
+                                        <span t-if="t4_crumb == category" t-field="t4_crumb.name"/>
+                                        <a t-else="" t-att-href="'/shop/category/%s' % slug(t4_crumb)" t-field="t4_crumb.name"/>
+                                    </li>
+                                </t>
+                            </t>
+                        </t>
+                    </ol>
+
+                    <nav t-if="t4_tabs" class="t4-shop-tabs" aria-label="Categorías">
+                        <a t-foreach="t4_tabs" t-as="t4_tab"
+                           t-att-href="'/shop/category/%s' % slug(t4_tab)"
+                           t-attf-class="t4-shop-tab #{'active' if t4_tab == t4_top_category else ''}"
+                           t-field="t4_tab.name"/>
+                    </nav>
+
+                    <h1 class="t4-shop-title" t-esc="t4_title"/>
+
+                    <div t-if="t4_top_category and t4_chips" class="t4-shop-chips">
+                        <a t-att-href="'/shop/category/%s' % slug(t4_top_category)"
+                           t-attf-class="t4-chip #{'active' if category == t4_top_category else ''}">Ver todo</a>
+                        <a t-foreach="t4_chips" t-as="t4_chip"
+                           t-att-href="'/shop/category/%s' % slug(t4_chip)"
+                           t-attf-class="t4-chip #{'active' if t4_chip in category.parents_and_self else ''}"
+                           t-field="t4_chip.name"/>
+                    </div>
+                </div>
+            </section>
+
+            <div class="t4-container t4-shop-body">
+                <t t-call="web_taller4.t4_shop_filters"/>
+
+                <div class="t4-results">
+                    <div class="t4-results-bar">
+                        <button type="button" class="t4-filters-toggle" data-bs-toggle="collapse"
+                                data-bs-target="#t4_filters" aria-controls="t4_filters" aria-expanded="false">
+                            Filtrar<span t-if="t4_has_filters" class="t4-filters-dot" aria-label="filtros activos"/>
+                        </button>
+                        <p class="t4-results-count">Mostrando <t t-esc="t4_first"/>–<t t-esc="t4_last"/> de <t t-esc="search_count"/> <t t-if="search_count == 1">producto</t><t t-else="">productos</t></p>
+                        <label class="t4-sort">
+                            <span class="t4-sort-label">Ordenar por</span>
+                            <select class="t4-sort-select" aria-label="Ordenar por">
+                                <option t-foreach="t4_sort_options" t-as="t4_sort"
+                                        t-att-value="t4_sort['url']"
+                                        t-att-selected="'selected' if t4_sort['selected'] else None"
+                                        t-esc="t4_sort['label']"/>
+                            </select>
+                        </label>
+                    </div>
+
+                    <p t-if="original_search and products" class="t4-shop-notice">
+                        No hay resultados para «<t t-esc="original_search"/>». Mostrando resultados para «<t t-esc="search"/>».
+                    </p>
+
+                    <div t-if="products" class="t4-product-grid">
+                        <t t-foreach="products" t-as="product">
+                            <t t-call="web_taller4.t4_shop_card"/>
+                        </t>
+                    </div>
+                    <t t-else="" t-call="web_taller4.t4_shop_empty"/>
+
+                    <t t-call="web_taller4.t4_pager"/>
+                </div>
+            </div>
+
+            <div class="oe_structure oe_empty oe_structure_not_nearest" id="oe_structure_t4_shop_2"/>
+        </div>
+    </template>
+
+    <!-- "Filtrar por" column: Modelo, Talla, Marca, Color, Precio, Material
+         and any other attribute. One GET form; changes are submitted by
+         T4ShopListing (static/src/js/shop/t4_products.js). Price ranges
+         are links mapped to the native min_price / max_price. -->
+    <template id="t4_shop_filters" name="Taller4 Filtros del listado">
+        <t t-set="t4_size_names" t-value="('talla', 'tallas', 'size')"/>
+        <aside id="t4_filters" class="t4-filters collapse">
+            <div class="t4-filters-head">
+                <span class="t4-filters-label">Filtrar por</span>
+                <a class="t4-filters-clear" t-att-href="t4_clear_url">Limpiar filtros</a>
+            </div>
+            <form class="t4-filter-form" method="get" t-att-action="t4_url">
+                <input t-if="search" type="hidden" name="search" t-att-value="original_search or search"/>
+                <input t-if="order" type="hidden" name="order" t-att-value="order"/>
+                <input t-if="t4_ofertas" type="hidden" name="ofertas" value="1"/>
+                <input t-if="request.params.get('min_price')" type="hidden" name="min_price" t-att-value="request.params.get('min_price')"/>
+                <input t-if="request.params.get('max_price')" type="hidden" name="max_price" t-att-value="request.params.get('max_price')"/>
+
+                <details t-if="t4_model_categs" class="t4-filter-group" open="open">
+                    <summary class="t4-filter-title">Modelo</summary>
+                    <label t-foreach="t4_model_categs" t-as="t4_model" class="t4-check">
+                        <input type="checkbox" name="subcateg" t-att-value="t4_model.id"
+                               t-att-checked="'checked' if t4_model.id in t4_subcateg_ids else None"/>
+                        <span class="t4-check-box"/>
+                        <span t-field="t4_model.name"/>
+                    </label>
+                </details>
+
+                <t t-foreach="attributes" t-as="t4_attr">
+                    <details t-if="t4_attr.display_type != 'color' and (t4_attr.name or '').strip().lower() in t4_size_names"
+                             class="t4-filter-group" open="open">
+                        <summary class="t4-filter-title">Talla</summary>
+                        <div class="t4-size-grid">
+                            <label t-foreach="t4_attr.value_ids" t-as="t4_value"
+                                   t-attf-class="t4-size #{'active' if t4_value.id in attrib_set else ''}">
+                                <input type="checkbox" name="attrib" t-att-value="'%s-%s' % (t4_attr.id, t4_value.id)"
+                                       t-att-checked="'checked' if t4_value.id in attrib_set else None"/>
+                                <span t-field="t4_value.name"/>
+                            </label>
+                        </div>
+                    </details>
+                </t>
+
+                <details t-if="t4_filter_brands" class="t4-filter-group t4-filter-brands" open="open">
+                    <summary class="t4-filter-title">Marca</summary>
+                    <t t-foreach="t4_filter_brands" t-as="t4_brand">
+                        <label t-attf-class="t4-check #{'t4-check-extra' if t4_brand_index &gt;= t4_brands_visible and t4_brand[0] not in t4_marca_ids else ''}">
+                            <input type="checkbox" name="marca_ids" t-att-value="t4_brand[0]"
+                                   t-att-checked="'checked' if t4_brand[0] in t4_marca_ids else None"/>
+                            <span class="t4-check-box"/>
+                            <span class="t4-filter-brand" t-esc="t4_brand[1]"/>
+                        </label>
+                    </t>
+                    <button t-if="len(t4_filter_brands) &gt; t4_brands_visible" type="button" class="t4-filter-more">
+                        Ver todas (<t t-esc="len(t4_filter_brands)"/>)
+                    </button>
+                </details>
+
+                <t t-foreach="attributes" t-as="t4_attr">
+                    <details t-if="t4_attr.display_type == 'color'" class="t4-filter-group" open="open">
+                        <summary class="t4-filter-title">Color</summary>
+                        <div class="t4-swatches">
+                            <label t-foreach="t4_attr.value_ids" t-as="t4_value"
+                                   t-attf-class="t4-swatch #{'active' if t4_value.id in attrib_set else ''}"
+                                   t-attf-style="background-color: #{t4_value.html_color or t4_value.name}"
+                                   t-att-title="t4_value.name">
+                                <input type="checkbox" name="attrib" t-att-value="'%s-%s' % (t4_attr.id, t4_value.id)"
+                                       t-att-checked="'checked' if t4_value.id in attrib_set else None"
+                                       t-att-aria-label="t4_value.name"/>
+                            </label>
+                        </div>
+                    </details>
+                </t>
+
+                <details class="t4-filter-group" open="open">
+                    <summary class="t4-filter-title">Precio</summary>
+                    <a t-foreach="t4_price_ranges" t-as="t4_range" t-att-href="t4_range['url']"
+                       t-attf-class="t4-check t4-price-range #{'active' if t4_range['active'] else ''}">
+                        <span class="t4-check-box"/>
+                        <span t-esc="t4_range['label']"/>
+                    </a>
+                </details>
+
+                <t t-foreach="attributes" t-as="t4_attr">
+                    <details t-if="t4_attr.display_type != 'color' and (t4_attr.name or '').strip().lower() not in t4_size_names"
+                             class="t4-filter-group">
+                        <summary class="t4-filter-title" t-esc="t4_attr.name"/>
+                        <label t-foreach="t4_attr.value_ids" t-as="t4_value" class="t4-check">
+                            <input type="checkbox" name="attrib" t-att-value="'%s-%s' % (t4_attr.id, t4_value.id)"
+                                   t-att-checked="'checked' if t4_value.id in attrib_set else None"/>
+                            <span class="t4-check-box"/>
+                            <span t-field="t4_value.name"/>
+                        </label>
+                    </details>
+                </t>
+                <noscript><button type="submit" class="t4-btn">Aplicar filtros</button></noscript>
+            </form>
+        </aside>
+    </template>
+
+    <!-- Product card: "NUEVO" and "-XX%" badges, red sale price with the
+         struck-through regular price, round quick-add button (FR-018/019).
+         Products with variants link to their page to choose one. -->
+    <template id="t4_shop_card" name="Taller4 Tarjeta de producto">
+        <t t-set="t4_prices" t-value="get_product_prices(product)"/>
+        <t t-set="t4_on_sale" t-value="'base_price' in t4_prices and t4_prices['base_price'] &gt; t4_prices['price_reduce']"/>
+        <t t-set="t4_categ_label" t-value="website._t4_product_category_label(product)"/>
+        <article class="t4-product-card">
+            <div class="t4-product-media">
+                <a t-att-href="product.website_url" tabindex="-1">
+                    <img t-att-src="'/web/image/product.template/%s/image_512' % product.id"
+                         t-att-alt="product.name" loading="lazy"/>
+                </a>
+                <div class="t4-badges">
+                    <span t-if="product.sudo().website_ribbon_id.tipo == 'nuevo'" class="t4-badge">NUEVO</span>
+                    <span t-if="t4_on_sale" class="t4-badge t4-badge-sale">-<t t-esc="product._t4_discount_percent(t4_prices['base_price'], t4_prices['price_reduce'])"/>%</span>
+                </div>
+                <t t-if="product._website_show_quick_add()">
+                    <button t-if="product.product_variant_count == 1" type="button"
+                            class="t4-quick-add" t-att-data-product-id="product.product_variant_id.id"
+                            aria-label="Agregar al carro">
+                        <t t-call="web_taller4.t4_quick_add_icon"/>
+                    </button>
+                    <a t-else="" class="t4-quick-add" t-att-href="product.website_url" aria-label="Elegir opciones">
+                        <t t-call="web_taller4.t4_quick_add_icon"/>
+                    </a>
+                </t>
+            </div>
+            <p t-if="t4_categ_label" class="t4-product-cat" t-esc="t4_categ_label"/>
+            <a class="t4-product-name" t-att-href="product.website_url" t-esc="product.name"/>
+            <p class="t4-product-price">
+                <t t-if="t4_prices['price_reduce'] or not website.prevent_zero_price_sale">
+                    <span t-attf-class="#{'t4-price-sale' if t4_on_sale else ''}" t-esc="t4_prices['price_reduce']"
+                          t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                    <del t-if="t4_on_sale" class="t4-product-price-old" t-esc="t4_prices['base_price']"
+                         t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                </t>
+                <span t-else="" t-field="website.prevent_zero_price_sale_text"/>
+            </p>
+        </article>
+    </template>
+
+    <template id="t4_quick_add_icon" name="Taller4 Ícono agregar al carro">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/><path d="M12 11.5v5M9.5 14h5"/></svg>
+    </template>
+
+    <!-- Empty states (spec edge cases): no search results suggests the top
+         categories; a filter combination without results offers
+         "Limpiar filtros". -->
+    <template id="t4_shop_empty" name="Taller4 Listado vacío">
+        <div class="t4-shop-empty">
+            <t t-if="search and not t4_has_filters">
+                <p class="t4-shop-empty-title">No encontramos resultados para «<t t-esc="original_search or search"/>».</p>
+                <p class="t4-shop-empty-text">Prueba con otra palabra o explora nuestras categorías:</p>
+            </t>
+            <t t-else="">
+                <p class="t4-shop-empty-title">No hay productos que coincidan con estos filtros.</p>
+                <a t-if="t4_has_filters" class="t4-btn t4-btn-dark" t-att-href="t4_clear_url">Limpiar filtros</a>
+            </t>
+            <div t-if="t4_tabs" class="t4-shop-empty-cats">
+                <a t-foreach="t4_tabs" t-as="t4_tab" class="t4-chip"
+                   t-att-href="'/shop/category/%s' % slug(t4_tab)" t-field="t4_tab.name"/>
+            </div>
+        </div>
+    </template>
+
+    <!-- Numbered pager with previous/next and ellipsis (FR-017), built on the
+         native pager values; no "load more". -->
+    <template id="t4_pager" name="Taller4 Paginador">
+        <nav t-if="pager['page_count'] &gt; 1" class="t4-pager" aria-label="Páginas">
+            <t t-set="t4_pages" t-value="pager['pages']"/>
+            <t t-set="t4_page" t-value="pager['page']['num']"/>
+            <a t-if="t4_page &gt; 1" class="t4-pager-arrow" t-att-href="pager['page_previous']['url']" aria-label="Página anterior">‹</a>
+            <span t-else="" class="t4-pager-arrow disabled" aria-hidden="true">‹</span>
+            <t t-if="t4_pages[0]['num'] &gt; 1">
+                <a class="t4-pager-num" t-att-href="pager['page_first']['url']">1</a>
+                <span t-if="t4_pages[0]['num'] &gt; 2" class="t4-pager-gap">…</span>
+            </t>
+            <t t-foreach="t4_pages" t-as="t4_p">
+                <span t-if="t4_p['num'] == t4_page" class="t4-pager-num active" aria-current="page" t-esc="t4_p['num']"/>
+                <a t-else="" class="t4-pager-num" t-att-href="t4_p['url']" t-esc="t4_p['num']"/>
+            </t>
+            <t t-if="t4_pages[-1]['num'] &lt; pager['page_count']">
+                <span t-if="t4_pages[-1]['num'] &lt; pager['page_count'] - 1" class="t4-pager-gap">…</span>
+                <a class="t4-pager-num" t-att-href="pager['page_last']['url']" t-esc="pager['page_count']"/>
+            </t>
+            <a t-if="t4_page &lt; pager['page_count']" class="t4-pager-arrow" t-att-href="pager['page_next']['url']" aria-label="Página siguiente">›</a>
+            <span t-else="" class="t4-pager-arrow disabled" aria-hidden="true">›</span>
+        </nav>
+    </template>
+</odoo>

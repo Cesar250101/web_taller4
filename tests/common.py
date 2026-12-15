@@ -14,6 +14,24 @@ TINY_PNG = (
 )
 
 
+def t4_search_options(**extra):
+    """Minimal options for ``website._search_with_fuzzy`` on products, as the
+    shop builds them, without the rendering parts."""
+    options = {
+        'displayDescription': False,
+        'displayDetail': False,
+        'displayExtraDetail': False,
+        'displayExtraLink': False,
+        'displayImage': False,
+        'allowFuzzy': True,
+    }
+    options.update(extra)
+    return options
+
+
+T4_SEARCH_ORDER = 'is_published desc, website_sequence asc, id desc'
+
+
 class T4FixtureMixin:
 
     @classmethod

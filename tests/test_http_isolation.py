@@ -52,7 +52,8 @@ class TestHttpIsolation(T4HttpCase):
         self.website_taller4.domain = self.base_url()
         page = self._fetch('/shop')
         self.assertIn('t4-shop-wrapper', self._t4_class_tokens(page))
-        self.assertIn('t4-card-marca', self._t4_class_tokens(page))
+        # Brand names are read with sudo for the brand filter (US2).
+        self.assertIn('t4-filter-brand', self._t4_class_tokens(page))
         self.assertIn('T4 Test Brand A', page)
 
     def test_other_website_renders_no_wishlist(self):

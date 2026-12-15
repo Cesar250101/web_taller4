@@ -174,16 +174,16 @@ description: "Task list for the Taller4 website redesign to the developer mockup
 
 ### Tests for User Story 2
 
-- [ ] T042 [P] [US2] Write the failing test `tests/test_offers.py`:
+- [x] T042 (2026-12-15 continuation: inherited tests, original RED not recorded; 7/7 pass in the full run) [P] [US2] Write the failing test `tests/test_offers.py`:
   - for a pricelist with `without_discount`, a discounted product is "on sale" with a percentage rounded from `list_price` and `price`, and an undiscounted one is not (FR-019);
   - the `ofertas=1` domain returns exactly the discounted products;
   - an expired pricelist item drops the product (spec edge case).
-- [ ] T043 [P] [US2] Write the failing test `tests/test_search_text.py`:
+- [x] T043 (2026-12-15 continuation: inherited tests, original RED not recorded; 8/8 pass including SC-003 10/10 queries) [P] [US2] Write the failing test `tests/test_search_text.py`:
   - `product.template.t4_search_text` (data-model.md `product.template.t4_search_text`) is lowercase and accent-free and includes the brand and category names;
   - it recomputes when the name, brand or categories change;
   - the Taller4 search for "chaketa", "ANTEOJO" and "ceramica" finds "Chaqueta", "Anteojos" and "Cerámica".
-- [ ] T044 [P] [US2] Write the failing test `tests/test_sales_qty.py`: the cron method sets `product.template.t4_sales_qty` (data-model.md `product.template.t4_sales_qty`) from confirmed sale and POS lines of the last 90 days and ignores cancelled and older lines.
-- [ ] T045 [P] [US2] Write the failing HttpCase test `tests/test_http_shop.py`:
+- [x] T044 (2026-12-15: inherited tests; observed RED in sortable-quantity check, then GREEN 5/5 after zero initialization; POS aggregation is mocked plus a real query smoke check) [P] [US2] Write the failing test `tests/test_sales_qty.py`: the cron method sets `product.template.t4_sales_qty` (data-model.md `product.template.t4_sales_qty`) from confirmed sale and POS lines of the last 90 days and ignores cancelled and older lines.
+- [x] T045 (2026-12-15: observed ordering failure and quick-add fixture error; corrected fixtures and NULL sort behavior; final 18/18 HTTP tests pass) [P] [US2] Write the failing HttpCase test `tests/test_http_shop.py`:
   - on Taller4, `/shop` shows 12 products and a pager;
   - `marca_ids=` with 2 brands filters correctly, and `marca_id=` still works;
   - `order=t4_sales_qty desc` and `order=name desc` are accepted;
@@ -192,35 +192,35 @@ description: "Task list for the Taller4 website redesign to the developer mockup
 
 ### Implementation for User Story 2
 
-- [ ] T046 [US2] Create `models/product_template.py`:
+- [x] T046 (2026-12-15: inherited implementation verified; added default zero and legacy NULL normalization to fix descending sales ordering) [US2] Create `models/product_template.py`:
   - `t4_search_text`, a stored compute with explicit depends (data-model.md `product.template.t4_search_text`), with Python normalization that strips accents (`unicodedata`) and lowercases;
   - `t4_sales_qty`, an indexed integer (data-model.md `product.template.t4_sales_qty`);
   - `_t4_cron_update_sales_qty()`;
   - `_t4_sale_info(website)`, returning `{on_sale, percent, list_price, price}` from `_get_combination_info` for the website pricelist (research.md R5).
   - This makes T042 (helper part), T043 (field part) and T044 pass.
-- [ ] T047 [P] [US2] Create `data/t4_cron.xml`, a daily `ir.cron` that calls `_t4_cron_update_sales_qty`, and register it in `__manifest__.py`.
-- [ ] T048 [US2] Extend the Taller4 product search in `models/product_template.py` by overriding `_search_get_detail` when the website is Taller4 (research.md R6):
+- [x] T047 (2026-12-15: cron registered and configuration test passes) [P] [US2] Create `data/t4_cron.xml`, a daily `ir.cron` that calls `_t4_cron_update_sales_qty`, and register it in `__manifest__.py`.
+- [x] T048 (2026-12-15: normalization, recomputation and tolerant search tests pass; SC-003 10/10) [US2] Extend the Taller4 product search in `models/product_template.py` by overriding `_search_get_detail` when the website is Taller4 (research.md R6):
   - add `t4_search_text` to the search and fuzzy fields;
   - normalize the search term the same way before matching.
   - This makes the search part of T043 pass.
-- [ ] T049 [P] [US2] Create `models/method_minori_marcas.py`, which inherits `method_minori.marcas` with `website.searchable.mixin` so brands appear in autocomplete with their logo URL and the link `/shop?marca_ids=<id>` (data-model.md, method_minori.marcas).
-- [ ] T050 [US2] Extend `controllers/main.py` (`WebsiteSaleMarca`), Taller4 only:
+- [x] T049 (2026-12-15: public autocomplete and restricted brand payload tests pass; no public brand ACL added) [P] [US2] Create `models/method_minori_marcas.py`, which inherits `method_minori.marcas` with `website.searchable.mixin` so brands appear in autocomplete with their logo URL and the link `/shop?marca_ids=<id>` (data-model.md, method_minori.marcas).
+- [x] T050 (2026-12-15: multi-brand/legacy alias, model, offers, sorting, pager and other-website checks pass) [US2] Extend `controllers/main.py` (`WebsiteSaleMarca`), Taller4 only:
   - multi-value `marca_ids` with `marca_id` kept as an alias;
   - `subcateg`;
   - `ofertas=1`, using the pricelist-item pre-filter and then `_t4_sale_info`;
   - the extra sort options `name desc` and `t4_sales_qty desc` in `_get_search_order`;
   - every filter kept in `_shop_get_query_url_kwargs` (contracts/routes.md, shop extensions).
   - This makes T042 (domain part) and T045 pass.
-- [ ] T051 [US2] Rebuild the listing templates in `views/shop/t4_products.xml`, inheriting `website_sale.products`, `website_sale.products_item` and the attribute filter templates behind the guard:
+- [ ] T051 (partially implemented 2026-12-15: listing, filters, badges, prices and single-variant quick-add are present; variant cards currently link to the product page instead of opening the in-listing configurator from research R4; browser interactions not verified) [US2] Rebuild the listing templates in `views/shop/t4_products.xml`, inheriting `website_sale.products`, `website_sale.products_item` and the attribute filter templates behind the guard:
   - breadcrumb (Inicio / Categorías / <cat>), top-category tabs and subcategory chips with "Ver todo";
   - "Mostrando a–b de N productos" and the sort selector;
   - a collapsible "Filtrar por" column: Modelo, Talla, Marca (rotated order from `_t4_brands_rotated`), Color as swatches, Precio as the 4 ranges from the PDF mapped to `min_price`/`max_price`, Material; plus "Limpiar filtros";
   - product cards with the "NUEVO" or "-XX%" badge, the red sale price with the struck-through regular price, and the round quick-add button (FR-015–FR-019);
   - an empty state with "Limpiar filtros".
-- [ ] T052 [P] [US2] Restyle the search autocomplete and the "no results" page in `views/shop/t4_products.xml` (scoped), suggesting top categories when nothing matches (spec edge case).
-- [ ] T053 [P] [US2] Add `static/src/scss/shop/t4_products.scss` for the listing, filters, cards, pager and autocomplete (desktop and mobile), and register it in `__manifest__.py`.
-- [ ] T054 [US2] Extend `migrations/16.0.2.0.0/post-migrate.py` to set Taller4 `shop_ppg = 12`, and enable the website's search autocomplete options if needed.
-- [ ] T055 [US2] Upgrade, run the tests, and run quickstart checks 5, 6 and 7 (grid). Record how many of the 10 SC-003 queries pass.
+- [x] T052 (2026-12-15: empty state suggests categories; public autocomplete HTTP test passes; native autocomplete styling scoped in T053 SCSS, visual review pending T055) [P] [US2] Restyle the search autocomplete and the "no results" page in `views/shop/t4_products.xml` (scoped), suggesting top categories when nothing matches (spec edge case).
+- [x] T053 (done 2026-12-15: missing asset added and registered; standalone SCSS compilation passes, all generated selectors scoped under `.t4-body`; visual/browser verification pending in T055) [P] [US2] Add `static/src/scss/shop/t4_products.scss` for the listing, filters, cards, pager and autocomplete (desktop and mobile), and register it in `__manifest__.py`.
+- [x] T054 (2026-12-15: delivered through incremental `16.0.2.0.2` and `16.0.2.0.3` post-migrations because the initial migration already ran; page size 12 on website 2, native autocomplete already enabled; upgrade/idempotence/NULL initialization tests 3/3 pass) [US2] Extend `migrations/16.0.2.0.0/post-migrate.py` to set Taller4 `shop_ppg = 12`, and enable the website's search autocomplete options if needed.
+- [ ] T055 (2026-12-15: upgrade and automated checks performed; first full run 81 tests with 2 failures/1 error, corrected follow-up run 26/26 green; SC-003 10/10; manual checks 5 and 7 plus 1440/375 px visual review remain blocked by unavailable browser, and T051 remains incomplete; see quickstart.md) [US2] Upgrade, run the tests, and run quickstart checks 5, 6 and 7 (grid). Record how many of the 10 SC-003 queries pass.
 
 **Checkpoint**: US1 and US2 work. Work-unit commit.
 

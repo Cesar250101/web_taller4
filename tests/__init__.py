@@ -4,3 +4,7 @@ from . import test_brands
 from . import test_http_pages
 from . import test_migration
 from . import test_snippet_routes
+from . import test_offers
+from . import test_search_text
+from . import test_sales_qty
+from . import test_http_shop
