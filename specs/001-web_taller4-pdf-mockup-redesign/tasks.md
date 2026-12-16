@@ -267,27 +267,27 @@ description: "Task list for the Taller4 website redesign to the developer mockup
 
 ### Tests for User Story 4
 
-- [ ] T062 [P] [US4] Write the failing HttpCase test `tests/test_http_cart_drawer.py`:
+- [X] T062 (2026-12-16: route-absent run errored on non-JSON responses; corrected fixture/timeout; GREEN 3/3 on local `taller4`, `tmp/t4_us4_green.log`) [P] [US4] Write the failing HttpCase test `tests/test_http_cart_drawer.py`:
   - `/t4/cart/drawer` returns `html` and `cart_quantity` matching the current order;
   - an empty cart returns the empty-state HTML;
   - the route returns 404 on the "Other" website (contracts/routes.md).
 
 ### Implementation for User Story 4
 
-- [ ] T063 [US4] Create `controllers/t4_cart.py` with the JSON route `/t4/cart/drawer`, which renders `t4_cart_drawer_body` for the current order, including `_cart_accessories()` for "Completa tu look". Register it in `controllers/__init__.py`. This makes T062 pass.
-- [ ] T064 [US4] Create `views/shop/t4_cart_drawer.xml` with the off-canvas shell (included in the Taller4 layout) and `t4_cart_drawer_body` (FR-024):
+- [X] T063 [US4] Create `controllers/t4_cart.py` with the JSON route `/t4/cart/drawer`, which renders `t4_cart_drawer_body` for the current order, including `_cart_accessories()` for "Completa tu look". Register it in `controllers/__init__.py`. This makes T062 pass.
+- [X] T064 [US4] Create `views/shop/t4_cart_drawer.xml` with the off-canvas shell (included in the Taller4 layout) and `t4_cart_drawer_body` (FR-024):
   - "TU CARRO (n)" and the "Retiro gratis en tienda" note;
   - each line with image, name, brand, size, a quantity stepper, "Eliminar" and the price with the sale styling;
   - "COMPLETA *TU LOOK*", Subtotal, Descuentos, Despacho ("Se calcula en el siguiente paso") and Total estimado;
   - "SEGUIR COMPRANDO" and "IR A PAGAR", which goes to `/shop/checkout`;
   - the empty state.
-- [ ] T065 [US4] Create `static/src/js/t4_cart_drawer.js`:
+- [X] T065 [US4] Create `static/src/js/t4_cart_drawer.js`:
   - open the drawer from the header cart icon and from "Ver carro";
   - change quantities and remove lines through the native `/shop/cart/update_json`;
   - re-fetch `/t4/cart/drawer` and update the header count without reloading.
-- [ ] T066 [US4] Create `static/src/js/t4_cart_notification.js`, which patches the native website_sale cart notification on Taller4 only (FR-023): text "¡Listo! Tu producto ha sido agregado al carro", product thumbnail, a "VER CARRO" link that opens the drawer, a progress bar, auto-close after about 4 s, and an X button.
-- [ ] T067 [P] [US4] Add `static/src/scss/shop/t4_cart.scss` for the drawer and the notice, and register the JS and SCSS assets in `__manifest__.py`.
-- [ ] T068 [US4] Upgrade, run the tests, and run quickstart checks 9 and 10. Record the time until the confirmation appears (SC-004).
+- [X] T066 (native build has no notification component; guarded cart-handler extension, see research R7; Node adapter and product configurator regressions observed RED then GREEN) [US4] Create `static/src/js/t4_cart_notification.js`, which patches the native website_sale cart notification on Taller4 only (FR-023): text "¡Listo! Tu producto ha sido agregado al carro", product thumbnail, a "VER CARRO" link that opens the drawer, a progress bar, auto-close after about 4 s, and an X button.
+- [X] T067 [P] [US4] Add `static/src/scss/shop/t4_cart.scss` for the drawer and the notice, and register the JS and SCSS assets in `__manifest__.py`.
+- [X] T068 (2026-12-16: upgraded to 16.0.2.0.7 together with the HTML reference swap; full `/web_taller4` suite 109 tests, 0 failed, 0 errors in `tmp/t4_full_ref5.log`; three Node scripts green. Browser checkpoint closed with Playwright + Edge, since Computer Use had no browser: SC-004 measured at 360 ms, notice text and header count, drawer with the real order line, hero carousel, mega-menu, side menu, no horizontal overflow at 1440/390 px, zero broken design images. See quickstart "US4 browser checkpoint closed".) [US4] Upgrade, run the tests, and run quickstart checks 9 and 10. Record the time until the confirmation appears (SC-004).
 
 **Checkpoint**: all P1 stories (MVP) work. Work-unit commit. Review the slice size before continuing.
 

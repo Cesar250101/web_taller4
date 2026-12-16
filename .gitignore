@@ -5,3 +5,10 @@ __pycache__/
 .DS_Store
 .vscode/
 .idea/
+venv/
+.venv/
+dist/
+*.log
+*.tmp
+*.swp
+Thumbs.db

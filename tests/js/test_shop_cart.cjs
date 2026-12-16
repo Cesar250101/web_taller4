@@ -114,6 +114,14 @@ async function run() {
     assert.equal(counter.classList.hidden, true);
     assert.equal(feedback.textContent, '');
     assert.equal(events.length, 2, 'Blocked browser storage cannot hide a valid cart update');
-    console.log('Shop cart integration: 9 behavioral checks passed');
+
+    let productDelegated = false;
+    const productPage = Object.assign({}, listing, {
+        el: {classList: {contains: () => false}, closest: () => ({})},
+        _super() { productDelegated = true; },
+    });
+    await sale._onProductReady.call(productPage);
+    assert.equal(productDelegated, false, 'Product-page optional choices must use the same cancel-safe notice flow');
+    console.log('Shop cart integration: 10 behavioral checks passed');
 }
 run().catch(error => { console.error(error); process.exitCode = 1; });

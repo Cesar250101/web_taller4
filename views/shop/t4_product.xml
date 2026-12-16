@@ -82,6 +82,7 @@
                                         <a href="#" class="js_add_cart_json t4-qty-btn" aria-label="Agregar uno" title="Agregar uno">+</a>
                                     </div>
                                     <div id="add_to_cart_wrap" t-attf-class="t4-pdp-add #{'d-none' if combination_info['prevent_zero_price_sale'] else ''}">
+                                        <p class="t4-cart-feedback text-danger" role="status" aria-live="polite"/>
                                         <a data-animation-selector=".o_wsale_product_images" role="button" id="add_to_cart"
                                            class="t4-btn t4-btn-dark js_check_product a-submit" href="#">AGREGAR AL CARRO</a>
                                     </div>

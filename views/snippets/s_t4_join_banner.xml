@@ -1,17 +1,14 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <odoo>
-    <!-- "¿Tienes una marca?" band on Moon Rock with a link to /se-parte. -->
-    <template id="s_t4_join_banner" name="Taller4 Sé parte">
-        <section class="s_t4_join_banner t4-home-section t4-bg-moon-rock" data-snippet="s_t4_join_banner">
-            <div class="t4-container t4-join-grid">
+    <template id="s_t4_join_banner" name="s_t4_join_banner">
+        <section class="t4r-joinband s_t4_join_banner" data-snippet="s_t4_join_banner">
+            <div class="t4r-t4wrap t4r-between">
                 <div>
-                    <p class="t4-eyebrow">¿TIENES UNA MARCA?</p>
-                    <h2 class="t4-home-title">Sé parte de Taller 4</h2>
-                    <p class="t4-home-text">Vende en nuestra tienda de Luis Pasteur y en la tienda online. Nosotros nos encargamos de la atención, las ventas y la visibilidad.</p>
+                    <span class="t4r-eyebrow">¿TIENES UNA MARCA?</span>
+                    <h2>Sé parte de Taller 4</h2>
+                    <p>Vende en nuestra tienda de Luis Pasteur y en la tienda online. Nosotros nos encargamos<br/> de la atención, las ventas y la visibilidad.</p>
                 </div>
-                <div class="t4-join-action">
-                    <a href="/se-parte" class="t4-btn t4-btn-light">QUIERO ESTAR EN TALLER 4 <span class="t4-arrow">→</span></a>
-                </div>
+                <a class="t4r-btn t4r-white" href="/se-parte">QUIERO ESTAR EN TALLER 4 →</a>
             </div>
         </section>
     </template>

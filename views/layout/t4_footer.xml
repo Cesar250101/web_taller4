@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <odoo>
     <!-- Footer slot of website.layout (FR-006, PDF p.3). On Taller4 the
          native <footer> (footer template + copyright) is not rendered and the
@@ -14,87 +14,66 @@
             </t>
         </xpath>
     </template>
-
     <template id="t4_footer" name="Taller4 Footer">
         <t t-set="t4_company" t-value="website.company_id.sudo()"/>
-        <footer id="t4_bottom" t-attf-class="t4-footer o_not_editable #{'d-none' if main_object and 'footer_visible' in main_object and not main_object.footer_visible else ''}">
-            <div class="t4-footer-inner">
-                <div class="t4-footer-top">
-                    <div class="t4-footer-brand">
-                        <a href="/" class="t4-logo t4-logo-inverse" aria-label="Taller 4, ir al inicio">
-                            <span class="t4-logo-text">TALLER<span class="t4-logo-dot">·</span>4</span>
-                        </a>
-                        <p class="t4-footer-tagline">Concept store de marcas emergentes de moda y diseño. Más de 30 marcas en un solo lugar.</p>
-                        <!-- The /t4/newsletter endpoint and its JS handler come with US9 (T094). -->
-                        <form class="t4-newsletter-form" action="/t4/newsletter" method="post">
-                            <label class="t4-footer-label" for="t4_newsletter_email">RECIBE NOVEDADES Y OFERTAS</label>
-                            <div class="t4-newsletter-field">
-                                <input type="email" id="t4_newsletter_email" name="email" required="required" autocomplete="email" placeholder="Tu correo electrónico"/>
-                                <button type="submit" class="t4-newsletter-submit" aria-label="Suscribirme">
-                                    <t t-call="web_taller4.t4_icon"><t t-set="_icon" t-valuef="arrow-right"/></t>
-                                </button>
-                            </div>
-                            <div class="t4-newsletter-consent">
-                                <input type="checkbox" id="t4_newsletter_privacy" name="accept_privacy" value="1" required="required"/>
-                                <label for="t4_newsletter_privacy">Acepto la <a href="/politica-de-privacidad">Política de privacidad</a> y el tratamiento de mis datos.</label>
-                            </div>
-                            <p class="t4-newsletter-msg" aria-live="polite"/>
-                        </form>
+        <div class="t4-reference t4-reference-footer">
+            <footer class="t4r-footer t4-footer" id="t4_bottom">
+                <div class="t4r-t4wrap">
+                    <div class="t4r-footergrid">
+                        <div>
+                            <a class="t4r-logoLink" href="/">
+                                <img class="t4r-logo" src="/web_taller4/static/src/img/reference/logo.webp" alt="Taller 4" decoding="async" loading="lazy"/>
+                            </a>
+                            <p>Concept store de marcas emergentes de moda y diseño.<br/>Más de 30 marcas en un solo lugar.</p>
+                            <span class="t4r-eyebrow">RECIBE NOVEDADES Y OFERTAS</span>
+                            <a class="t4r-textlink" href="/contacto#circle">Únete al Círculo Taller 4 →</a>
+                        </div>
+                        <div>
+                            <span class="t4r-eyebrow">TIENDA</span>
+                            <a class="t4r-link" href="/coleccion/nuevo">Lo nuevo</a>
+                            <a class="t4r-link" href="/shop">Categorías</a>
+                            <a class="t4r-link" href="/marcas">Marcas</a>
+                            <a class="t4r-link" href="/shop?ofertas=1">Ofertas</a>
+                            <a class="t4r-link" href="/se-parte">Sé parte</a>
+                            <a class="t4r-link" href="/contacto">Nosotros</a>
+                        </div>
+                        <div>
+                            <span class="t4r-eyebrow">AYUDA Y LEGAL</span>
+                            <a class="t4r-link" href="/preguntas-frecuentes">Preguntas frecuentes</a>
+                            <a class="t4r-link" href="/despachos-y-retiro">Despachos y retiro en tienda</a>
+                            <a class="t4r-link" href="/cambios-y-devoluciones">Cambios y devoluciones</a>
+                            <a class="t4r-link" href="/terminos-y-condiciones">Términos y condiciones</a>
+                            <a class="t4r-link" href="/politica-de-privacidad">Política de privacidad</a>
+                            <a class="t4r-link" href="/politica-de-cookies">Política de cookies</a>
+                            <a class="t4r-link" href="/tratamiento-de-datos-personales">Tratamiento de datos personales</a>
+                        </div>
+                        <div>
+                            <span class="t4r-eyebrow">CONTACTO</span>
+                            <p>Luis Pasteur 6677, local 4<br/>Vitacura, Santiago<br/>
+                                <br/>Lunes a viernes 10:00–19:00<br/>Sábado 11:00–14:30<br/>Domingo cerrado</p>
+                            <a t-att-href="'mailto:%s' % website.t4_contact_email" t-esc="website.t4_contact_email"/>
+                            <a href="https://www.instagram.com/taller4.cl/" target="_blank" rel="noopener">@taller4.cl</a>
+                            <a t-if="t4_company.phone" t-att-href="'tel:%s' % t4_company.phone" t-esc="t4_company.phone"/>
+                        </div>
                     </div>
-                    <div class="t4-footer-col">
-                        <h4 class="t4-footer-label">TIENDA</h4>
-                        <ul>
-                            <li><a href="/coleccion/nuevo">Lo nuevo</a></li>
-                            <li><a href="/shop">Categorías</a></li>
-                            <li><a href="/marcas">Marcas</a></li>
-                            <li><a href="/shop?ofertas=1">Ofertas</a></li>
-                            <li><a href="/se-parte">Sé parte</a></li>
-                            <li><a href="/contacto">Nosotros</a></li>
-                        </ul>
-                    </div>
-                    <div class="t4-footer-col">
-                        <h4 class="t4-footer-label">AYUDA Y LEGAL</h4>
-                        <ul>
-                            <li><a href="/preguntas-frecuentes">Preguntas frecuentes</a></li>
-                            <li><a href="/despachos-y-retiro">Despachos y retiro en tienda</a></li>
-                            <li><a href="/cambios-y-devoluciones">Cambios y devoluciones</a></li>
-                            <li><a href="/terminos-y-condiciones">Términos y condiciones</a></li>
-                            <li><a href="/politica-de-privacidad">Política de privacidad</a></li>
-                            <li><a href="/politica-de-cookies">Política de cookies</a></li>
-                            <li><a href="/tratamiento-de-datos-personales">Tratamiento de datos personales</a></li>
-                        </ul>
-                    </div>
-                    <div class="t4-footer-col t4-footer-contact">
-                        <h4 class="t4-footer-label">CONTACTO</h4>
-                        <address>Luis Pasteur 6677, local 4<br/>Vitacura, Santiago</address>
-                        <p class="t4-footer-hours">
-                            Lunes a viernes 10:00–19:00<br/>
-                            Sábado 11:00–14:30<br/>
-                            Domingo cerrado
-                        </p>
-                        <ul>
-                            <li t-if="t4_company.phone"><a t-att-href="'tel:%s' % t4_company.phone.replace(' ', '')" t-esc="t4_company.phone"/></li>
-                            <li t-if="website.t4_contact_email"><a t-att-href="'mailto:%s' % website.t4_contact_email" t-esc="website.t4_contact_email"/></li>
-                            <li><a href="https://www.instagram.com/taller4.cl/" target="_blank" rel="noopener">@taller4.cl</a></li>
-                        </ul>
+                    <div class="t4r-footbottom t4r-between">
+                        <div>
+                            <span class="t4r-eyebrow">MEDIOS DE PAGO</span>
+                            <span class="t4r-paylogo">Webpay</span>
+                            <span class="t4r-paylogo">Mercado Pago</span>
+                            <span class="t4r-muted">
+                                <svg class="t4r-ico" aria-hidden="true" viewBox="0 0 24 24">
+                                    <rect x="5" y="10" width="14" height="11" rx="2"/>
+                                    <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                                </svg> Sitio seguro</span>
+                        </div>
+                        <div>© <t t-esc="datetime.date.today().year"/> Taller 4 · <t t-esc="t4_company.name"/>
+                            <t t-if="t4_company.vat"> · RUT <t t-esc="t4_company.vat"/>
+                            </t>
+                            <br/>Luis Pasteur 6677, local 4, Vitacura, Santiago, Chile</div>
                     </div>
                 </div>
-                <div class="t4-footer-bottom">
-                    <div class="t4-footer-pay">
-                        <span class="t4-footer-label">MEDIOS DE PAGO</span>
-                        <span class="t4-pay-chip">Webpay</span>
-                        <span class="t4-pay-chip">Mercado Pago</span>
-                        <span class="t4-secure">
-                            <t t-call="web_taller4.t4_icon"><t t-set="_icon" t-valuef="lock"/><t t-set="_icon_class" t-valuef="t4-ic-sm"/></t>
-                            Sitio seguro
-                        </span>
-                    </div>
-                    <div class="t4-footer-legal">
-                        <p class="t4-footer-copy">© <t t-esc="datetime.date.today().year"/> Taller 4 · <t t-esc="t4_company.name"/><t t-if="t4_company.vat"> · RUT <t t-esc="t4_company.vat"/></t></p>
-                        <p class="t4-footer-address">Luis Pasteur 6677, local 4, Vitacura, Santiago</p>
-                    </div>
-                </div>
-            </div>
-        </footer>
+            </footer>
+        </div>
     </template>
 </odoo>

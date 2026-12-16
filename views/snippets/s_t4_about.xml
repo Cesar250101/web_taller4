@@ -1,18 +1,16 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <odoo>
-    <!-- "Nosotros": image beside the store story. Replaces s_t4_spotlight. -->
-    <template id="s_t4_about" name="Taller4 Nosotros">
-        <section class="s_t4_about t4-home-section t4-bg-offwhite" data-snippet="s_t4_about">
-            <div class="t4-container t4-about-grid">
-                <div class="t4-about-media">
-                    <img src="/web_taller4/static/src/img/spotlight-marca.jpg" alt="Taller 4, tienda colectiva" loading="lazy"/>
-                </div>
-                <div class="t4-about-content">
-                    <p class="t4-eyebrow">NOSOTROS</p>
-                    <h2 class="t4-home-title">Más que una <em>tienda colectiva</em></h2>
-                    <p class="t4-home-text">Taller 4 es un espacio de intercambio y colaboración entre marcas emergentes del mundo de la moda y el diseño, donde cada una aporta lo que mejor sabe hacer: crear objetos con cariño y buen gusto.</p>
-                    <p class="t4-home-text">Y es también un lugar de encuentro con quienes buscan productos especiales y una atención cercana y personalizada.</p>
-                    <a href="/contacto" class="t4-link-underline">CONOCE NUESTRA HISTORIA <span class="t4-arrow">→</span></a>
+    <template id="s_t4_about" name="s_t4_about">
+        <section class="t4r-soft t4r-pad s_t4_about" data-snippet="s_t4_about">
+            <div class="t4r-t4wrap t4r-split" style="gap:5%">
+                <img src="/web_taller4/static/src/img/reference/shelves.webp" alt="Prendas ordenadas en tienda" decoding="async" loading="lazy"/>
+                <div class="t4r-splitcopy" style="padding:25px 0">
+                    <span class="t4r-eyebrow">NOSOTROS</span>
+                    <h2>Más que una <em>tienda colectiva</em>
+                    </h2>
+                    <p>Taller 4 es un espacio de intercambio y colaboración entre marcas emergentes del mundo de la moda y el diseño, donde cada una aporta lo que mejor sabe hacer: crear objetos con cariño y buen gusto.</p>
+                    <p>Y es también un lugar de encuentro con quienes buscan productos especiales y una atención cercana y personalizada.</p>
+                    <a class="t4r-textlink" href="/contacto">Conoce nuestra historia →</a>
                 </div>
             </div>
         </section>

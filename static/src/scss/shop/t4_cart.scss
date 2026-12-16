@@ -1,0 +1,53 @@
+.t4-body {
+    .t4-cart-drawer { width: 480px; max-width: 100%; background: #faf9f7; color: var(--t4-graphite); }
+    .t4-cart-drawer .offcanvas-header { border-bottom: 1px solid var(--t4-warm-gray); padding: 24px; }
+    .t4-cart-drawer .offcanvas-header h2 { font-size: 18px; letter-spacing: .12em; margin: 0; }
+    .t4-cart-content { padding: 24px; overflow: hidden; display: flex; flex-direction: column; }
+    .t4-cart-body { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+    .t4-cart-scroll { flex: 1; overflow-y: auto; min-height: 0; }
+    .t4-cart-pickup { background: #f8f6f3; padding: 12px; text-align: center; font-size: 12px; flex-shrink: 0; }
+    .t4-cart-error { color: var(--t4-red); margin: 0 24px; }
+    .t4-cart-empty { padding: 50px 0; text-align: center; flex: 1; overflow-y: auto; }
+    .t4-cart-line { display: grid; grid-template-columns: 95px 1fr; gap: 18px; padding: 24px 0; border-bottom: 1px solid var(--t4-warm-gray); }
+    .t4-cart-line img { width: 95px; height: 125px; object-fit: cover; }
+    .t4-cart-line small { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; }
+    .t4-cart-line h3 { font-size: 15px; margin: 6px 0; }
+    .t4-cart-line a { color: inherit; text-decoration: none; }
+    .t4-cart-variant { font-size: 12px; color: #6b625c; margin: 5px 0; }
+    .t4-cart-price { display: flex; gap: 10px; margin: 10px 0; }
+    .t4-cart-price del { font-size: 12px; color: #6b625c; }
+    .t4-cart-price .t4-price-sale { color: var(--t4-red); }
+    .t4-cart-controls { display: flex; align-items: center; gap: 14px; }
+    .t4-cart-step { width: 32px; height: 32px; border: 1px solid var(--t4-warm-gray); background: transparent; }
+    .t4-cart-remove { border: 0; background: transparent; text-decoration: underline; font-size: 11px; margin-left: auto; }
+    .t4-cart-accessories { padding: 26px 0; }
+    .t4-cart-accessories h3 { font-size: 14px; letter-spacing: .06em; }
+    .t4-cart-accessories em { font-family: 'Cormorant Garamond', serif; font-size: 22px; }
+    .t4-cart-accessories > div { display: flex; overflow-x: auto; gap: 14px; }
+    .t4-cart-accessories a { width: 100px; flex: 0 0 100px; color: inherit; font-size: 11px; }
+    .t4-cart-accessories img { width: 100px; height: 100px; object-fit: cover; display: block; margin-bottom: 6px; }
+    .t4-cart-totals { padding-top: 16px; font-size: 13px; flex-shrink: 0; margin-bottom: 12px; }
+    .t4-cart-totals > div { display: flex; justify-content: space-between; gap: 12px; margin: 12px 0; }
+    .t4-cart-totals dt { font-weight: 400; }
+    .t4-cart-totals dd { text-align: right; margin: 0; }
+    .t4-cart-totals .t4-cart-total { border-top: 1px solid var(--t4-warm-gray); padding-top: 18px; font-size: 18px; }
+    .t4-cart-actions { display: flex; gap: 10px; flex-shrink: 0; }
+    .t4-cart-actions > * { flex: 1; padding: 16px 8px; font-size: 10px; letter-spacing: .06em; }
+    .t4-cart-checkout { display: block; text-align: center; }
+    .t4-cart-continue { border: 1px solid var(--t4-moon-rock); background: transparent; }
+    .t4-cart-payment { font-size: 10px; text-align: center; margin: 12px 0 0; }
+    .t4-cart-notice { position: fixed; bottom: 24px; left: 24px; z-index: 1050; background: #fff; box-shadow: 0 4px 30px #0002; width: 440px; max-width: calc(100% - 32px); padding: 24px; display: flex; gap: 16px; }
+    .t4-cart-notice[hidden] { display: none; }
+    .t4-cart-notice img { object-fit: cover; }
+    .t4-cart-notice strong { font-size: 15px; }
+    .t4-cart-notice p { font-size: 13px; margin: 4px 0 10px; }
+    .t4-view-cart { color: inherit; font-size: 11px; letter-spacing: .06em; text-decoration: underline; }
+    .t4-notice-close { border: 0; background: transparent; font-size: 24px; position: absolute; top: 8px; right: 12px; }
+    .t4-notice-progress { position: absolute; bottom: 0; left: 0; width: 100%; height: 3px; background: var(--t4-moon-rock); transform-origin: left; animation: t4-cart-progress 4s linear forwards; }
+    @media (max-width: 575px) {
+        .t4-cart-content { padding: 18px; }
+        .t4-cart-notice { left: 16px; bottom: 16px; padding: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .t4-notice-progress { animation: none; } }
+}
+@keyframes t4-cart-progress { to { transform: scaleX(0); } }

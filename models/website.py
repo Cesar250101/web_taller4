@@ -1,8 +1,12 @@
 import logging
 import random
+from urllib.parse import quote
 
 from odoo import api, fields, models
 from odoo.osv import expression
+from odoo.tools.misc import hmac
+
+from .product_template import t4_normalize
 
 _logger = logging.getLogger(__name__)
 
@@ -26,6 +30,42 @@ T4_TOP_MENU = (
 
 # Prefix of the attachments holding backups of editor-edited view copies.
 T4_BACKUP_PREFIX = 'web_taller4_backup_'
+
+# Brand artwork shipped with the module (static/src/img/marcas), converted from
+# Assets/Taller4Fotos/Marcas because the brand records have no logo image.
+# Keys are file names; the values are the spellings seen in the folder names
+# and in the database (research.md R15).
+T4_BRAND_LOGO_FILES = {
+    'amelia-gomez.webp': ('Amelia Gomez',),
+    'chill-happens-x-muji.webp': ('Chill Happens', 'Chill Happens x Muji'),
+    'cruz-y-cruz.webp': ('Cruz y Cruz',),
+    'de-cleme.webp': ('De Cleme Zapatería',),
+    'delfina-interiors.webp': ('Delfina Interiors',),
+    'le-boise-essences.webp': ('Le Boisé', 'Le Boisé essences'),
+    'mi-nena-lola-mnl.webp': ('Mi Nena Lola', 'Mi Nena Lola (MNL)'),
+    'nowhere.webp': ('Nowhere',),
+    'okkia.webp': ('Okkia',),
+    'pasion-sevillana.webp': ('Pasión Sevillana',),
+    'pure-body.webp': ('Pure Body',),
+    'urke.webp': ('Urké',),
+    'yotecielo.webp': ('Yo te Cielo',),
+    'zibba.webp': ('Zibbā',),
+    'zoco-di-mani.webp': ('Zoco di Mani',),
+}
+
+
+def t4_brand_key(name):
+    """Brand name reduced to its letters and digits, uppercase: two spellings
+    of the same brand ("ZOCODIMANI", "Zoco di Mani") share one key."""
+    return ''.join(char for char in t4_normalize(name) if char.isalnum()).upper()
+
+
+# Normalized brand name -> logo URL.
+T4_BRAND_LOGOS = {
+    t4_brand_key(alias): '/web_taller4/static/src/img/marcas/%s' % filename
+    for filename, aliases in T4_BRAND_LOGO_FILES.items()
+    for alias in aliases
+}
 
 
 class Website(models.Model):
@@ -78,6 +118,17 @@ class Website(models.Model):
         offset %= len(brands)
         return brands[offset:] + brands[:offset]
 
+    def _t4_brand_logo(self, brand):
+        """Image URL of a brand tile: the brand's own ``marca_imagen`` when it
+        has one, else the artwork shipped with the module, else False so the
+        tile shows the brand name (research.md R15)."""
+        self.ensure_one()
+        if not self._t4_is_taller4():
+            return False
+        if brand.with_context(bin_size=True).marca_imagen:
+            return '/t4/marca/%s/logo' % brand.id
+        return T4_BRAND_LOGOS.get(t4_brand_key(brand.name), False)
+
     def _t4_new_arrivals(self, limit=4):
         """Latest published products of this website whose ribbon is of type
         ``nuevo`` (FR-012), for the Home "Lo nuevo" section. Searched with
@@ -90,6 +141,47 @@ class Website(models.Model):
         ]])
         return self.env['product.template'].sudo().search(
             domain, order='create_date desc, id desc', limit=limit).sudo(False)
+
+    def _t4_reference_products(self, limit=4):
+        """Prefer marked arrivals, then the latest real published products."""
+        self.ensure_one()
+        products = self._t4_new_arrivals(limit=limit)
+        if products:
+            return products
+        return self.env['product.template'].sudo().search(
+            self.sale_product_domain() + [('is_published', '=', True)],
+            order='create_date desc, id desc', limit=limit).sudo(False)
+
+    def _t4_reference_categories(self):
+        """Editorial images from the supplied HTML, native catalog URLs."""
+        self.ensure_one()
+        if not self._t4_is_taller4():
+            return []
+        from odoo.addons.http_routing.models.ir_http import slug
+        categories = self.env['product.public.category'].sudo().search(
+            self.website_domain() + [('parent_id', '=', False)])
+        items = []
+        for name, key, aliases in (
+            ('Mujer', 'mujer', ('mujer',)),
+            ('Hombre', 'hombre', ('hombre',)),
+            ('Deco', 'deco', ('deco', 'casa')),
+            ('Accesorios', 'accesorios', ('accesorios', 'joyas')),
+            ('Beauty', 'beauty', ('beauty', 'belleza')),
+            ('Regalos', 'regalos', ('regalos',)),
+        ):
+            category = categories.filtered(lambda c: c.name.casefold() in aliases)[:1]
+            items.append({
+                'name': name,
+                'image': '/web_taller4/static/src/img/reference/%s.webp' % key,
+                'url': '/shop/category/%s' % slug(category) if category
+                       else '/shop?search=%s' % quote(name),
+            })
+        return items
+
+    def _t4_contact_form_signature(self):
+        """Sign only the website's configured recipient for native forms."""
+        self.ensure_one()
+        return hmac(self.sudo().env, 'website_form_signature', self.t4_contact_email or '')
 
     @api.model
     def _t4_product_category_label(self, product):

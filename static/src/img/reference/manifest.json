@@ -1,0 +1,252 @@
+{
+  "logo": {
+    "url": "/web_taller4/static/src/img/reference/logo.webp",
+    "bytes": 2624,
+    "sha256": "73527e5c3df0f5f1a1f5f13788d931ac76cd8ea20f1fc8d1f9c1b5ba28c10b63"
+  },
+  "hero1": {
+    "url": "/web_taller4/static/src/img/reference/hero1.webp",
+    "bytes": 40500,
+    "sha256": "f2d2ca26a0a442b1a0e8b3983ec6949b506dcdd47a5a26e514f8af3177338824"
+  },
+  "hero2": {
+    "url": "/web_taller4/static/src/img/reference/hero2.webp",
+    "bytes": 85292,
+    "sha256": "d4da51bc9170177ccfad449522453a084b628eccfed6c4dc89cdda65d2934d40"
+  },
+  "hero3": {
+    "url": "/web_taller4/static/src/img/reference/hero3.webp",
+    "bytes": 42936,
+    "sha256": "b675c32472406fb132d8dd959f6eba01c81f53373d8e2804d931308fde169a1f"
+  },
+  "sandalias": {
+    "url": "/web_taller4/static/src/img/reference/sandalias.webp",
+    "bytes": 81808,
+    "sha256": "0ccf9629bbe0bd24a3bff30288243b45841fd8f2179fb3a2d9aa95a7b7671f78"
+  },
+  "cartera": {
+    "url": "/web_taller4/static/src/img/reference/cartera.webp",
+    "bytes": 68358,
+    "sha256": "63cb98cf6914ebb6bff3e1a23158d14a681ee67962a62f0bc2390fdb51d582b3"
+  },
+  "lentes": {
+    "url": "/web_taller4/static/src/img/reference/lentes.webp",
+    "bytes": 46234,
+    "sha256": "99bd85d4e75d281818e45973d3b6d4870f16d58b5276a5c0c4d6353f91356d6e"
+  },
+  "cardigan": {
+    "url": "/web_taller4/static/src/img/reference/cardigan.webp",
+    "bytes": 48286,
+    "sha256": "17e828f7641d5e1831ef8d481f44e3fc6c88c4dfe028046caf183620e60aaade"
+  },
+  "mujer": {
+    "url": "/web_taller4/static/src/img/reference/mujer.webp",
+    "bytes": 44180,
+    "sha256": "9384d912a409b2b31b5524ec8fb6c26ac9b423d9d90ded6027b5f2203dccad6c"
+  },
+  "hombre": {
+    "url": "/web_taller4/static/src/img/reference/hombre.webp",
+    "bytes": 24608,
+    "sha256": "f2d29e43c3b311473c4e086983dad2110b1184c41fa6d4083ba15ca6011a3076"
+  },
+  "deco": {
+    "url": "/web_taller4/static/src/img/reference/deco.webp",
+    "bytes": 39780,
+    "sha256": "4a59b72576097b28ec9ced6cf13fd3339c31f17c5cadb96d902d6a9aa6ee2e6a"
+  },
+  "accesorios": {
+    "url": "/web_taller4/static/src/img/reference/accesorios.webp",
+    "bytes": 66056,
+    "sha256": "2ec7e0840bea71f4f927fdb94d5489337148c38a83ca70129e9565dcbc820da3"
+  },
+  "beauty": {
+    "url": "/web_taller4/static/src/img/reference/beauty.webp",
+    "bytes": 25288,
+    "sha256": "23816dae5715431a6f9a3d64f13edc3a364a145dcf34362ababc66a48fea670f"
+  },
+  "regalos": {
+    "url": "/web_taller4/static/src/img/reference/regalos.webp",
+    "bytes": 48198,
+    "sha256": "72f50204955f1cc0eef79cc1dd6c3640bbb3c52883d6c1b0720ec681f675ce0b"
+  },
+  "look": {
+    "url": "/web_taller4/static/src/img/reference/look.webp",
+    "bytes": 114510,
+    "sha256": "42ee2d5054cab62a0c5dae93b834957fc323f3eed46e9e275404648e0362dd67"
+  },
+  "shelves": {
+    "url": "/web_taller4/static/src/img/reference/shelves.webp",
+    "bytes": 100546,
+    "sha256": "dc6d58fce32ca65383207ff45d5d0fb757ada0653a47484e99a9bd35f7a42727"
+  },
+  "store": {
+    "url": "/web_taller4/static/src/img/reference/store.webp",
+    "bytes": 149580,
+    "sha256": "a9149bf9ada5b03fdbcb7e8f6d127396c018a10e380a803efbc215fc1ae4575f"
+  },
+  "chaqueta": {
+    "url": "/web_taller4/static/src/img/reference/chaqueta.webp",
+    "bytes": 43036,
+    "sha256": "4b3b2649d20a98edd6b4a36b10bad0da4684b3f480be3ef1b20f8a9b72cfd0fe"
+  },
+  "rayas": {
+    "url": "/web_taller4/static/src/img/reference/rayas.webp",
+    "bytes": 55818,
+    "sha256": "d23d58dab09d93e0d9b18f6f2b115d41e6d82ca68ae937d339d0adf535b7813a"
+  },
+  "chaleco": {
+    "url": "/web_taller4/static/src/img/reference/chaleco.webp",
+    "bytes": 44230,
+    "sha256": "d922160bcdd4b19c1570795092baf474163d2b8625f33bb0d6f5f4ce8c46f9c4"
+  },
+  "blazer": {
+    "url": "/web_taller4/static/src/img/reference/blazer.webp",
+    "bytes": 59058,
+    "sha256": "8daa21af06387cb442a9da2a3a461bea715d5292f3731e131679d353b0bb0810"
+  },
+  "cardigan2": {
+    "url": "/web_taller4/static/src/img/reference/cardigan2.webp",
+    "bytes": 47448,
+    "sha256": "2a51597ad871cfe610c54d6f4bb601acf3982f0e95f695fe3844d470256ac9c8"
+  },
+  "alpaca": {
+    "url": "/web_taller4/static/src/img/reference/alpaca.webp",
+    "bytes": 51520,
+    "sha256": "0ca8fbcffcc158706cf8ecbd2e39b7090855ef3a73f5c11047caea37ad253eac"
+  },
+  "pastel": {
+    "url": "/web_taller4/static/src/img/reference/pastel.webp",
+    "bytes": 45404,
+    "sha256": "79b6f681961448c4ab3cc65a9626756387890e476a87f4dc2b4f8af011f75a85"
+  },
+  "bano": {
+    "url": "/web_taller4/static/src/img/reference/bano.webp",
+    "bytes": 52276,
+    "sha256": "48e811684208df4a9d5395f15175716b09989818ed823b153bde1c3c5d217938"
+  },
+  "pijama": {
+    "url": "/web_taller4/static/src/img/reference/pijama.webp",
+    "bytes": 12746,
+    "sha256": "398092cbe57290b03c6591563cd9ee788c2c9debab1ac94b4e920eeec7df16d4"
+  },
+  "cuero": {
+    "url": "/web_taller4/static/src/img/reference/cuero.webp",
+    "bytes": 38616,
+    "sha256": "fa20ba2bb549849c5553654634360044cd0ae3793ef33c1dad359d17eb2fa694"
+  },
+  "bailarinas": {
+    "url": "/web_taller4/static/src/img/reference/bailarinas.webp",
+    "bytes": 85496,
+    "sha256": "fd4ae87a641e386550492715026b914edf4148041be33a4b876571879c9289a3"
+  },
+  "sandalias2": {
+    "url": "/web_taller4/static/src/img/reference/sandalias2.webp",
+    "bytes": 83640,
+    "sha256": "1240c5fb07904acba67f9ef547d8c4c1248c43a526a3fea2dbe9a3b2fcc9de64"
+  },
+  "cardigan_big": {
+    "url": "/web_taller4/static/src/img/reference/cardigan_big.webp",
+    "bytes": 81332,
+    "sha256": "929332ae3574e7f69916d735278bdec2d9c6759e9602a7b8bf4e66bede086b57"
+  },
+  "brand0": {
+    "url": "/web_taller4/static/src/img/reference/brand0.webp",
+    "bytes": 3434,
+    "sha256": "dc76f6567d084d8bd4467e7d102758c9789730fc6328d8e6d8858e4ace74604a"
+  },
+  "brand1": {
+    "url": "/web_taller4/static/src/img/reference/brand1.webp",
+    "bytes": 2692,
+    "sha256": "7932e60a6189b66e296883107b83acaab381e9c9e9df70df7ab585d4aeeed980"
+  },
+  "brand2": {
+    "url": "/web_taller4/static/src/img/reference/brand2.webp",
+    "bytes": 2572,
+    "sha256": "dcf6e961429833a1a0a139bd2d7226704cf66aad1919865257b55d1fb4012d0e"
+  },
+  "brand3": {
+    "url": "/web_taller4/static/src/img/reference/brand3.webp",
+    "bytes": 15088,
+    "sha256": "3cb3d7a248ff3157fdcd3ccacb58feac3517f41f92863ced802bf4dc5d4c50d2"
+  },
+  "brand4": {
+    "url": "/web_taller4/static/src/img/reference/brand4.webp",
+    "bytes": 5782,
+    "sha256": "4864e4096b132f0b86ff72c46a10f7581d73b4f1d26f1b48529c35307e516b1c"
+  },
+  "brand5": {
+    "url": "/web_taller4/static/src/img/reference/brand5.webp",
+    "bytes": 3138,
+    "sha256": "8fe34c11384ccb7c2ad41ed4572bde0e560893eaf80a3404cfed0e27e4e4fc39"
+  },
+  "brand6": {
+    "url": "/web_taller4/static/src/img/reference/brand6.webp",
+    "bytes": 2924,
+    "sha256": "77c577cd31487b6e1f75e04ae8d6baed6c6590b72e223a12afac733128e5d1cf"
+  },
+  "brand7": {
+    "url": "/web_taller4/static/src/img/reference/brand7.webp",
+    "bytes": 9358,
+    "sha256": "ec81bfb13a9c228ba87850cfae0b07116f698484f583d4a7aecc5191e1e2e991"
+  },
+  "brand8": {
+    "url": "/web_taller4/static/src/img/reference/brand8.webp",
+    "bytes": 1828,
+    "sha256": "1dbdaec263e9f643f41f9e0e55ae9321e20a73b2fa5f384f764a34de6a4bf706"
+  },
+  "brand9": {
+    "url": "/web_taller4/static/src/img/reference/brand9.webp",
+    "bytes": 5180,
+    "sha256": "57428ec9e8ce24f3746fdfce247819e6ec743ef06678e1dedce30f20c8c34b1d"
+  },
+  "brand10": {
+    "url": "/web_taller4/static/src/img/reference/brand10.webp",
+    "bytes": 6030,
+    "sha256": "40e6d162ecb7a5b8dca9419d65b807935aca90fa71e95c76af81dc3abcfa2ccc"
+  },
+  "brand11": {
+    "url": "/web_taller4/static/src/img/reference/brand11.webp",
+    "bytes": 7504,
+    "sha256": "4c52d8857b23e9ac510abf4cd15f906865af80c2918b71860fb5411e35472dd1"
+  },
+  "brand12": {
+    "url": "/web_taller4/static/src/img/reference/brand12.webp",
+    "bytes": 2202,
+    "sha256": "bdab4868229896ce4e3183a4dc3733aac7accc8e7c94fac66073d732f62dc966"
+  },
+  "brand13": {
+    "url": "/web_taller4/static/src/img/reference/brand13.webp",
+    "bytes": 1938,
+    "sha256": "5e414f3530589dcf3ad5e4c1b7c9f4a92093b74350b2ab7eacc09a2fcff8ca84"
+  },
+  "brand14": {
+    "url": "/web_taller4/static/src/img/reference/brand14.webp",
+    "bytes": 3088,
+    "sha256": "f3fa95db36af2d987ee0dc99c0afe5414fcbbec7ab54d23738253978d2e37040"
+  },
+  "woven": {
+    "url": "/web_taller4/static/src/img/reference/woven.webp",
+    "bytes": 172702,
+    "sha256": "83ac9e2ece0cb4f0ce0e9fdc4057fc08ee36bd70bb1ea9293ae2504e16a3dda8"
+  },
+  "rack": {
+    "url": "/web_taller4/static/src/img/reference/rack.webp",
+    "bytes": 50994,
+    "sha256": "bb515486a0fe06433819b53da7ec27d003b089c8256b796d2c5160bc565f4b0c"
+  },
+  "join1": {
+    "url": "/web_taller4/static/src/img/reference/join1.webp",
+    "bytes": 46720,
+    "sha256": "6713964e883418e84c9c7d85e185860e9ccbf759809517cbd0e6174e760ebf4f"
+  },
+  "join2": {
+    "url": "/web_taller4/static/src/img/reference/join2.webp",
+    "bytes": 51516,
+    "sha256": "7afb3d70a4b97b1e7c3c3099cd88168061de520df5352c83a2441e573d02e09e"
+  },
+  "jewels": {
+    "url": "/web_taller4/static/src/img/reference/jewels.webp",
+    "bytes": 89404,
+    "sha256": "83d86557799106cf8c2b13d9f2a56c17f22691fe0efec6ab442f9cb619a32e6b"
+  }
+}

@@ -84,7 +84,7 @@ class TestSnippetRoutes(T4HttpCase):
 
     # -- Nuestras marcas -----------------------------------------------------
 
-    def test_brands_route_has_logo_and_text_tiles(self):
+    def test_brands_route_shows_only_uploaded_logos(self):
         brand_a, brand_b = self.brands
         brand_b.marca_imagen = False
         _html, tree = self._fragment('/t4/snippet/brands')
@@ -92,7 +92,8 @@ class TestSnippetRoutes(T4HttpCase):
         self.assertTrue(tree.xpath('.//img[@src="/t4/marca/%s/logo"]' % brand_a.id))
         text_tiles = [' '.join(t.text_content().split()) for t in tree.xpath(
             './/*[contains(@class, "t4-brand-tile-text")]')]
-        self.assertIn(brand_b.name, text_tiles)
+        self.assertNotIn(brand_b.name, text_tiles)
+        self.assertFalse(tree.xpath('.//a[@title=$name]', name=brand_b.name))
 
     def test_brands_route_skips_inactive_brands(self):
         self.brands[1].active = False

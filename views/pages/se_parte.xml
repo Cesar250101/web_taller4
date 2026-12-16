@@ -1,0 +1,168 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+    <template id="t4_se_parte_page" name="Taller4 — Sé parte">
+        <t t-call="website.layout">
+            <div id="wrap" class="t4-site t4-reference oe_structure">
+                <section class="t4r-pink">
+                    <div class="t4r-t4wrap">
+                        <div class="t4r-crumb">
+                            <a href="/">Inicio</a>  / Servicios / Quiero estar en Taller 4</div>
+                        <div class="t4r-heroGrid" style="padding:25px 0 55px">
+                            <div class="t4r-heroCopy">
+                                <span class="t4r-eyebrow">Para marcas y diseñadores</span>
+                                <h1>Sé parte de <em>Taller 4</em>
+                                </h1>
+                                <p>Tu marca en nuestra tienda de Luis Pasteur y en la tienda online, junto a más de 30 marcas de diseño. Tú creas; nosotros atendemos, vendemos y te damos visibilidad.</p>
+                                <div class="t4r-row">
+                                    <a class="t4r-btn" href="#apply">Quiero estar en Taller 4 →</a>
+                                    <a class="t4r-btn t4r-out" href="/marcas">Ver marcas →</a>
+                                </div>
+                            </div>
+                            <div class="t4r-collage">
+                                <img src="/web_taller4/static/src/img/reference/join1.webp" alt="Taller 4 · moda y diseño" decoding="async" loading="lazy"/>
+                                <img src="/web_taller4/static/src/img/reference/join2.webp" alt="Taller 4 · moda y diseño" decoding="async" loading="lazy"/>
+                                <img src="/web_taller4/static/src/img/reference/jewels.webp" alt="Taller 4 · moda y diseño" decoding="async" loading="lazy"/>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="t4r-soft t4r-pad">
+                    <div class="t4r-t4wrap">
+                        <h2>Nos encargamos de todo, <em>tú de crear</em>
+                        </h2>
+                        <div class="t4r-servicegrid">
+                            <div>
+                                <svg class="t4r-ico" aria-hidden="true" viewBox="0 0 24 24">
+                                    <path d="M3 9h18l-2-6H5L3 9Zm2 0v12h14V9M9 21v-7h6v7"/>
+                                </svg>
+                                <h3 class="t4r-mt">Espacio en tienda</h3>
+                                <p>Tus productos exhibidos en nuestra tienda de Luis Pasteur 6677, Vitacura.</p>
+                            </div>
+                            <div>
+                                <svg class="t4r-ico" aria-hidden="true" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="7" r="3.5"/>
+                                    <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+                                </svg>
+                                <h3 class="t4r-mt">Atención y ventas</h3>
+                                <p>Nuestro equipo atiende a tus clientes y vende tus productos todos los días.</p>
+                            </div>
+                            <div>
+                                <svg class="t4r-ico" aria-hidden="true" viewBox="0 0 24 24">
+                                    <path d="M5 7h14l2 14H3L5 7Z"/>
+                                    <path d="M9 9V5a3 3 0 0 1 6 0v4m-5 5h4m-2-2v4"/>
+                                </svg>
+                                <h3 class="t4r-mt">Administración</h3>
+                                <p>Inventario, cobros, rendiciones y pago del IVA: nos ocupamos de la parte administrativa.</p>
+                            </div>
+                            <div>
+                                <svg class="t4r-ico" aria-hidden="true" viewBox="0 0 24 24">
+                                    <path d="M12 20 4 12C-2 5 7 1 12 8c5-7 14-3 8 4Z"/>
+                                </svg>
+                                <h3 class="t4r-mt">Visibilidad</h3>
+                                <p>Presencia en nuestras redes sociales, vitrinas y comunicaciones a clientes.</p>
+                            </div>
+                            <div>
+                                <svg class="t4r-ico" aria-hidden="true" viewBox="0 0 24 24">
+                                    <path d="M5 7h14l2 14H3L5 7Z"/>
+                                    <path d="M9 9V5a3 3 0 0 1 6 0v4m-5 5h4m-2-2v4"/>
+                                </svg>
+                                <h3 class="t4r-mt">Web y venta online</h3>
+                                <p>Tu marca con página propia en la tienda online de Taller 4, con despacho a todo Chile.</p>
+                            </div>
+                            <div>
+                                <svg class="t4r-ico" aria-hidden="true" viewBox="0 0 24 24">
+                                    <circle cx="9" cy="7" r="3"/>
+                                    <path d="M2 20v-2a7 7 0 0 1 14 0v2M16 4a3 3 0 0 1 0 6m2 3a6 6 0 0 1 4 6"/>
+                                </svg>
+                                <h3 class="t4r-mt">Comunidad T.4</h3>
+                                <p>Acceso privado para marcas y comunidad con otras marcas emergentes para crecer en colaboración.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="t4r-pad">
+                    <div class="t4r-t4wrap">
+                        <h2>Cómo funciona</h2>
+                        <div class="t4r-triple">
+                            <div>
+                                <em>1</em>
+                                <h3>Postula</h3>
+                                <p>Completa el formulario con la información de tu marca y tus productos.</p>
+                            </div>
+                            <div>
+                                <em>2</em>
+                                <h3>Revisamos tu marca</h3>
+                                <p>Evaluamos la propuesta y te contactamos para conversar las condiciones.</p>
+                            </div>
+                            <div>
+                                <em>3</em>
+                                <h3>Te instalas</h3>
+                                <p>Coordinamos la entrega de productos y tu marca empieza a vender.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="t4r-gray t4r-pad" id="apply">
+                    <div class="t4r-t4wrap t4r-formsplit">
+                        <div>
+                            <span class="t4r-eyebrow">Postulación</span>
+                            <h2>Cuéntanos de tu marca</h2>
+                            <p>Buscamos marcas con propuesta propia, buena factura y precios accesibles. Te responderemos por correo.</p>
+                        </div>
+                        <form class="t4r-formbox s_website_form o_mark_required" t-att-action="'/website/form/'" method="post" enctype="multipart/form-data" data-model_name="mail.mail" data-success-mode="message" data-success-page="/contactus-thank-you">
+                            <div class="t4r-formgrid t4r-three">
+                                <label class="t4r-field s_website_form_field" data-type="text">Nombre de la marca<input type="text" required="required" name="brand_name" class="s_website_form_input"/>
+                                </label>
+                                <label class="t4r-field s_website_form_field" data-type="text">Tu nombre<input type="text" required="required" name="contact_name" class="s_website_form_input"/>
+                                </label>
+                                <label class="t4r-field s_website_form_field" data-type="text">Correo electrónico<input type="email" required="required" name="email_from" class="s_website_form_input"/>
+                                </label>
+                                <label class="t4r-field s_website_form_field" data-type="text">Teléfono<input type="tel" required="required" name="phone" class="s_website_form_input"/>
+                                </label>
+                                <label class="t4r-field s_website_form_field" data-type="text">Instagram de la marca<input type="text" placeholder="@" name="instagram" class="s_website_form_input"/>
+                                </label>
+                                <label class="t4r-field s_website_form_field" data-type="text">Categoría<select required="" name="category" class="s_website_form_input">
+                                        <option value="">Selecciona una opción</option>
+                                        <option>Mujer</option>
+                                        <option>Hombre</option>
+                                        <option>Deco</option>
+                                        <option>Accesorios</option>
+                                        <option>Beauty</option>
+                                        <option>Regalos</option>
+                                    </select>
+                                </label>
+                            </div>
+                            <span class="t4r-eyebrow t4r-mt">¿Dónde quieres vender?</span>
+                            <div class="t4r-row">
+                                <label>
+                                    <input type="checkbox" name="channel_store" value="Sí" class="s_website_form_input"/> Tienda física</label>
+                                <label>
+                                    <input type="checkbox" name="channel_online" value="Sí" class="s_website_form_input"/> Tienda online</label>
+                            </div>
+                            <div class="t4r-mt">
+                                <label class="t4r-field s_website_form_field" data-type="text">Cuéntanos sobre tus productos<textarea required="" name="description" class="s_website_form_input"/>
+                                </label>
+                            </div>
+                            <label class="t4r-check">
+                                <input required="required" type="checkbox" name="accept_privacy" value="Sí" class="s_website_form_input"/>Acepto la Política de privacidad y el tratamiento de mis datos personales.</label>
+                            <button type="submit" class="t4r-btn s_website_form_send">Enviar postulación</button>
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <input type="hidden" name="email_to" t-att-value="website.t4_contact_email"/>
+                            <input type="hidden" name="website_form_signature" t-att-value="website._t4_contact_form_signature()"/>
+                            <input type="hidden" name="subject" value="Postulación de marca Taller 4"/>
+                            <span class="s_website_form_result" role="status" aria-live="polite"/>
+                        </form>
+                        <div class="s_website_form_end_message d-none" role="status">Gracias. Recibimos tu mensaje y te responderemos por correo.</div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+    <record id="t4_se_parte_page_record" model="website.page">
+        <field name="name">Sé parte de Taller 4</field>
+        <field name="url">/se-parte</field>
+        <field name="view_id" ref="t4_se_parte_page"/>
+        <field name="website_id" ref="website_taller4"/>
+        <field name="is_published">True</field>
+    </record>
+</odoo>

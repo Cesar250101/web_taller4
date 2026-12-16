@@ -111,6 +111,9 @@ publicWidget.registry.T4NewArrivals = T4SnippetBody.extend({
                 el.classList.toggle("d-none", !data.cart_quantity);
             });
             button.classList.add("t4-quick-add-done");
+            this.el.dispatchEvent(new CustomEvent("t4:cart-updated", {
+                bubbles: true, detail: {...data, product_id: Number(button.dataset.productId)},
+            }));
         } finally {
             button.disabled = false;
         }

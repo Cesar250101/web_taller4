@@ -1,29 +1,25 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <odoo>
-    <!-- "Nuestra tienda": store photo beside a rose panel with address,
-         opening hours and a directions link (all editable). -->
-    <template id="s_t4_store" name="Taller4 Nuestra tienda">
-        <section class="s_t4_store t4-split" data-snippet="s_t4_store">
-            <div class="t4-split-media">
-                <img src="/web_taller4/static/src/img/hero-2.jpg" alt="Tienda Taller 4 en Vitacura" loading="lazy"/>
-            </div>
-            <div class="t4-split-panel t4-bg-rose">
-                <div class="t4-split-content">
-                    <p class="t4-eyebrow">NUESTRA TIENDA</p>
-                    <h2 class="t4-home-title">Hay cosas que no caben en una foto. <em>¡Ven a descubrirlas!</em></h2>
-                    <p class="t4-home-text">Te esperamos...</p>
-                    <ul class="t4-store-info">
-                        <li>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                            <span>Luis Pasteur 6677, local 4<br/>Vitacura, Santiago</span>
-                        </li>
-                        <li>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-                            <span>Lunes a viernes 10:00–19:00<br/>Sábado 11:00–14:30<br/>Domingo cerrado</span>
-                        </li>
-                    </ul>
-                    <a href="https://www.google.com/maps/search/?api=1&amp;query=Luis+Pasteur+6677%2C+Vitacura"
-                       class="t4-link-underline" target="_blank" rel="noopener">CÓMO LLEGAR <span class="t4-arrow">→</span></a>
+    <template id="s_t4_store" name="s_t4_store">
+        <section class="t4r-pad s_t4_store" data-snippet="s_t4_store">
+            <div class="t4r-t4wrap t4r-storebox t4r-pink">
+                <img src="/web_taller4/static/src/img/reference/store.webp" alt="Fachada de Taller 4" decoding="async" loading="lazy"/>
+                <div class="t4r-splitcopy">
+                    <span class="t4r-eyebrow">NUESTRA TIENDA</span>
+                    <h2>Hay cosas que no caben en una foto. <em>¡Ven a descubrirlas!</em>
+                    </h2>
+                    <p>Te esperamos…</p>
+                    <p>
+                        <svg class="t4r-ico" aria-hidden="true" viewBox="0 0 24 24">
+                            <path d="M12 22s7-7 7-13a7 7 0 1 0-14 0c0 6 7 13 7 13Z"/>
+                            <circle cx="12" cy="9" r="2"/>
+                        </svg> Luis Pasteur 6677, local 4, Vitacura, Santiago<br/>
+                        <br/>
+                        <svg class="t4r-ico" aria-hidden="true" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M12 6v6l4 3"/>
+                        </svg> Lunes a viernes 10:00–19:00<br/>Sábado 11:00–14:30<br/>Domingo cerrado</p>
+                    <a class="t4r-textlink" href="https://www.google.com/maps/search/?api=1&amp;query=Luis+Pasteur+6677+Vitacura+Santiago" target="_blank" rel="noopener">Cómo llegar →</a>
                 </div>
             </div>
         </section>

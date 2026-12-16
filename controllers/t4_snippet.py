@@ -19,7 +19,7 @@ class T4SnippetController(http.Controller):
         return website
 
     @http.route('/t4/snippet/new_arrivals', type='json', auth='public', website=True)
-    def t4_snippet_new_arrivals(self, limit=NEW_ARRIVALS_DEFAULT, **kwargs):
+    def t4_snippet_new_arrivals(self, limit=NEW_ARRIVALS_DEFAULT, fallback=None, **kwargs):
         website = self._t4_check_website()
         try:
             limit = int(limit)
@@ -29,7 +29,8 @@ class T4SnippetController(http.Controller):
         html = request.env['ir.ui.view']._render_template(
             'web_taller4.s_t4_new_arrivals_items', {
                 'website': website,
-                't4_products': website._t4_new_arrivals(limit),
+                't4_products': website._t4_reference_products(limit)
+                    if fallback == 'latest' else website._t4_new_arrivals(limit),
             })
         return {'html': html}
 
@@ -39,6 +40,7 @@ class T4SnippetController(http.Controller):
         html = request.env['ir.ui.view']._render_template(
             'web_taller4.s_t4_brands_items', {
                 'website': website,
-                't4_brands': website._t4_brands_rotated(require_logo=False),
+                't4_brands': website._t4_brands_rotated(require_logo=True).filtered(
+                    lambda brand: bool(brand.marca_imagen)),
             })
         return {'html': html}

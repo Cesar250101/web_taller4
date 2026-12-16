@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="t4_cart_layout" inherit_id="website.layout" name="Taller4 Cart Drawer" priority="70">
+        <xpath expr="//div[@id='wrapwrap']" position="inside">
+            <t t-if="website and website._t4_is_taller4()">
+                <aside id="t4_cart_drawer" class="offcanvas offcanvas-end t4-cart-drawer o_not_editable" tabindex="-1" aria-labelledby="t4_cart_title">
+                    <div class="offcanvas-header">
+                        <h2 id="t4_cart_title">TU CARRO (<span class="t4-drawer-count">0</span>)</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar carro"/>
+                    </div>
+                    <p class="t4-cart-error" role="alert"/>
+                    <div class="offcanvas-body t4-cart-content" aria-live="polite">Cargando tu carro…</div>
+                </aside>
+                <div class="t4-cart-notice o_not_editable" role="status" aria-live="polite" hidden="hidden">
+                    <img alt="Producto agregado" width="56" height="70" hidden="hidden"/>
+                    <div><strong><i class="fa fa-check-circle" aria-hidden="true"/> ¡Listo!</strong><p>Tu producto ha sido agregado al carro</p><a class="t4-view-cart" href="/shop/cart">VER CARRO</a></div>
+                    <button class="t4-notice-close" type="button" aria-label="Cerrar aviso">×</button>
+                    <span class="t4-notice-progress" aria-hidden="true"/>
+                </div>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="t4_cart_drawer_body" name="Taller4 Cart Contents">
+        <div class="t4-cart-body">
+            <p class="t4-cart-pickup">Retiro gratis en tienda · Luis Pasteur 6677</p>
+            <t t-if="not order or not order.website_order_line">
+                <div class="t4-cart-empty"><h3>Tu carro está vacío</h3><p>Descubre nuestras marcas y encuentra tu próximo favorito.</p></div>
+            </t>
+            <t t-else="">
+                <div class="t4-cart-scroll">
+                <div class="t4-cart-lines">
+                    <article t-foreach="order.website_order_line" t-as="line" class="t4-cart-line" t-att-data-line-id="line.id" t-att-data-product-id="line.product_id.id" t-att-data-quantity="line.product_uom_qty">
+                        <a t-att-href="line.product_id.website_url"><img t-att-src="'/web/image/product.product/%s/image_256' % line.product_id.id" t-att-alt="line.product_id.display_name" loading="lazy"/></a>
+                        <div>
+                            <small t-if="line.product_id.marca_id" t-esc="line.product_id.marca_id.name"/>
+                            <h3><a t-att-href="line.product_id.website_url" t-esc="line.product_id.name"/></h3>
+                            <p class="t4-cart-variant" t-esc="line.product_id.product_template_attribute_value_ids._get_combination_name()"/>
+                            <p t-foreach="line.product_custom_attribute_value_ids" t-as="custom" t-esc="custom.display_name"/>
+                            <t t-set="combination" t-value="line.product_id.product_template_attribute_value_ids + line.product_no_variant_attribute_value_ids"/>
+                            <t t-set="info" t-value="line.product_id.product_tmpl_id._get_combination_info(combination, product_id=line.product_id.id, pricelist=order.pricelist_id, add_qty=line.product_uom_qty)"/>
+                            <div class="t4-cart-price">
+                                <span t-att-class="'t4-price-sale' if line.discount else ''" t-field="line.price_reduce_taxinc" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/>
+                                <del t-if="line.discount" t-esc="info['list_price']" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/>
+                            </div>
+                            <div class="t4-cart-controls">
+                                <button class="t4-cart-step" type="button" data-step="-1" aria-label="Disminuir cantidad">−</button>
+                                <span t-esc="int(line.product_uom_qty)"/>
+                                <button class="t4-cart-step" type="button" data-step="1" aria-label="Aumentar cantidad">+</button>
+                                <button class="t4-cart-remove" type="button">Eliminar</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <section t-if="accessories" class="t4-cart-accessories">
+                    <h3>COMPLETA <em>TU LOOK</em></h3>
+                    <div><a t-foreach="accessories" t-as="product" t-att-href="product.website_url"><img t-att-src="'/web/image/product.product/%s/image_128' % product.id" t-att-alt="product.name" loading="lazy"/><span t-esc="product.name"/></a></div>
+                </section>
+                </div>
+                <dl class="t4-cart-totals">
+                    <div><dt>Subtotal</dt><dd t-esc="subtotal" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/></div>
+                    <div><dt>Descuentos</dt><dd>−<span t-esc="discount" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/></dd></div>
+                    <div><dt>Despacho</dt><dd>Se calcula en el siguiente paso</dd></div>
+                    <div class="t4-cart-total"><dt>Total estimado</dt><dd t-esc="estimated_total" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/></div>
+                </dl>
+            </t>
+            <div class="t4-cart-actions">
+                <button class="t4-cart-continue" type="button" data-bs-dismiss="offcanvas">SEGUIR COMPRANDO</button>
+                <a t-if="order and order.website_order_line" href="/shop/checkout" class="t4-btn t4-btn-dark t4-cart-checkout">IR A PAGAR →</a>
+            </div>
+            <p t-if="order and order.website_order_line" class="t4-cart-payment">Paga con Webpay o Mercado Pago</p>
+        </div>
+    </template>
+</odoo>

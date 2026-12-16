@@ -9,3 +9,5 @@ from . import test_search_text
 from . import test_sales_qty
 from . import test_http_shop
 from . import test_http_product
+from . import test_http_cart_drawer
+from . import test_reference_design

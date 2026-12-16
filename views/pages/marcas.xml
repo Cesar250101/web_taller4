@@ -1,38 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <template id="t4_marcas_page" name="Taller4 — Marcas">
+    <template id="t4_marcas_page" name="Taller4 — Nuestras marcas">
         <t t-call="website.layout">
-            <t t-set="pageName" t-value="'marcas'"/>
-            <div id="wrap" class="t4-site">
-                <section class="t4-brands-page">
-                    <div class="t4-brands-page-inner">
-                        <div class="t4-section-head centered">
-                            <div class="t4-section-eyebrow">Nuestras Marcas</div>
-                            <h2 class="t4-section-title">Diseño chileno, en <em>buena compañía</em></h2>
-                            <p class="t4-section-sub">Conoce las marcas que dan vida a Taller4.</p>
+            <div id="wrap" class="t4-site t4-reference">
+                <section class="t4r-gray t4r-pad" style="padding-top:0">
+                    <div class="t4r-t4wrap">
+                        <nav class="t4r-crumb"><a href="/">Inicio</a> / Nuestras marcas</nav>
+                        <span class="t4r-eyebrow">NUESTRAS MARCAS</span>
+                        <h1>Más de 30 marcas <em>en un solo lugar</em></h1>
+                        <p style="max-width:640px">Marcas emergentes de moda, diseño y belleza, la mayoría hechas en Chile. Cada una con su propia historia, elegidas por su propuesta, su buena factura y sus precios accesibles.</p>
+                        <div class="t4r-row t4r-mb t4r-mt">
+                            <a href="/marcas" t-attf-class="t4r-chip #{'t4r-on' if not selected_category else ''}">Todas</a>
+                            <a t-foreach="website._t4_category_tree()" t-as="node" t-att-href="'/marcas?categoria=%s' % node[0].id" t-attf-class="t4r-chip #{'t4r-on' if selected_category == node[0] else ''}" t-esc="node[0].name"/>
                         </div>
-
-                        <t t-if="marcas">
-                            <div class="t4-brand-grid">
-                                <a t-foreach="marcas" t-as="marca"
-                                   class="t4-brand-cell"
-                                   t-att-href="'/shop?marca_id=%s' % marca.id"
-                                   t-att-aria-label="marca.name">
-                                    <img class="t4-brand-img"
-                                         t-att-src="'/web/image/method_minori.marcas/%s/marca_imagen' % marca.id"
-                                         t-att-alt="marca.name"
-                                         loading="lazy"/>
-                                    <span class="t4-brand-name" t-esc="marca.name"/>
+                        <div class="t4r-brandgrid">
+                            <t t-foreach="marcas" t-as="marca">
+                                <t t-set="t4_logo" t-value="website._t4_brand_logo(marca)"/>
+                                <a t-att-href="'/shop?marca_ids=%s' % marca.id">
+                                    <img t-if="t4_logo" t-att-src="t4_logo" t-att-alt="marca.name" loading="lazy"/>
+                                    <div t-else="" class="t4-reference-brand-name" t-esc="marca.name"/>
+                                    <span class="t4r-meta" t-esc="marca.name"/>
                                 </a>
-                            </div>
-                        </t>
-                        <t t-else="">
-                            <p class="t4-brands-empty">Aún no hay marcas publicadas.</p>
-                        </t>
+                            </t>
+                        </div>
+                        <p t-if="not marcas">No hay marcas en esta categoría por el momento.</p>
                     </div>
                 </section>
+                <t t-call="web_taller4.s_t4_join_banner"/>
             </div>
         </t>
     </template>
-
 </odoo>

@@ -99,7 +99,7 @@ Rules:
 
 ## R7. Add-to-cart notice and cart drawer (FR-023, FR-024)
 
-- Odoo 16 `website_sale` shows a cart notification component after adding to cart. **Decision**: for Taller4, patch that component's template and texts to "¡Listo! Tu producto ha sido agregado al carro" + "Ver carro", add a progress bar and auto-close after about 4 s. "Ver carro" opens the drawer.
+- Local source correction (2026-12-16): this Odoo 16 build's `website_sale.utils.cartHandlerMixin` updates the navbar after the cart RPC; it has no cart notification component. **Decision**: extend the native `WebsiteSale._addToCartInPage` on Taller4 and emit `t4:cart-updated` after a successful native RPC. The listing configurator and Home quick-add emit the same event. A guarded layout widget displays "¡Listo! Tu producto ha sido agregado al carro" + "Ver carro", a progress bar and a four-second timer. "Ver carro" opens the drawer. Other websites delegate to the original method.
 - Odoo 16 has no cart drawer. **Decision**:
   - A Bootstrap 5 off-canvas from the right, whose content is rendered on the server by `/t4/cart/drawer` (JSON returning HTML).
   - Quantity changes and removals use the native `/shop/cart/update_json`, then the drawer and the header count refresh.
@@ -196,3 +196,83 @@ The "PAGAR" button first saves the data, then submits the native payment form. S
   - another website's `/shop` and home not containing `t4-` markup (SC-006)
 - Run with `--test-tags /web_taller4` on an isolated test database.
 - Exception: visual fidelity to the PDF (layout, typography, mobile) has no meaningful automated RED. It is checked by a side-by-side review with the PDF pages (quickstart checklist) and screenshots.
+
+## R14. Visual reference swap: the supplied HTML (2026-12-16)
+
+The client replaced the visual reference: `Assets/Taller4_snippet_Odoo.html` (a
+self-contained demo page with its own images, cart and checkout) supersedes the
+PDF mockup for layout, copy and imagery.
+
+- **Imagery.** The HTML's embedded base64 images are extracted once into
+  `static/src/img/reference/*.webp` plus `manifest.json` (key, URL, size,
+  sha256). Templates point at those static files, so the design no longer
+  depends on the Odoo filestore.
+- **Dynamic parts stay native.** Each Home section keeps the HTML markup, but:
+  categories come from `website._t4_reference_categories()` (editorial image +
+  real `/shop/category/...` URL), "Lo nuevo" from
+  `website._t4_reference_products()` (`/t4/snippet/new_arrivals`), the brands
+  rail from `/t4/snippet/brands`, and the header keeps
+  `website.website_search_box_input`, the mega menu, the cart count and the
+  account/cart links.
+- **Demo behaviour is dropped.** No `data-act`, `data-form`, demo cart or
+  checkout: `/t4/cart/drawer`, `/shop/cart/update_json` and
+  `/shop/cart/update_option` stay the only cart paths.
+- **Forms are native `s_website_form`.** The recipient is the website setting
+  `t4_contact_email`; because the arch carries `t-att-action`, Odoo's
+  `add_form_signature` skips the form, so the template ships
+  `website_form_signature` from `website._t4_contact_form_signature()`
+  (same `hmac(env, 'website_form_signature', email_to)` scheme).
+- **CSS scope.** The HTML stylesheet is compiled into `t4_reference.scss`:
+  every class gets a `t4r-` prefix and every rule a `.t4-body .t4-reference`
+  ancestor, so it only paints on Taller4. libsass constraints found while
+  compiling: Google-font fragments from stripping `@import` must not be left in
+  the file, and `min(<px>, <percentage|vw>)` must be written as
+  `width/ max-width` because Sass evaluates `min()` and fails on mixed units.
+- **One `<h1>` per page.** Slides 2 and 3 repeat the hero headline as `<h2>`
+  with the hero scale restored in CSS.
+- **Test fixture caveat (local database).** Odoo's `AssetsBundle.get_attachments`
+  looks bundles up with a `LIKE '/web/assets/%-<unique>/<name>'` pattern that
+  also matches a per-website copy (`.../<website_id>/<name>`) sharing the same
+  unique; `_pregenerate_assets_bundles` then unpacks 6 URL parts and crashes.
+  Delete the per-website copies (`/web/assets/%/%/%`) before a test run; they
+  are caches and are regenerated on demand.
+- **Local filestore is empty.** 83,819 of 83,831 attachments have no file under
+  `sessions/filestore/taller4` (7 files, 4.3 MB), so product photographs and
+  brand logos answer 500 `FileNotFoundError` from `/web/image/...` and
+  `/t4/marca/<id>/logo`. This is database state, not module code: the design
+  images live in `static/`, but Odoo-served images need the filestore restored
+  (or the images re-uploaded).
+
+## R15. Brand logos: the artwork in `Assets/Taller4Fotos/Marcas` (2026-12-16)
+
+Brand tiles showed only the brand name: no record in `method_minori.marcas` has
+`marca_imagen` (and, per R14, the filestore cannot serve it either). The client
+supplied the brand artwork, so it ships with the module instead.
+
+- **Conversion.** `static/src/img/marcas/*.webp` (15 files) comes from
+  `Assets/Taller4Fotos/Marcas/<Marca>/Logo/...`: PNG/JPG read directly, PDF/AI
+  rendered with `pdftoppm` on white (this poppler build has no `-transp`), each
+  trimmed of empty margins, fitted into 480x480 and saved as WebP with alpha.
+- **Three files are misfiled at the source.** `Okkia/Logo/logo.png` holds the
+  Zoco di Mani logo, `Zibba/Logo/logo.png` the OKKIA wordmark and
+  `Zoco di Mani/Logo/logo.png` the ZIBBĀ wordmark (verified by reading the
+  artwork). Each file is named after the brand its artwork shows.
+- **Two folders hold product photos only** (Matilde Prado Joyas, PJMS): no logo
+  is taken from them, the tile keeps the brand name.
+- **Matching.** `T4_BRAND_LOGO_FILES` in `models/website.py` maps a file to the
+  spellings of its brand (folder name and database name). `t4_brand_key()`
+  reduces a name to its uppercase letters and digits, so `LE BOISE` matches
+  "Le Boisé essences" and `ZOCODIMANI` matches "Zoco di Mani".
+  `website._t4_brand_logo(brand)` returns, in order: the brand's own
+  `/t4/marca/<id>/logo` when it has a `marca_imagen`, else the shipped artwork,
+  else `False` so the tile renders the brand name. Off Taller4 it returns
+  `False`. 14 of the 98 active brands of the local database resolve to a logo;
+  "Cruz y Cruz" has artwork but no brand record, so the file is unused until the
+  brand exists.
+- **Also in the search box.** `_search_render_results` of
+  `method_minori.marcas` keeps `/t4/marca/<id>/logo` for brands with a
+  `marca_imagen` and falls back to the shipped artwork, so brand suggestions
+  show a thumbnail. No website guard is needed there: the brand search detail
+  is only added on Taller4 (`base_domain` is `FALSE_DOMAIN` elsewhere).
+- **Version 16.0.2.0.8.** The two brand views changed arch, so the migration
+  resets editor-edited copies (`_t4_reset_edited_views`) like 16.0.2.0.7.

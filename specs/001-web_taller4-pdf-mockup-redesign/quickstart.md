@@ -99,3 +99,115 @@ Take screenshots of each PDF view at 1440 px and 375 px and review them side by 
   `tmp/t4_us2_rotation_red.log`, `tmp/t4_us2_rotation_green.log`.
 - Continuation point: finish T051 (variant configurator), then complete T055 in a browser
   before closing US2. US3 and subsequent phases remain unstarted.
+
+## US4 continuation - 2026-12-16
+
+- Resumed after the completed US3 checkpoint. T062-T067 implement the
+  session-scoped cart drawer, native quantity updates/removal, accessory
+  suggestions, discount prices and the four-second confirmation notice.
+- Local database `taller4`, `odoo.conf`, HTTP port 8072, version 16.0.2.0.6.
+  No production or remote instance was accessed.
+- HTTP RED evidence: `tmp/t4_us4_red.log` first exposed an invalid accessory
+  fixture (template instead of variant) and a 12-second asset-generation
+  timeout. After correcting those, `tmp/t4_us4_red_corrected.log` recorded
+  three errors because the missing route returned HTML rather than JSON.
+  GREEN: `tmp/t4_us4_green.log`, 3 tests, 0 failed, 0 errors. Coverage includes
+  empty state, discounted session cart, native quantity change/removal,
+  accessories and JSON 404 on the Other website.
+- JavaScript: `node addons/web_taller4/tests/js/test_shop_cart.cjs`
+  (10 behavioral checks), `test_cart_notice.cjs` (native delegation,
+  success/failure) and `test_cart_drawer.cjs` (timer replacement, four-second
+  lifetime, thumbnails, content refresh, removal and network-error recovery)
+  pass. The notice adapter was first run before its implementation (missing
+  module error); the product optional-configurator regression failed before
+  extending the existing adapter. Drawer lifecycle checks were added after
+  implementation and have no observed RED cycle.
+- XML parses and standalone cart SCSS compiles. Visual changes have no
+  meaningful automated RED, as already allowed by the plan.
+- The source PDF is available under the module's `Assets/` directory. Its
+  actual pages 14 and 15 show the notice and cart drawer (the spec's page
+  references are offset). Rendered both pages with Poppler and inspected
+  them; aligned the notice to the lower-left and kept drawer totals/actions
+  outside the scrollable product list. This is source-reference inspection,
+  not a side-by-side browser fidelity sign-off.
+- Browser checkpoint T068 remains blocked: `cua.getState()` returned no
+  browsers, and creating an in-app browser returned
+  `Browser is not available: iab`. Checks 9/10, 1440/375 px usability and
+  actual confirmation latency SC-004 have NOT been verified. A mocked
+  four-second timer does not measure RPC-to-visible-notice latency.
+- The first full suite (`tmp/t4_us4_full.log`) exposed an existing isolation
+  fixture conflict when Taller4 already owns the local test host. Updated
+  `test_http_isolation.py` to release and flush that host before assigning
+  it to Other. Full run: 103 tests, 2 failed and 6 errors, all in the two
+  isolation methods' subtests after that domain collision aborted their
+  transactions. Final corrected run after upgrading the latest templates:
+  `tmp/t4_us4_final_verify.log`, 6 tests, 0 failed, 0 errors
+  (`TestHttpIsolation` and `TestHttpCartDrawer`). The full suite was not
+  repeated after the fixture correction. Existing `queue.job.lock` registry
+  diagnostics and a missing filestore attachment also appear in the logs;
+  neither was modified by this change.
+- Final JavaScript checks all pass, including Node syntax checks of the four
+  modified JS files after processing them with Odoo's own transpiler.
+  `git diff --check`, Python AST parsing, XML parsing and cart SCSS compilation
+  also pass. The existing untracked `Assets/` files were read as references
+  and were not modified or added to Git.
+- Resume at T068 after a browser becomes available. US5 and later phases
+  remain unstarted; the skill requires stopping on a failed non-parallel
+  checkpoint. No extension hooks are registered (`.specify/extensions.yml`
+  is absent).
+
+## US4 browser checkpoint closed (2026-12-16, Playwright + Edge)
+
+Computer Use had no browser, so the checkpoint is verified with the Playwright
+package already installed in `.venv` driving the installed Edge headless:
+
+- **SC-004 measured**: from the click on "AGREGAR AL CARRO" to the notice being
+  visible: **360 ms** (`tmp/shots/cart-notice.png`). Notice text reads
+  "¡Listo! Tu producto ha sido agregado al carro / VER CARRO", the header count
+  goes from empty to 1 and stays visible.
+- **Cart drawer**: "VER CARRO" opens `#t4_cart_drawer` with "TU CARRO (1)",
+  "Retiro gratis en tienda · Luis Pasteur 6677", one line (brand, product,
+  "M, ROJO", $ 61.990, stepper, Eliminar), Subtotal / Descuentos / Despacho /
+  Total estimado. No console errors (`tmp/shots/cart-drawer.png`).
+- **Hero (FR-010)**: next moves slide 0 -> 1, dot 3 -> slide 2, three dots
+  visible. Mega-menu opens with 4 category columns; the side menu offcanvas
+  opens.
+- **Responsive**: 1440 px and 390 px on /taller4, /contacto, /se-parte,
+  /marcas, /coleccion/nuevo, /shop and /cambios-y-devoluciones: no horizontal
+  overflow; the only wider-than-viewport nodes are the marquee tracks inside
+  their `overflow:hidden` rails.
+- **Images**: after scrolling the lazy images, `document.images` reports zero
+  broken files for the design imagery (all `static/src/img/reference/*.webp`).
+  Product photographs and brand logos do answer 500: the local filestore is
+  empty (see research R14); that is database state, not markup.
+- **Module suite after the HTML swap**: `--test-tags /web_taller4`, 109 tests,
+  0 failed, 0 errors (`tmp/t4_full_ref5.log`); the three Node scripts
+  (`test_shop_cart`, `test_cart_notice`, `test_cart_drawer`) pass.
+
+## Brand logos (2026-12-16, version 16.0.2.0.8)
+
+- Brand tiles (Home rail and `/marcas`) now show the artwork of
+  `Assets/Taller4Fotos/Marcas`; the file/name table and the misfiled-folder
+  finding are in research R15. 14 of the 98 active brands of `taller4` resolve
+  to a logo, the rest keep the brand name.
+- Tests added in `tests/test_reference_design.py`: shipped artwork by name
+  (case/accent insensitive), uploaded `marca_imagen` still wins, no artwork and
+  other websites give no logo, every shipped file exists, the search
+  autocomplete falls back to the artwork, and `/marcas` renders the static logo
+  for a brand named like one.
+- Browser (Playwright + Edge, `:8072`): `/marcas` 98 tiles with 14 logos, 84
+  name tiles, 0 broken images; the Home rail shows the logos of Yo te Cielo,
+  Zibbā, Zoco di Mani and Amelia Gómez on their own brands; typing "zoco" in
+  the header search suggests `ZOCODIMANI` with the `zoco-di-mani.webp`
+  thumbnail; no console errors (`tmp/shots/marcas-grid.png`,
+  `home-brands-rail.png`, `search-brand-logo.png`).
+- Suite: `--test-tags /web_taller4`, 115 tests, 0 failed, 0 errors
+  (`tmp/t4_full_brands.log`), plus `TestReferenceDesign` 10/10 and
+  `TestSearchText` 7/7 after the autocomplete fallback.
+- **HTTP tests need `--http-port=8072`.** `HttpCase` does not start its own
+  server: it talks to `http://127.0.0.1:<odoo.conf http_port>`. The development
+  database has a long-running Odoo on 8069 (VS Code debug session), so a run
+  without the flag is answered by that process — stale code, 90 s timeouts and
+  the misleading `AttributeError: 'website' object has no attribute
+  '_t4_brand_logo'` seen on 2026-12-16. Free port 8072 first (stop any dev
+  server) and always pass the flag.

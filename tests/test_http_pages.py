@@ -102,7 +102,7 @@ class TestHttpLayout(T4HttpCase):
         self.assertNotIn('RUT', footer_text.split('©')[-1])
         self.assertNotIn('[', footer_text)
         self.assertNotIn('XX', footer_text)
-        self.assertTrue(footer.xpath('.//form[@action="/t4/newsletter"]'))
+        self.assertTrue(footer.xpath('.//a[@href="/contacto#circle"]'))
         for label in ('TIENDA', 'AYUDA Y LEGAL', 'CONTACTO', 'Webpay', 'Mercado Pago'):
             self.assertIn(label, footer_text)
 
@@ -187,9 +187,18 @@ class TestHttpHome(T4HttpCase):
         self.assertIn('VER CATEGORÍAS', text)
 
     def test_ribbon_uses_marquee(self):
+        """The ribbon scrolls with the supplied design's ticker: one track
+        with two identical groups (the keyframes slide it by half its width),
+        so the loop is seamless without cloning anything in JavaScript."""
         _page, tree = self._home()
         ribbon = self._section(tree, 's_t4_ribbon')
-        self.assertTrue(ribbon.xpath('.//*[contains(@class, "t4-marquee")]'))
+        track = ribbon.xpath(
+            './/*[contains(concat(" ", normalize-space(@class), " "), " t4r-track ")]')
+        self.assertEqual(len(track), 1)
+        groups = track[0].xpath(
+            './*[contains(concat(" ", normalize-space(@class), " "), " t4r-trackgroup ")]')
+        self.assertEqual(len(groups), 2)
+        self.assertEqual(groups[0].text_content(), groups[1].text_content())
         text = ribbon.text_content().upper()
         self.assertIn('WEBPAY', text)
         self.assertIn('LUIS PASTEUR 6677', text)

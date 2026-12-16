@@ -1,130 +1,149 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <odoo>
-    <template id="t4_contacto_page" name="Taller4 — Contacto">
+    <template id="t4_contacto_page" name="Taller4 — Nosotros y contacto">
         <t t-call="website.layout">
-            <t t-set="pageName" t-value="'contacto'"/>
-            <div id="wrap" class="t4-site">
-                <section class="t4-contact">
-                    <div class="t4-contact-inner">
-                        <nav class="t4-breadcrumb">
-                            <a href="/taller4">Inicio</a>
-                            <span class="sep">/</span>
-                            <span class="current">Contacto</span>
-                        </nav>
-
-                        <h1 class="t4-contact-title">CONTACTO</h1>
-                        <hr class="t4-contact-divider"/>
-
-                        <div class="t4-contact-grid">
-                            <!-- Columna izquierda: datos + mapa -->
-                            <div class="t4-contact-info">
-                                <div class="t4-contact-block">
-                                    <h3>Email</h3>
-                                    <p><a href="mailto:contacto@taller4.cl">contacto@taller4.cl</a></p>
-                                </div>
-
-                                <div class="t4-contact-block">
-                                    <h3>Dirección</h3>
-                                    <p>Luis Pasteur 6677 local 4, Vitacura.</p>
-                                </div>
-
-                                <div class="t4-contact-block">
-                                    <h3>Horarios de Atención</h3>
-                                    <p>Lunes a Viernes: 10 a 19hrs.</p>
-                                    <p>Sábados: 11 a 14:30hrs.</p>
-                                </div>
-
-                                <div class="t4-contact-map">
-                                    <iframe
-                                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3329.0!2d-70.5753!3d-33.3859!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzPCsDIzJzA5LjIiUyA3MMKwMzQnMzEuMSJX!5e0!3m2!1ses!2scl!4v1700000000000"
-                                        width="100%" height="280"
-                                        style="border:0;"
-                                        allowfullscreen=""
-                                        loading="lazy"
-                                        referrerpolicy="no-referrer-when-downgrade"/>
-                                    <a class="t4-contact-map-link"
-                                       href="https://www.google.com/maps/search/?api=1&amp;query=Luis+Pasteur+6677+Vitacura"
-                                       target="_blank" rel="noopener">
-                                        Pincha aquí para ampliar mapa
-                                    </a>
-                                </div>
+            <div id="wrap" class="t4-site t4-reference oe_structure">
+                <section class="t4r-aboutBanner" style="background-image:linear-gradient(transparent,#0005),url('/web_taller4/static/src/img/reference/store.webp')">
+                    <div class="t4r-t4wrap">
+                        <span class="t4r-eyebrow">Nosotros</span>
+                        <h1>Más que una <em>tienda colectiva</em>
+                        </h1>
+                    </div>
+                </section>
+                <div class="t4r-t4wrap">
+                    <div class="t4r-crumb">
+                        <a href="/">Inicio</a>  / Nosotros</div>
+                    <div class="t4r-formsplit" style="padding:35px 0;grid-template-columns:1fr 2fr">
+                        <h2>
+                            <em>Un espacio de intercambio y colaboración entre marcas emergentes del mundo de la moda y el diseño.</em>
+                        </h2>
+                        <div>
+                            <p>
+                                <b>Taller 4</b> es más que una tienda colectiva. Es un espacio de intercambio y colaboración entre marcas emergentes del mundo de la moda y el diseño, donde cada una aporta lo que mejor sabe hacer: crear objetos con cariño y buen gusto. Es también un espacio de encuentro con los clientes que llegan en busca de productos especiales y una atención más cómoda y personalizada.</p>
+                            <p>A través de una cuidadosa selección, hemos reunido marcas con una propuesta novedosa y variada, de buena factura y precios accesibles, que hacen de la experiencia de compra un momento entretenido.</p>
+                            <p>Estamos en el sector de Luis Pasteur, en Vitacura, un barrio que en los últimos años se ha renovado con la llegada de tiendas de moda, diseño y gastronomía: un excelente paseo para vitrinear en busca de un regalo especial, comprar algo rico o simplemente parar y tomarse un café.</p>
+                        </div>
+                    </div>
+                    <div class="t4r-triple t4r-mb">
+                        <img src="/web_taller4/static/src/img/reference/shelves.webp" alt="Tienda Taller 4" decoding="async" loading="lazy"/>
+                        <img src="/web_taller4/static/src/img/reference/rack.webp" alt="Tienda Taller 4" decoding="async" loading="lazy"/>
+                        <img src="/web_taller4/static/src/img/reference/woven.webp" alt="Tienda Taller 4" decoding="async" loading="lazy"/>
+                    </div>
+                </div>
+                <section class="t4r-soft t4r-pad">
+                    <div class="t4r-t4wrap">
+                        <h2>Lo que nos mueve</h2>
+                        <div class="t4r-triple t4r-values">
+                            <div>
+                                <em>01</em>
+                                <h3>Diseño emergente</h3>
+                                <p>Marcas independientes, en su mayoría chilenas, que crean con cariño y buen gusto.</p>
                             </div>
-
-                            <!-- Columna derecha: formulario -->
-                            <div class="t4-contact-form-wrap">
-                                <form action="/website_form/" method="post" enctype="multipart/form-data"
-                                      class="t4-contact-form o_mark_required"
-                                      data-mark="*"
-                                      data-model_name="mail.mail"
-                                      data-success-mode="redirect"
-                                      data-success-page="/contactus-thank-you">
-                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
-                                    <input type="hidden" name="email_to" value="contacto@taller4.cl"/>
-                                    <input type="hidden" name="subject" value="Contacto desde web Taller4"/>
-
-                                    <div class="t4-form-group">
-                                        <label for="t4_contact_name">Nombre</label>
-                                        <input type="text" id="t4_contact_name" name="name"
-                                               placeholder="Nombre" required="required"/>
-                                    </div>
-
-                                    <div class="t4-form-group">
-                                        <label for="t4_contact_email">Correo electrónico</label>
-                                        <input type="email" id="t4_contact_email" name="email_from"
-                                               placeholder="Correo electrónico" required="required"/>
-                                    </div>
-
-                                    <div class="t4-form-group">
-                                        <label for="t4_contact_phone">Número de teléfono</label>
-                                        <input type="tel" id="t4_contact_phone" name="phone"
-                                               placeholder="Número de teléfono"/>
-                                    </div>
-
-                                    <div class="t4-form-group">
-                                        <label for="t4_contact_msg">Mensaje</label>
-                                        <textarea id="t4_contact_msg" name="body_html" rows="6"
-                                                  placeholder="Mensaje" required="required"/>
-                                    </div>
-
-                                    <button type="submit" class="t4-contact-submit">Enviar</button>
-                                </form>
+                            <div>
+                                <em>02</em>
+                                <h3>Selección curada</h3>
+                                <p>Elegimos cada marca por su propuesta, su buena factura y sus precios accesibles.</p>
+                            </div>
+                            <div>
+                                <em>03</em>
+                                <h3>Atención cercana</h3>
+                                <p>Una experiencia de compra cómoda, personalizada y entretenida.</p>
                             </div>
                         </div>
-
-                        <!-- Newsletter inferior -->
-                        <div class="t4-contact-newsletter">
-                            <div class="t4-contact-newsletter-text">
-                                <h2>INSCRÍBETE EN NUESTRO NEWSLETTER</h2>
-                                <p>¡Sé el primero en enterarte de los descuentos, beneficios y concursos!</p>
-                            </div>
-                            <div class="t4-contact-newsletter-form">
-                                <form action="/website_mass_mailing/subscribe" method="post"
-                                      class="t4-newsletter-inline">
-                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
-                                    <input type="email" name="email" required="required"
-                                           placeholder="Introduce la dirección de correo electrónico"/>
-                                    <button type="submit">Unirse</button>
-                                </form>
-                                <div class="t4-contact-social">
-                                    <a href="https://facebook.com/taller4chile" aria-label="Facebook" target="_blank" rel="noopener">
-                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14V7c0-1 .5-2 2-2h2V1.5S16 1 14.5 1C11 1 9 3 9 6v3.5H6V13.5h3V22h5z"/></svg>
-                                    </a>
-                                    <a href="https://instagram.com/taller4chile" aria-label="Instagram" target="_blank" rel="noopener">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                            <rect x="3" y="3" width="18" height="18" rx="4"/>
-                                            <circle cx="12" cy="12" r="4"/>
-                                            <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/>
-                                        </svg>
-                                    </a>
-                                </div>
-                            </div>
+                    </div>
+                </section>
+                <section class="t4r-pink t4r-pad t4r-center">
+                    <div class="t4r-t4wrap">
+                        <h2>
+                            <em>“Solo con utilizar tu imaginación podrás comprobar que suceden cosas increíbles. Imagínate que tienes la capacidad de ver el mundo con otros ojos siempre que quieras.”</em>
+                        </h2>
+                        <span class="t4r-eyebrow">Miguel Ruiz</span>
+                    </div>
+                </section>
+                <section class="t4r-pad">
+                    <div class="t4r-t4wrap t4r-storebox t4r-pink">
+                        <img src="/web_taller4/static/src/img/reference/store.webp" alt="Fachada de Taller 4" decoding="async" loading="lazy"/>
+                        <div class="t4r-splitcopy">
+                            <span class="t4r-eyebrow">Nuestra tienda</span>
+                            <h2>Hay cosas que no caben en una foto. <em>¡Ven a descubrirlas!</em>
+                            </h2>
+                            <p>Te esperamos…</p>
+                            <p>
+                                <svg class="t4r-ico" aria-hidden="true" viewBox="0 0 24 24">
+                                    <path d="M12 22s7-7 7-13a7 7 0 1 0-14 0c0 6 7 13 7 13Z"/>
+                                    <circle cx="12" cy="9" r="2"/>
+                                </svg> Luis Pasteur 6677, local 4, Vitacura, Santiago<br/>
+                                <br/>
+                                <svg class="t4r-ico" aria-hidden="true" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="9"/>
+                                    <path d="M12 6v6l4 3"/>
+                                </svg> Lunes a viernes 10:00–19:00<br/>Sábado 11:00–14:30<br/>Domingo cerrado</p>
+                            <a class="t4r-textlink" href="https://www.google.com/maps/search/?api=1&amp;query=Luis+Pasteur+6677+Vitacura+Santiago" target="_blank" rel="noopener">Cómo llegar →</a>
                         </div>
+                    </div>
+                </section>
+                <section class="t4r-dark t4r-pad" id="circle">
+                    <div class="t4r-t4wrap t4r-formsplit">
+                        <div style="align-self:center">
+                            <span class="t4r-eyebrow">Círculo Taller 4</span>
+                            <h2>¡Entérate de las novedades, nuevas marcas, ofertas y <em>mucho más!</em>
+                            </h2>
+                            <p>Regístrate gratis y sé parte de nuestra comunidad de clientes.</p>
+                            <p>✦ Novedades y lanzamientos<br/>☆ Nuevas marcas en tienda<br/>✧ Ofertas de la semana</p>
+                        </div>
+                        <div class="t4r-formbox">
+                            <h3>Crea tu cuenta</h3>
+                            <p>Regístrate en Taller 4 para guardar tus favoritos y seguir tus pedidos.</p>
+                            <a href="/web/signup" class="t4r-btn t4r-wide">CREAR MI CUENTA</a>
+                            <p class="t4r-mt">¿Ya eres parte?</p>
+                            <a href="/web/login" class="t4r-textlink">INICIA SESIÓN</a>
+                        </div>
+                    </div>
+                </section>
+                <section class="t4r-soft t4r-pad" id="contact">
+                    <div class="t4r-t4wrap t4r-formsplit">
+                        <div>
+                            <span class="t4r-eyebrow">Contacto</span>
+                            <h2>Escríbenos</h2>
+                            <p>¿Buscas algo en especial, quieres hacer un cambio o tienes una consulta? Te respondemos a la brevedad.</p>
+                            <p>
+                                <t t-if="website.company_id.phone">
+                                    <span t-esc="website.company_id.phone"/>
+                                    <br/>
+                                </t>
+                                <a t-att-href="'mailto:%s' % website.t4_contact_email" t-esc="website.t4_contact_email"/>
+                                <br/>@taller4.cl<br/>
+                                <br/>Luis Pasteur 6677, local 4<br/>Vitacura, Santiago<br/>Lunes a viernes 10:00–19:00<br/>Sábado 11:00–14:30<br/>Domingo cerrado</p>
+                        </div>
+                        <form class="t4r-formbox s_website_form o_mark_required" t-att-action="'/website/form/'" method="post" enctype="multipart/form-data" data-model_name="mail.mail" data-success-mode="message" data-success-page="/contactus-thank-you">
+                            <div class="t4r-formgrid t4r-three">
+                                <label class="t4r-field s_website_form_field" data-type="text">Nombre<input type="text" required="required" name="contact_name" class="s_website_form_input"/>
+                                </label>
+                                <label class="t4r-field s_website_form_field" data-type="text">Correo electrónico<input type="email" required="required" name="email_from" class="s_website_form_input"/>
+                                </label>
+                                <label class="t4r-field s_website_form_field" data-type="text">Teléfono<input type="tel" placeholder="+56 9" name="phone" class="s_website_form_input"/>
+                                </label>
+                            </div>
+                            <div class="t4r-mt">
+                                <label class="t4r-field s_website_form_field" data-type="text">Asunto<input type="text" required="required" name="subject" class="s_website_form_input"/>
+                                </label>
+                            </div>
+                            <div class="t4r-mt">
+                                <label class="t4r-field s_website_form_field" data-type="text">Mensaje<textarea required="" name="description" class="s_website_form_input"/>
+                                </label>
+                            </div>
+                            <button type="submit" class="t4r-btn t4r-mt s_website_form_send">Enviar mensaje</button>
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <input type="hidden" name="email_to" t-att-value="website.t4_contact_email"/>
+                            <input type="hidden" name="website_form_signature" t-att-value="website._t4_contact_form_signature()"/>
+                            <span class="s_website_form_result" role="status" aria-live="polite"/>
+                        </form>
+                        <div class="s_website_form_end_message d-none" role="status">Gracias. Recibimos tu mensaje y te responderemos por correo.</div>
                     </div>
                 </section>
             </div>
         </t>
     </template>
-
     <record id="t4_contacto_page_record" model="website.page">
         <field name="name">Taller4 Contacto</field>
         <field name="url">/contacto</field>

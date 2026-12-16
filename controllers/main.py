@@ -34,23 +34,29 @@ T4_BRANDS_VISIBLE = 6
 class Taller4Marcas(http.Controller):
 
     @http.route(['/marcas'], type='http', auth='public', website=True, sitemap=True)
-    def marcas(self, **kw):
-        marcas = request.env['method_minori.marcas'].sudo().search(
-            [('active', '=', True), ('marca_imagen', '!=', False)],
-            order='name asc',
-        )
-        return request.render('web_taller4.t4_marcas_page', {'marcas': marcas})
+    def marcas(self, categoria=None, **kw):
+        if not request.website._t4_is_taller4():
+            raise request.not_found()
+        try:
+            category_id = int(categoria or 0)
+        except (TypeError, ValueError):
+            category_id = 0
+        category = request.env['product.public.category'].sudo().search(
+            request.website.website_domain() + [('id', '=', category_id)], limit=1)
+        marcas = request.website._t4_brands_rotated(category, require_logo=False)
+        return request.render('web_taller4.t4_marcas_page', {
+            'marcas': marcas, 'selected_category': category,
+        })
 
-    @http.route(['/coleccion/nuevo'], type='http', auth='public', website=True, sitemap=True)
-    def coleccion_nuevo(self, **kw):
-        ribbons = request.env['product.ribbon'].sudo().search([('tipo', '=', 'nuevo')])
-        productos = request.env['product.template'].sudo().search([
-            ('website_ribbon_id', 'in', ribbons.ids),
-            ('website_published', '=', True),
-        ], order='create_date desc')
+    @http.route(['/coleccion/nuevo', '/coleccion/nuevo/page/<int:page>'], type='http', auth='public', website=True, sitemap=True)
+    def coleccion_nuevo(self, page=0, **kw):
+        if not request.website._t4_is_taller4():
+            raise request.not_found()
+        products = request.website._t4_reference_products(limit=None)
+        pager = request.website.pager(url='/coleccion/nuevo', total=len(products), page=page, step=12)
+        productos = products[pager['offset']:pager['offset'] + 12]
         return request.render('web_taller4.t4_coleccion_nuevo_page', {
-            'productos': productos,
-            'ribbon': ribbons[:1],
+            'productos': productos, 'pager': pager,
         })
 
 

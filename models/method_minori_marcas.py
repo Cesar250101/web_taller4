@@ -9,6 +9,7 @@ from odoo import models
 from odoo.osv import expression
 
 from .product_template import t4_normalize
+from .website import T4_BRAND_LOGOS, t4_brand_key
 
 
 def _t4_normalized_match(model, domain, field='name'):
@@ -51,13 +52,20 @@ class MethodMinoriMarcas(models.Model):
 
     def _search_render_results(self, fetch_fields, mapping, icon, limit):
         # Only id and name are read (``fetch_fields``); the link and the logo
-        # URL are built here, the logo itself is served by /t4/marca/<id>/logo.
+        # URL are built here: the brand's own image (/t4/marca/<id>/logo) when
+        # it has one, else the artwork shipped with the module (research.md
+        # R15), else no thumbnail.
         results_data = super()._search_render_results(['id', 'name'], mapping, icon, limit)
         with_logo = set(self.with_context(bin_size=True).filtered('marca_imagen').ids)
+        names = {brand.id: brand.name for brand in self}
         for data in results_data:
             data['website_url'] = '/shop?marca_ids=%s' % data['id']
             if 'image_url' in mapping:
-                data['image_url'] = '/t4/marca/%s/logo' % data['id'] if data['id'] in with_logo else False
+                if data['id'] in with_logo:
+                    data['image_url'] = '/t4/marca/%s/logo' % data['id']
+                else:
+                    data['image_url'] = T4_BRAND_LOGOS.get(
+                        t4_brand_key(names.get(data['id'], '')), False)
         return results_data
 
 

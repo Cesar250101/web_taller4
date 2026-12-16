@@ -1,26 +1,22 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <odoo>
-    <!-- "Explora por categoría": the first 6 top public categories of the
-         website with their image; 6 in a row on desktop, 3x2 on mobile. -->
-    <template id="s_t4_categories" name="Taller4 Categorías">
-        <t t-set="t4_cats" t-value="[top for top, _children in website._t4_category_tree()][:6]"/>
-        <section class="s_t4_categories t4-home-section t4-bg-offwhite" data-snippet="s_t4_categories">
-            <div class="t4-container">
-                <div class="t4-home-head">
+    <template id="s_t4_categories" name="s_t4_categories">
+        <section class="t4r-soft t4r-pad s_t4_categories" data-snippet="s_t4_categories" id="categories">
+            <div class="t4r-t4wrap">
+                <div class="t4r-between t4r-mb">
                     <div>
-                        <p class="t4-eyebrow">CATEGORÍAS</p>
-                        <h2 class="t4-home-title">Explora por categoría</h2>
+                        <span class="t4r-eyebrow">CATEGORÍAS</span>
+                        <h2>Explora por categoría</h2>
                     </div>
-                    <a class="t4-link-underline" href="/shop">VER TODAS <span class="t4-arrow">→</span></a>
+                    <a class="t4r-textlink" href="/shop">Ver todas →</a>
                 </div>
-                <div class="t4-cat-grid">
-                    <a t-foreach="t4_cats" t-as="cat" class="t4-cat-tile"
-                       t-att-href="'/shop/category/%s' % slug(cat)">
-                        <span class="t4-cat-img">
-                            <img t-att-src="'/web/image/product.public.category/%s/image_512' % cat.id"
-                                 t-att-alt="cat.name" loading="lazy"/>
+                <div class="t4r-catgrid">
+                    <a t-foreach="env['website'].get_current_website()._t4_reference_categories()" t-as="item" t-att-href="item['url']">
+                        <img t-att-src="item['image']" t-att-alt="item['name']" loading="lazy"/>
+                        <span class="t4r-between">
+                            <t t-esc="item['name']"/>
+                            <span>→</span>
                         </span>
-                        <span class="t4-cat-label"><t t-esc="cat.name"/> <span class="t4-arrow">→</span></span>
                     </a>
                 </div>
             </div>

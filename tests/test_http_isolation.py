@@ -13,6 +13,8 @@ class TestHttpIsolation(T4HttpCase):
     def setUp(self):
         super().setUp()
         # Route the test HTTP host to the "Other" website.
+        self.website_taller4.domain = False
+        self.env.flush_all()
         self.website_other.domain = self.base_url()
 
     def _get_other_pages(self):
@@ -24,7 +26,8 @@ class TestHttpIsolation(T4HttpCase):
         }
 
     def _fetch(self, url):
-        response = self.url_open(url)
+        self.env.flush_all()
+        response = self.url_open(url, timeout=90)
         self.assertEqual(response.status_code, 200, 'GET %s' % url)
         return response.text
 

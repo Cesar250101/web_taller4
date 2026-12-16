@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <odoo>
     <!-- Left side menu opened by the "Menú" button (FR-004, PDF p.8).
          Bootstrap 5 off-canvas, rendered outside the header so a transformed
@@ -8,8 +8,7 @@
         <div id="t4_side_menu" class="offcanvas offcanvas-start t4-side-menu o_not_editable" tabindex="-1" aria-labelledby="t4_side_menu_title">
             <div class="t4-side-head">
                 <a href="/" class="t4-logo" id="t4_side_menu_title" aria-label="Taller 4, ir al inicio">
-                    <span class="t4-logo-text">TALLER<span class="t4-logo-dot">·</span>4</span>
-                </a>
+                    <img src="/web_taller4/static/src/img/reference/logo.webp" alt="Taller 4" class="t4-logo-image"/></a>
                 <button type="button" class="t4-side-close" data-bs-dismiss="offcanvas" aria-label="Cerrar menú">
                     <t t-call="web_taller4.t4_icon"><t t-set="_icon" t-valuef="close"/></t>
                 </button>

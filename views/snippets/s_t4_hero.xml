@@ -1,68 +1,72 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <odoo>
-    <!-- Home hero (PDF p.3, FR-010): 3 slides, each with a text block and a
-         3-image collage; arrows and dots below. Text and images are editable. -->
-    <template id="s_t4_hero" name="Taller4 Hero">
-        <section class="s_t4_hero t4-hero" data-snippet="s_t4_hero" aria-roledescription="carousel">
-            <div class="t4-hero-stage">
-                <div class="t4-hero-slide active" data-slide="0">
-                    <div class="t4-hero-text">
-                        <p class="t4-eyebrow">CONCEPT STORE · LUIS PASTEUR, VITACURA</p>
-                        <h1 class="t4-hero-title">Ven, tenemos lo que buscas <em>y más.</em></h1>
-                        <p class="t4-hero-sub">Más de 30 marcas emergentes de moda y diseño en un solo lugar: ropa, accesorios, belleza, deco y regalos.</p>
-                        <div class="t4-hero-actions">
-                            <a href="/coleccion/nuevo" class="t4-btn t4-btn-dark">VER LO NUEVO <span class="t4-arrow">→</span></a>
-                            <a href="/shop" class="t4-btn t4-btn-outline t4-hero-secondary">VER CATEGORÍAS <span class="t4-arrow">→</span></a>
+    <template id="s_t4_hero" name="s_t4_hero">
+        <section class="t4r-hero s_t4_hero" data-snippet="s_t4_hero">
+            <div class="t4r-t4wrap t4-hero-stage">
+                <div class="t4r-heroGrid t4-hero-slide active">
+                    <div class="t4r-heroCopy">
+                        <span class="t4r-eyebrow">CONCEPT STORE · LUIS PASTEUR, VITACURA</span>
+                        <h1>Ven, tenemos lo que buscas <em>y más.</em>
+                        </h1>
+                        <p>Más de 30 marcas emergentes de moda y diseño en un solo lugar: ropa, accesorios, belleza, deco y regalos.</p>
+                        <div class="t4r-row">
+                            <a class="t4r-btn" href="/coleccion/nuevo">VER LO NUEVO →</a>
+                            <a class="t4r-btn t4r-out" href="#categories">VER CATEGORÍAS →</a>
                         </div>
                     </div>
-                    <div class="t4-hero-collage">
-                        <img class="t4-collage-main" src="/web_taller4/static/src/img/hero-1.jpg" alt="Taller 4 concept store"/>
-                        <img class="t4-collage-top" src="/web_taller4/static/src/img/prod-vestido.jpg" alt="Moda de marcas emergentes"/>
-                        <img class="t4-collage-bottom" src="/web_taller4/static/src/img/prod-bracelet.jpg" alt="Accesorios"/>
+                    <div class="t4r-heroVisual">
+                        <div class="t4r-collage">
+                            <img src="/web_taller4/static/src/img/reference/hero1.webp" alt="Taller 4 · moda y diseño" decoding="async" loading="eager"/>
+                            <img src="/web_taller4/static/src/img/reference/hero2.webp" alt="Taller 4 · moda y diseño" decoding="async" loading="eager"/>
+                            <img src="/web_taller4/static/src/img/reference/hero3.webp" alt="Taller 4 · moda y diseño" decoding="async" loading="eager"/>
+                        </div>
                     </div>
                 </div>
-                <div class="t4-hero-slide" data-slide="1">
-                    <div class="t4-hero-text">
-                        <p class="t4-eyebrow">RECIÉN LLEGADO</p>
-                        <h2 class="t4-hero-title">Nuevas marcas, <em>nuevas historias.</em></h2>
-                        <p class="t4-hero-sub">Cada semana se suman piezas y marcas nuevas a la tienda. Descubre lo último antes que nadie.</p>
-                        <div class="t4-hero-actions">
-                            <a href="/coleccion/nuevo" class="t4-btn t4-btn-dark">VER LO NUEVO <span class="t4-arrow">→</span></a>
-                            <a href="/shop" class="t4-btn t4-btn-outline t4-hero-secondary">VER CATEGORÍAS <span class="t4-arrow">→</span></a>
+                <div class="t4r-heroGrid t4-hero-slide">
+                    <div class="t4r-heroCopy">
+                        <span class="t4r-eyebrow">CONCEPT STORE · LUIS PASTEUR, VITACURA</span>
+                        <h2>Ven, tenemos lo que buscas <em>y más.</em>
+                        </h2>
+                        <p>Más de 30 marcas emergentes de moda y diseño en un solo lugar: ropa, accesorios, belleza, deco y regalos.</p>
+                        <div class="t4r-row">
+                            <a class="t4r-btn" href="/coleccion/nuevo">VER LO NUEVO →</a>
+                            <a class="t4r-btn t4r-out" href="#categories">VER CATEGORÍAS →</a>
                         </div>
                     </div>
-                    <div class="t4-hero-collage">
-                        <img class="t4-collage-main" src="/web_taller4/static/src/img/hero-2.jpg" alt="Nuevas marcas en Taller 4"/>
-                        <img class="t4-collage-top" src="/web_taller4/static/src/img/prod-pyjama.jpg" alt="Ropa"/>
-                        <img class="t4-collage-bottom" src="/web_taller4/static/src/img/cat-joyas.jpg" alt="Joyas"/>
+                    <div class="t4r-heroVisual">
+                        <div class="t4r-collage">
+                            <img src="/web_taller4/static/src/img/reference/rack.webp" alt="Taller 4 · moda y diseño" decoding="async" loading="lazy"/>
+                            <img src="/web_taller4/static/src/img/reference/shelves.webp" alt="Taller 4 · moda y diseño" decoding="async" loading="lazy"/>
+                            <img src="/web_taller4/static/src/img/reference/jewels.webp" alt="Taller 4 · moda y diseño" decoding="async" loading="lazy"/>
+                        </div>
                     </div>
                 </div>
-                <div class="t4-hero-slide" data-slide="2">
-                    <div class="t4-hero-text">
-                        <p class="t4-eyebrow">DECO Y REGALOS</p>
-                        <h2 class="t4-hero-title">Regalos con cariño <em>y buen gusto.</em></h2>
-                        <p class="t4-hero-sub">Objetos para la casa, belleza y detalles hechos por marcas que cuidan cada pieza.</p>
-                        <div class="t4-hero-actions">
-                            <a href="/coleccion/nuevo" class="t4-btn t4-btn-dark">VER LO NUEVO <span class="t4-arrow">→</span></a>
-                            <a href="/shop" class="t4-btn t4-btn-outline t4-hero-secondary">VER CATEGORÍAS <span class="t4-arrow">→</span></a>
+                <div class="t4r-heroGrid t4-hero-slide">
+                    <div class="t4r-heroCopy">
+                        <span class="t4r-eyebrow">CONCEPT STORE · LUIS PASTEUR, VITACURA</span>
+                        <h2>Ven, tenemos lo que buscas <em>y más.</em>
+                        </h2>
+                        <p>Más de 30 marcas emergentes de moda y diseño en un solo lugar: ropa, accesorios, belleza, deco y regalos.</p>
+                        <div class="t4r-row">
+                            <a class="t4r-btn" href="/coleccion/nuevo">VER LO NUEVO →</a>
+                            <a class="t4r-btn t4r-out" href="#categories">VER CATEGORÍAS →</a>
                         </div>
                     </div>
-                    <div class="t4-hero-collage">
-                        <img class="t4-collage-main" src="/web_taller4/static/src/img/hero-3.jpg" alt="Deco y regalos"/>
-                        <img class="t4-collage-top" src="/web_taller4/static/src/img/prod-diffuser.jpg" alt="Deco"/>
-                        <img class="t4-collage-bottom" src="/web_taller4/static/src/img/cat-casa.jpg" alt="Casa"/>
+                    <div class="t4r-heroVisual">
+                        <div class="t4r-collage">
+                            <img src="/web_taller4/static/src/img/reference/join1.webp" alt="Taller 4 · moda y diseño" decoding="async" loading="lazy"/>
+                            <img src="/web_taller4/static/src/img/reference/look.webp" alt="Taller 4 · moda y diseño" decoding="async" loading="lazy"/>
+                            <img src="/web_taller4/static/src/img/reference/woven.webp" alt="Taller 4 · moda y diseño" decoding="async" loading="lazy"/>
+                        </div>
                     </div>
                 </div>
             </div>
-
-            <div class="t4-hero-controls">
-                <button type="button" class="t4-hero-arrow" aria-label="Anterior" data-hero-prev="1">‹</button>
-                <div class="t4-hero-dots" role="tablist">
-                    <button type="button" class="t4-hero-dot active" data-hero-dot="0" aria-label="Slide 1"/>
-                    <button type="button" class="t4-hero-dot" data-hero-dot="1" aria-label="Slide 2"/>
-                    <button type="button" class="t4-hero-dot" data-hero-dot="2" aria-label="Slide 3"/>
-                </div>
-                <button type="button" class="t4-hero-arrow" aria-label="Siguiente" data-hero-next="1">›</button>
+            <div class="t4r-controls t4-hero-controls">
+                <button type="button" data-hero-prev="1" aria-label="Anterior">‹</button>
+                <button type="button" class="t4r-dot t4-hero-dot active" aria-label="Diapositiva 1" data-hero-dot="0"/>
+                <button type="button" class="t4r-dot t4-hero-dot" aria-label="Diapositiva 2" data-hero-dot="1"/>
+                <button type="button" class="t4r-dot t4-hero-dot" aria-label="Diapositiva 3" data-hero-dot="2"/>
+                <button type="button" data-hero-next="1" aria-label="Siguiente">›</button>
             </div>
         </section>
     </template>

@@ -47,8 +47,8 @@ publicWidget.registry.T4ShopListing = publicWidget.Widget.extend({
 
 });
 
-// Extend the native widget only on the guarded Taller4 listing. Native variant
-// selection, exclusions, dynamic variants and custom values stay in Odoo.
+// Share the native chooser on Taller4 listings and product pages. Native
+// variant selection, exclusions, dynamic variants and custom values stay in Odoo.
 publicWidget.registry.WebsiteSale.include({
     _t4IsListing() {
         return this.el.classList.contains("t4-shop") && Boolean(this.el.closest(".t4-body"));
@@ -63,7 +63,7 @@ publicWidget.registry.WebsiteSale.include({
     },
 
     _onProductReady() {
-        if (!this._t4IsListing()) {
+        if (!this._t4IsListing() && !this.el.closest(".t4-body")) {
             return this._super(...arguments);
         }
         const modal = new OptionalProductsModal(this.$form, {
@@ -112,7 +112,10 @@ publicWidget.registry.WebsiteSale.include({
     },
 
     _t4ShowWarning(message) {
-        this.el.querySelector(".t4-cart-feedback").textContent = message || "";
+        const feedback = this.el.querySelector(".t4-cart-feedback");
+        if (feedback) {
+            feedback.textContent = message || "";
+        }
     },
 
     _t4UpdateCart(data) {
