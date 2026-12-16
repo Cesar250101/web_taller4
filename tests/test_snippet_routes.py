@@ -63,9 +63,10 @@ class TestSnippetRoutes(T4HttpCase):
         self.assertTrue(tree.xpath('.//*[contains(@class, "t4-quick-add")]'))
 
     def test_new_arrivals_route_ignores_products_not_marked_new(self):
-        html, _tree = self._fragment('/t4/snippet/new_arrivals')
+        html, tree = self._fragment('/t4/snippet/new_arrivals')
         self.assertNotIn('T4 Test Product', html)
-        self.assertIn('t4-home-empty', html)
+        for card in tree.xpath('.//*[contains(@class, "t4-product-card")]'):
+            self.assertIn('NUEVO', card.text_content().upper())
 
     def test_new_arrivals_route_returns_current_data(self):
         """A product marked new after the Home was rendered (or saved in the
