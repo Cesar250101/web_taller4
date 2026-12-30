@@ -97,4 +97,13 @@
             </a>
         </xpath>
     </template>
+
+    <!-- Sign out from Mi cuenta, Taller4 only: the Taller4 header replaces
+         the native user menu, which held the only logout link. -->
+    <template id="t4_portal_logout" inherit_id="portal.portal_layout" name="Taller4 Cerrar sesión en Mi cuenta">
+        <xpath expr="//div[hasclass('o_portal_my_security')]" position="inside">
+            <a t-if="website and website._t4_is_taller4()" href="/web/session/logout?redirect=/"
+               class="d-block mt-2 t4-portal-logout"><i class="fa fa-sign-out mx-1"/>Cerrar sesión</a>
+        </xpath>
+    </template>
 </odoo>

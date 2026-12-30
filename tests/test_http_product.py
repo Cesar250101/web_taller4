@@ -233,6 +233,13 @@ class TestHttpProduct(T4HttpCase):
         self.assertTrue(self._json('/t4/wishlist/remove', product_id=variant.id))
         self.assertEqual(self._wished_ids(), [])
 
+    def test_signed_in_shopper_can_log_out_from_my_account(self):
+        new_test_user(self.env, login='t4_portal_out', password='t4_portal_out',
+                      groups='base.group_portal', website_id=False)
+        self.authenticate('t4_portal_out', 't4_portal_out')
+        tree = self._page('/my')
+        self.assertTrue(tree.xpath('//*[contains(@class, "o_portal_my_security")]//a[@href="/web/session/logout?redirect=/"][contains(normalize-space(), "Cerrar sesión")]'))
+
     # -- Backend field (T057) -------------------------------------------------
 
     def test_materials_care_is_on_the_product_form(self):
