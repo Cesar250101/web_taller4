@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <templates xml:space="preserve">
 
-    <t t-name="web_taller4.PickupSystray" owl="1">
-        <div class="o_t4_pickup_systray d-flex align-items-center">
-            <button t-if="state.count > 0" type="button" class="o_t4_pickup_systray_button"
+    <t t-name="web_taller4.OrderSystray" owl="1">
+        <div class="o_t4_order_systray d-flex align-items-center">
+            <button t-if="state.count > 0" type="button" class="o_t4_order_systray_button"
                     t-att-title="title" t-att-aria-label="title" t-on-click="openPending">
                 <i class="fa fa-shopping-bag" aria-hidden="true"/>
-                <span class="ms-1">Retiros</span>
+                <span class="ms-1">Pedidos</span>
                 <span class="badge rounded-pill ms-1" t-esc="state.count"/>
             </button>
         </div>

@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo noupdate="1">
-    <record id="mail_template_t4_pickup_alert" model="mail.template">
-        <field name="name">Taller4: aviso de retiro en tienda</field>
+    <record id="mail_template_t4_order_alert" model="mail.template">
+        <field name="name">Taller4: aviso de pedido web</field>
         <field name="model_id" ref="sale.model_sale_order"/>
-        <field name="subject">Nuevo retiro en tienda: {{ object.name }}</field>
+        <field name="subject">Nuevo pedido web: {{ object.name }}</field>
         <field name="email_from">{{ object.company_id.email_formatted or user.email_formatted }}</field>
         <field name="auto_delete" eval="True"/>
         <field name="body_html" type="html">
             <div>
-                <p>Hay un nuevo pedido con retiro en tienda para preparar.</p>
+                <p>Hay un nuevo pedido web para preparar.</p>
                 <p>
                     <strong>Pedido:</strong> <t t-out="object.name"/><br/>
+                    <strong>Entrega:</strong> <t t-out="object.t4_delivery_label"/><br/>
+                    <strong>Estado:</strong> <t t-out="object._t4_state_label()"/><br/>
                     <strong>Cliente:</strong> <t t-out="object.partner_id.name"/><br/>
                     <strong>Teléfono:</strong>
                     <t t-out="object.partner_id.phone or object.partner_id.mobile or 'Sin teléfono'"/>

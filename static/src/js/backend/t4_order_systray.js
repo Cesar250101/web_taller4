@@ -9,10 +9,10 @@ import { Component, onMounted, onWillUnmount, useState } from "@odoo/owl";
 const POLL_MS = 30000;
 
 /**
- * Aviso de retiros en tienda pendientes. El servidor responde False a quien no
+ * Aviso de pedidos web pendientes. El servidor responde False a quien no
  * es del equipo de tienda: en ese caso no se muestra nada ni se vuelve a consultar.
  */
-export class T4PickupSystray extends Component {
+export class T4OrderSystray extends Component {
     setup() {
         this.orm = useService("orm");
         this.action = useService("action");
@@ -26,7 +26,7 @@ export class T4PickupSystray extends Component {
     }
 
     get title() {
-        return `Retiros en tienda pendientes: ${this.state.count}`;
+        return `Pedidos web pendientes: ${this.state.count}`;
     }
 
     stopPolling() {
@@ -37,7 +37,7 @@ export class T4PickupSystray extends Component {
         let count;
         try {
             // "silent": la consulta periódica no muestra el indicador de carga.
-            count = await this.orm.silent.call("sale.order", "t4_pickup_pending_count", []);
+            count = await this.orm.silent.call("sale.order", "t4_pending_order_count", []);
         } catch {
             // Falla pasajera de red o servidor: se reintenta en la próxima vuelta.
             return;
@@ -49,11 +49,11 @@ export class T4PickupSystray extends Component {
     }
 
     openPending() {
-        this.action.doAction("web_taller4.action_t4_pickup_pending", { clearBreadcrumbs: true });
+        this.action.doAction("web_taller4.action_t4_orders_pending", { clearBreadcrumbs: true });
     }
 }
-T4PickupSystray.template = "web_taller4.PickupSystray";
+T4OrderSystray.template = "web_taller4.OrderSystray";
 
 registry
     .category("systray")
-    .add("web_taller4.pickup_alert", { Component: T4PickupSystray }, { sequence: 90 });
+    .add("web_taller4.order_alert", { Component: T4OrderSystray }, { sequence: 90 });
