@@ -58,7 +58,7 @@ class TestHttpLayout(T4HttpCase):
         # Top menu, in order (FR-003).
         labels = [' '.join(a.text_content().split()) for a in tree.xpath(
             '//nav[contains(@class, "t4-topnav")]//*[contains(@class, "t4-topnav-link")]')]
-        self.assertEqual(labels, ['LO NUEVO', 'CATEGORÍAS', 'MARCAS', 'OFERTAS', 'SÉ PARTE'])
+        self.assertEqual(labels, ['LO NUEVO', 'CATEGORÍAS', 'MARCAS', 'OFERTAS', 'SÉ PARTE', 'CONTACTO'])
         self.assertTrue(tree.xpath('//a[@href="/shop?ofertas=1"]'))
         # Cart count keeps the native class so native JS updates it.
         self.assertTrue(tree.xpath('//header//*[contains(@class, "my_cart_quantity")]'))

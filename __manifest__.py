@@ -15,11 +15,13 @@
         'website_sale_delivery',
         'website_sale_loyalty',
         'base_vat',
+        'crm',
     ],
     'data': [
         'security/ir.model.access.csv',
         'data/website_data.xml',
         'data/t4_cron.xml',
+        'data/product_public_category_data.xml',
         'views/layout/t4_header.xml',
         'views/layout/t4_side_menu.xml',
         'views/layout/t4_mega_menu.xml',

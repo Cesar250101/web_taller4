@@ -8,6 +8,11 @@
         <field name="model">product.template</field>
         <field name="inherit_id" ref="website_sale.product_template_form_view"/>
         <field name="arch" type="xml">
+            <!-- Odoo only shows the ribbon in developer mode (base.group_no_one).
+                 Website administrators must be able to set it as well. -->
+            <field name="website_ribbon_id" position="attributes">
+                <attribute name="groups">website.group_website_designer</attribute>
+            </field>
             <xpath expr="//group[@name='shop']" position="after">
                 <group string="Materiales y cuidados" name="t4_materials_care"
                        attrs="{'invisible': [('sale_ok', '=', False)]}">

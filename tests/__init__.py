@@ -11,3 +11,4 @@ from . import test_http_shop
 from . import test_http_product
 from . import test_http_cart_drawer
 from . import test_reference_design
+from . import test_contact_form

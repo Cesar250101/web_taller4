@@ -26,6 +26,7 @@ T4_TOP_MENU = (
     ('MARCAS', '/marcas'),
     ('OFERTAS', '/shop?ofertas=1'),
     ('SÉ PARTE', '/se-parte'),
+    ('CONTACTO', '/contacto#contact'),
 )
 
 # Prefix of the attachments holding backups of editor-edited view copies.
@@ -213,6 +214,8 @@ class Website(models.Model):
             return 'marcas'
         if path.startswith('/se-parte'):
             return 'se_parte'
+        if path.startswith('/contacto'):
+            return 'contacto'
         if path.startswith('/shop'):
             if ofertas:
                 return 'ofertas'

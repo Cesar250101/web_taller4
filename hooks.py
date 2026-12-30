@@ -13,6 +13,11 @@ def post_init_hook(cr, registry):
             vals['default_lang_id'] = lang_es_cl.id
         website.write(vals)
 
+        # Asignar categorías de Taller4 al sitio web correspondiente
+        categories = env['product.public.category'].search([('website_id', '=', False)])
+        if categories:
+            categories.write({'website_id': website.id})
+
         # Menú "Marcas" colgado del menú principal del sitio Taller4
         Menu = env['website.menu']
         top_menu = website.menu_id

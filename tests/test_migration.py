@@ -8,6 +8,7 @@ TOP_MENU = [
     ('MARCAS', '/marcas'),
     ('OFERTAS', '/shop?ofertas=1'),
     ('SÉ PARTE', '/se-parte'),
+    ('CONTACTO', '/contacto#contact'),
 ]
 
 

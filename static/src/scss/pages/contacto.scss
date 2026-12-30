@@ -225,3 +225,6 @@
         svg { width: 18px; height: 18px; }
     }
 }
+
+// Offset for the sticky header when the menu jumps to the contact form.
+.t4-body #contact { scroll-margin-top: 160px; }

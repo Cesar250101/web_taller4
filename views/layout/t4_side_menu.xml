@@ -29,7 +29,7 @@
                     <li><a href="/shop?ofertas=1" class="t4-side-link">OFERTAS<t t-call="web_taller4.t4_icon"><t t-set="_icon" t-valuef="chevron-right"/></t></a></li>
                     <li><a href="/se-parte" class="t4-side-link">SÉ PARTE<t t-call="web_taller4.t4_icon"><t t-set="_icon" t-valuef="chevron-right"/></t></a></li>
                     <li><a href="/contacto" class="t4-side-link">NOSOTROS<t t-call="web_taller4.t4_icon"><t t-set="_icon" t-valuef="chevron-right"/></t></a></li>
-                    <li><a href="/contacto" class="t4-side-link">CONTACTO<t t-call="web_taller4.t4_icon"><t t-set="_icon" t-valuef="chevron-right"/></t></a></li>
+                    <li><a href="/contacto#contact" class="t4-side-link">CONTACTO<t t-call="web_taller4.t4_icon"><t t-set="_icon" t-valuef="chevron-right"/></t></a></li>
                 </ul>
                 <ul class="t4-side-extra">
                     <li t-if="website.t4_community_url">

@@ -139,6 +139,7 @@
                     <a href="/marcas" data-t4-nav="marcas" t-attf-class=" t4-topnav-link #{'active' if t4_active == 'marcas' else ''}">MARCAS</a>
                     <a href="/shop?ofertas=1" data-t4-nav="ofertas" t-attf-class=" t4-topnav-link #{'active' if t4_active == 'ofertas' else ''}">OFERTAS</a>
                     <a href="/se-parte" data-t4-nav="se_parte" t-attf-class=" t4-topnav-link #{'active' if t4_active == 'se_parte' else ''}">SÉ PARTE</a>
+                    <a href="/contacto#contact" data-t4-nav="contacto" t-attf-class=" t4-topnav-link #{'active' if t4_active == 'contacto' else ''}">CONTACTO</a>
                 </nav>
                 <t t-call="web_taller4.t4_mega_menu"/>
             </header>

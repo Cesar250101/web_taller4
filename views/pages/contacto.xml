@@ -136,6 +136,7 @@
                             <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
                             <input type="hidden" name="email_to" t-att-value="website.t4_contact_email"/>
                             <input type="hidden" name="website_form_signature" t-att-value="website._t4_contact_form_signature()"/>
+                            <input type="hidden" name="t4_create_lead" value="1"/>
                             <span class="s_website_form_result" role="status" aria-live="polite"/>
                         </form>
                         <div class="s_website_form_end_message d-none" role="status">Gracias. Recibimos tu mensaje y te responderemos por correo.</div>

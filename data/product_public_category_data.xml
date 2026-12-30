@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Categorías Principales (Padres) -->
+    <record id="categ_mujer" model="product.public.category">
+        <field name="name">Mujer</field>
+        <field name="sequence">10</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+    <record id="categ_hombre" model="product.public.category">
+        <field name="name">Hombre</field>
+        <field name="sequence">20</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+    <record id="categ_deco" model="product.public.category">
+        <field name="name">Deco</field>
+        <field name="sequence">30</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+    <record id="categ_accesorios" model="product.public.category">
+        <field name="name">Accesorios</field>
+        <field name="sequence">40</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+    <record id="categ_beauty" model="product.public.category">
+        <field name="name">Beauty</field>
+        <field name="sequence">50</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+    <record id="categ_regalos" model="product.public.category">
+        <field name="name">Regalos</field>
+        <field name="sequence">60</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+
+    <!-- Subcategorías de Mujer -->
+    <record id="categ_mujer_pantalones" model="product.public.category">
+        <field name="name">Pantalones</field>
+        <field name="parent_id" ref="categ_mujer"/>
+        <field name="sequence">10</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+    <record id="categ_mujer_tops" model="product.public.category">
+        <field name="name">Tops</field>
+        <field name="parent_id" ref="categ_mujer"/>
+        <field name="sequence">20</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+    <record id="categ_mujer_zapatos" model="product.public.category">
+        <field name="name">Zapatos</field>
+        <field name="parent_id" ref="categ_mujer"/>
+        <field name="sequence">30</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+    <record id="categ_mujer_chaquetas" model="product.public.category">
+        <field name="name">Chaquetas y abrigos</field>
+        <field name="parent_id" ref="categ_mujer"/>
+        <field name="sequence">40</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+    <record id="categ_mujer_sweaters" model="product.public.category">
+        <field name="name">Sweaters y polerones</field>
+        <field name="parent_id" ref="categ_mujer"/>
+        <field name="sequence">50</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+    <record id="categ_mujer_vestidos" model="product.public.category">
+        <field name="name">Vestidos y faldas</field>
+        <field name="parent_id" ref="categ_mujer"/>
+        <field name="sequence">60</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+    <record id="categ_mujer_pijamas" model="product.public.category">
+        <field name="name">Ropa interior y pijamas</field>
+        <field name="parent_id" ref="categ_mujer"/>
+        <field name="sequence">70</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+    <record id="categ_mujer_bano" model="product.public.category">
+        <field name="name">Trajes de baño y bikinis</field>
+        <field name="parent_id" ref="categ_mujer"/>
+        <field name="sequence">80</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+
+    <!-- Subcategorías de Hombre -->
+    <record id="categ_hombre_pantalones" model="product.public.category">
+        <field name="name">Pantalones</field>
+        <field name="parent_id" ref="categ_hombre"/>
+        <field name="sequence">10</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+    <record id="categ_hombre_poleras" model="product.public.category">
+        <field name="name">Poleras</field>
+        <field name="parent_id" ref="categ_hombre"/>
+        <field name="sequence">20</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+    <record id="categ_hombre_sweaters" model="product.public.category">
+        <field name="name">Sweaters y polerones</field>
+        <field name="parent_id" ref="categ_hombre"/>
+        <field name="sequence">30</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+    <record id="categ_hombre_pijamas" model="product.public.category">
+        <field name="name">Pijamas</field>
+        <field name="parent_id" ref="categ_hombre"/>
+        <field name="sequence">40</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+    <record id="categ_hombre_bano" model="product.public.category">
+        <field name="name">Trajes de baño</field>
+        <field name="parent_id" ref="categ_hombre"/>
+        <field name="sequence">50</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+
+    <!-- Subcategorías de Deco -->
+    <record id="categ_deco_lino" model="product.public.category">
+        <field name="name">Lino</field>
+        <field name="parent_id" ref="categ_deco"/>
+        <field name="sequence">10</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+    <record id="categ_deco_cojines" model="product.public.category">
+        <field name="name">Cojines</field>
+        <field name="parent_id" ref="categ_deco"/>
+        <field name="sequence">20</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+    <record id="categ_deco_ceramica" model="product.public.category">
+        <field name="name">Cerámica</field>
+        <field name="parent_id" ref="categ_deco"/>
+        <field name="sequence">30</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+    <record id="categ_deco_velas" model="product.public.category">
+        <field name="name">Velas</field>
+        <field name="parent_id" ref="categ_deco"/>
+        <field name="sequence">40</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+    <record id="categ_deco_aromatizadores" model="product.public.category">
+        <field name="name">Aromatizadores</field>
+        <field name="parent_id" ref="categ_deco"/>
+        <field name="sequence">50</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+
+    <!-- Subcategorías de Accesorios -->
+    <record id="categ_accesorios_anteojos" model="product.public.category">
+        <field name="name">Anteojos</field>
+        <field name="parent_id" ref="categ_accesorios"/>
+        <field name="sequence">10</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+    <record id="categ_accesorios_carteras" model="product.public.category">
+        <field name="name">Carteras, billeteras y bolsos</field>
+        <field name="parent_id" ref="categ_accesorios"/>
+        <field name="sequence">20</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+    <record id="categ_accesorios_cinturones" model="product.public.category">
+        <field name="name">Cinturones</field>
+        <field name="parent_id" ref="categ_accesorios"/>
+        <field name="sequence">30</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+    <record id="categ_accesorios_panuelos" model="product.public.category">
+        <field name="name">Pañuelos, pinches y colets</field>
+        <field name="parent_id" ref="categ_accesorios"/>
+        <field name="sequence">40</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+    <record id="categ_accesorios_joyas" model="product.public.category">
+        <field name="name">Joyas</field>
+        <field name="parent_id" ref="categ_accesorios"/>
+        <field name="sequence">50</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+    <record id="categ_accesorios_aros" model="product.public.category">
+        <field name="name">Aros y aros de fiesta</field>
+        <field name="parent_id" ref="categ_accesorios"/>
+        <field name="sequence">60</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+    <record id="categ_accesorios_playa" model="product.public.category">
+        <field name="name">Todo playa</field>
+        <field name="parent_id" ref="categ_accesorios"/>
+        <field name="sequence">70</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+
+    <!-- Subcategorías de Beauty -->
+    <record id="categ_beauty_pelo" model="product.public.category">
+        <field name="name">Pelo</field>
+        <field name="parent_id" ref="categ_beauty"/>
+        <field name="sequence">10</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+    <record id="categ_beauty_cara" model="product.public.category">
+        <field name="name">Cara</field>
+        <field name="parent_id" ref="categ_beauty"/>
+        <field name="sequence">20</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+    <record id="categ_beauty_cuerpo" model="product.public.category">
+        <field name="name">Cuerpo</field>
+        <field name="parent_id" ref="categ_beauty"/>
+        <field name="sequence">30</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+
+    <!-- Subcategorías de Regalos -->
+    <record id="categ_regalos_ella" model="product.public.category">
+        <field name="name">Para ella</field>
+        <field name="parent_id" ref="categ_regalos"/>
+        <field name="sequence">10</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+    <record id="categ_regalos_el" model="product.public.category">
+        <field name="name">Para él</field>
+        <field name="parent_id" ref="categ_regalos"/>
+        <field name="sequence">20</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+    <record id="categ_regalos_ocasiones" model="product.public.category">
+        <field name="name">Ocasiones especiales</field>
+        <field name="parent_id" ref="categ_regalos"/>
+        <field name="sequence">30</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+    <record id="categ_regalos_hasta_15" model="product.public.category">
+        <field name="name">Hasta $15.000</field>
+        <field name="parent_id" ref="categ_regalos"/>
+        <field name="sequence">40</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+    <record id="categ_regalos_15_30" model="product.public.category">
+        <field name="name">$15.000 – $30.000</field>
+        <field name="parent_id" ref="categ_regalos"/>
+        <field name="sequence">50</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+    <record id="categ_regalos_30_50" model="product.public.category">
+        <field name="name">$30.000 – $50.000</field>
+        <field name="parent_id" ref="categ_regalos"/>
+        <field name="sequence">60</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+    <record id="categ_regalos_mas_50" model="product.public.category">
+        <field name="name">Más de $50.000</field>
+        <field name="parent_id" ref="categ_regalos"/>
+        <field name="sequence">70</field>
+        <field name="website_id" ref="web_taller4.website_taller4"/>
+    </record>
+</odoo>
