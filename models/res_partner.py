@@ -20,6 +20,8 @@ class ResPartner(models.Model):
         help='Fecha del último cambio del consentimiento de novedades.',
     )
 
+    t4_is_pickup = fields.Boolean(string='Retiro en tienda (Taller4)', copy=False)
+
     def _t4_set_marketing_optin(self, value):
         """Set the marketing consent and stamp the date of the change."""
         self.write({

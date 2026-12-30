@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Envío / Retiro en tienda, only on the Taller4 website. -->
+    <template id="t4_address_delivery_method" inherit_id="website_sale.address">
+        <xpath expr="//form[hasclass('checkout_autoformat')]/div[hasclass('row')]" position="before">
+            <div t-if="t4_store and not only_services" class="t4-delivery-method mb-3"
+                 t-att-data-street="t4_store.street or ''"
+                 t-att-data-city="t4_store.city or ''"
+                 t-att-data-zip="t4_store.zip or ''"
+                 t-att-data-state-id="t4_store.state_id.id or ''"
+                 t-att-data-country-id="t4_store.country_id.id or ''">
+                <label class="me-4">
+                    <input type="radio" name="t4_delivery" value="shipping" class="me-1"
+                           t-att-checked="'checked' if t4_delivery != 'pickup' else None"/>
+                    Envío
+                </label>
+                <label>
+                    <input type="radio" name="t4_delivery" value="pickup" class="me-1"
+                           t-att-checked="'checked' if t4_delivery == 'pickup' else None"/>
+                    Retiro en tienda
+                </label>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="t4_checkout_delivery_method" inherit_id="website_sale.checkout">
+        <xpath expr="//h3[hasclass('o_page_header')]" position="before">
+            <t t-if="website and website._t4_is_taller4() and not only_services">
+                <div class="t4-delivery-method mt-3">
+                    <a href="/shop/checkout?t4_delivery=shipping"
+                       t-attf-class="btn me-2 #{'btn-secondary' if order.partner_shipping_id.t4_is_pickup else 'btn-primary'}">Envío</a>
+                    <a href="/shop/checkout?t4_delivery=pickup"
+                       t-attf-class="btn #{'btn-primary' if order.partner_shipping_id.t4_is_pickup else 'btn-secondary'}">Retiro en tienda</a>
+                </div>
+            </t>
+        </xpath>
+    </template>
+</odoo>

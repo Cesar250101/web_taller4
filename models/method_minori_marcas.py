@@ -31,7 +31,7 @@ class MethodMinoriMarcas(models.Model):
     _inherit = ['method_minori.marcas', 'website.searchable.mixin']
 
     def _search_get_detail(self, website, order, options):
-        domain = [('active', '=', True)]
+        domain = [('active', '=', True), ('company_id', '=', website.company_id.id)]
         mapping = {
             'name': {'name': 'name', 'type': 'text', 'match': True},
             'website_url': {'name': 'website_url', 'type': 'text', 'truncate': False},

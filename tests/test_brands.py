@@ -46,8 +46,10 @@ class TestBrandsRotated(T4TransactionCase):
         })
 
     def _expected_sorted(self):
-        return self.env['method_minori.marcas'].sudo().search(
-            [('marca_imagen', '!=', False)], order='name asc, id asc')
+        return self.env['method_minori.marcas'].sudo().search([
+            ('marca_imagen', '!=', False),
+            ('company_id', '=', self.website_taller4.company_id.id),
+        ], order='name asc, id asc')
 
     def test_only_active_brands_with_logo(self):
         brands = self.website_taller4._t4_brands_rotated(offset=0)
@@ -57,6 +59,22 @@ class TestBrandsRotated(T4TransactionCase):
         self.assertNotIn(self.brand_inactive, brands)
         self.assertNotIn(self.brand_no_logo, brands)
         self.assertEqual(brands, self._expected_sorted())
+
+    def test_only_brands_of_the_website_company(self):
+        company = self.env['res.company'].sudo().search(
+            [('id', '!=', self.website_taller4.company_id.id)], limit=1)
+        if not company:
+            self.skipTest('Needs a second company')
+        foreign = self.env['method_minori.marcas'].create({
+            'name': 'T4 Test Brand Foreign',
+            'user_id': self.env.user.id,
+            'partner_id': self.env.user.partner_id.id,
+            'marca_imagen': TINY_PNG,
+            'company_id': company.id,
+        })
+        brands = self.website_taller4._t4_brands_rotated(offset=0, require_logo=False)
+        self.assertIn(self.brands[0], brands)
+        self.assertNotIn(foreign, brands)
 
     def test_rotation_keeps_relative_order(self):
         expected = self._expected_sorted()

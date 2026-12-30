@@ -99,7 +99,7 @@ class Website(models.Model):
         with sudo: public users cannot read ``method_minori.marcas``.
         """
         self.ensure_one()
-        domain = [('active', '=', True)]
+        domain = [('active', '=', True), ('company_id', '=', self.company_id.id)]
         if require_logo:
             domain.append(('marca_imagen', '!=', False))
         if category:

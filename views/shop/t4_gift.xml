@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Gift option below the cart buttons, only on the Taller4 website. -->
+    <template id="t4_cart_gift" inherit_id="website_sale.cart">
+        <xpath expr="//div[@id='oe_structure_website_sale_cart_1']" position="before">
+            <form t-if="website and website._t4_is_taller4() and website_sale_order and website_sale_order.website_order_line"
+                  class="t4-gift-form border p-3 mb-3" action="/shop/t4/gift" method="post">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"
+                       t-nocache="The csrf token must always be up to date."/>
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="t4_is_gift" name="t4_is_gift" value="1"
+                           t-att-checked="'checked' if website_sale_order.t4_is_gift else None"/>
+                    <label class="form-check-label" for="t4_is_gift">
+                        <i class="fa fa-gift me-1" aria-hidden="true"/> Es para regalo
+                    </label>
+                </div>
+                <small class="text-muted">Lo enviamos con envoltorio especial y ticket de cambio.</small>
+            </form>
+        </xpath>
+    </template>
+</odoo>

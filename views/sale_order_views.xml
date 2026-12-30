@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_t4_delivery" model="ir.ui.view">
+        <field name="name">sale.order.form.t4.delivery</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <field name="t4_is_gift" invisible="1"/>
+            </xpath>
+            <xpath expr="//sheet/div[hasclass('oe_title')]" position="before">
+                <div class="alert alert-warning" role="status"
+                     attrs="{'invisible': [('t4_is_gift', '=', False)]}">
+                    <i class="fa fa-gift me-1" title="Regalo"/>
+                    <strong>Pedido para regalo:</strong> requiere envoltorio especial y ticket de cambio.
+                </div>
+            </xpath>
+            <field name="payment_term_id" position="after">
+                <field name="t4_is_gift"/>
+            </field>
+            <field name="partner_shipping_id" position="after">
+                <field name="t4_delivery_method" readonly="1"
+                       attrs="{'invisible': [('t4_delivery_method', '=', False)]}"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_quotation_tree_t4_gift" model="ir.ui.view">
+        <field name="name">sale.order.tree.quotation.t4.gift</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="after">
+                <field name="t4_is_gift" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_order_tree_t4_gift" model="ir.ui.view">
+        <field name="name">sale.order.tree.order.t4.gift</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_tree"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="after">
+                <field name="t4_is_gift" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_sales_order_filter_t4_gift" model="ir.ui.view">
+        <field name="name">sale.order.search.t4.gift</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <filter string="Para regalo" name="t4_gift" domain="[('t4_is_gift', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
