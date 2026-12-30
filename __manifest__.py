@@ -1,6 +1,6 @@
 {
     'name': 'Web Taller4',
-    'version': '16.0.2.0.10',
+    'version': '16.0.2.0.11',
     'summary': 'Sitio web del marketplace chileno Taller4',
     'description': 'Módulo que implementa el sitio web Taller4 con snippets reutilizables y override visual de website_sale.',
     'category': 'Website',
@@ -18,9 +18,11 @@
         'crm',
     ],
     'data': [
+        'security/t4_security.xml',
         'security/ir.model.access.csv',
         'data/website_data.xml',
         'data/t4_cron.xml',
+        'data/t4_pickup_alert.xml',
         'data/product_public_category_data.xml',
         'views/layout/t4_header.xml',
         'views/layout/t4_side_menu.xml',
@@ -57,6 +59,11 @@
         'views/res_config_settings_views.xml',
     ],
     'assets': {
+        'web.assets_backend': [
+            'web_taller4/static/src/scss/backend/t4_pickup_systray.scss',
+            'web_taller4/static/src/js/backend/t4_pickup_systray.js',
+            'web_taller4/static/src/xml/t4_pickup_systray.xml',
+        ],
         'web.assets_frontend': [
             # Variables bootstrap — debe ir primero
             ('prepend', 'web_taller4/static/src/scss/primary_variables.scss'),

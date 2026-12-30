@@ -1,0 +1,30 @@
+// Botón de retiros pendientes en la barra superior del backend.
+.o_t4_pickup_systray_button {
+    margin: 0 .5rem;
+    padding: .15rem .6rem;
+    border: 0;
+    border-radius: 1rem;
+    background-color: #ffc107;
+    color: #212529;
+    font-weight: 700;
+    white-space: nowrap;
+    animation: o_t4_pickup_blink 1.2s ease-in-out infinite;
+
+    .badge {
+        background-color: #212529;
+        color: #fff;
+    }
+}
+
+@keyframes o_t4_pickup_blink {
+    50% {
+        opacity: .35;
+    }
+}
+
+// Sin parpadeo para quien pidió reducir el movimiento.
+@media (prefers-reduced-motion: reduce) {
+    .o_t4_pickup_systray_button {
+        animation: none;
+    }
+}

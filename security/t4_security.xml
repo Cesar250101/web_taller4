@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Equipo que prepara los retiros: recibe el aviso y ve el botón. -->
+    <record id="group_t4_store_team" model="res.groups">
+        <field name="name">Equipo de tienda Taller4</field>
+        <field name="implied_ids" eval="[(4, ref('sales_team.group_sale_salesman_all_leads'))]"/>
+    </record>
+</odoo>

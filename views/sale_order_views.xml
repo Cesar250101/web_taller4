@@ -7,6 +7,16 @@
         <field name="arch" type="xml">
             <xpath expr="//sheet" position="inside">
                 <field name="t4_is_gift" invisible="1"/>
+                <field name="t4_pickup_handled" invisible="1"/>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <button name="action_t4_mark_pickup_handled" type="object"
+                        string="Marcar retiro como atendido"
+                        groups="web_taller4.group_t4_store_team"
+                        attrs="{'invisible': ['|', '|',
+                            ('t4_delivery_method', '!=', 'pickup'),
+                            ('t4_pickup_handled', '=', True),
+                            ('state', 'not in', ['sale', 'done'])]}"/>
             </xpath>
             <xpath expr="//sheet/div[hasclass('oe_title')]" position="before">
                 <div class="alert alert-warning" role="status"
@@ -21,6 +31,8 @@
             <field name="partner_shipping_id" position="after">
                 <field name="t4_delivery_method" readonly="1"
                        attrs="{'invisible': [('t4_delivery_method', '=', False)]}"/>
+                <field name="t4_pickup_handled"
+                       attrs="{'invisible': [('t4_delivery_method', '!=', 'pickup')]}"/>
             </field>
         </field>
     </record>
@@ -54,7 +66,26 @@
         <field name="arch" type="xml">
             <xpath expr="//search" position="inside">
                 <filter string="Para regalo" name="t4_gift" domain="[('t4_is_gift', '=', True)]"/>
+                <filter string="Retiros pendientes" name="t4_pickup_pending"
+                        domain="[('t4_delivery_method', '=', 'pickup'),
+                                 ('t4_pickup_handled', '=', False),
+                                 ('state', 'in', ['sale', 'done'])]"/>
             </xpath>
         </field>
+    </record>
+
+    <!-- Lista que abre el botón de la barra superior. -->
+    <record id="action_t4_pickup_pending" model="ir.actions.act_window">
+        <field name="name">Retiros pendientes</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('t4_delivery_method', '=', 'pickup'), ('t4_pickup_handled', '=', False), ('state', 'in', ['sale', 'done'])]</field>
+        <field name="search_view_id" ref="sale.view_sales_order_filter"/>
+    </record>
+    <record id="action_t4_pickup_pending_tree" model="ir.actions.act_window.view">
+        <field name="sequence">1</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="sale.view_order_tree"/>
+        <field name="act_window_id" ref="action_t4_pickup_pending"/>
     </record>
 </odoo>
