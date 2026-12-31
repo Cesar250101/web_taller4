@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Product image badges (mockup pp. 3, 11, 12). "AGOTADO" replaces the
+         others. Callers set t4_badge_product (product.template) and may set
+         t4_badge_percent and t4_badge_sold_out. -->
+    <template id="t4_badges" name="Taller4 Etiquetas de producto">
+        <span class="t4-badges">
+            <span t-if="t4_badge_sold_out" class="t4-badge t4-badge-soldout">AGOTADO</span>
+            <t t-else="">
+                <span t-if="t4_badge_product.sudo().website_ribbon_id.tipo == 'nuevo'" class="t4-badge">NUEVO</span>
+                <span t-if="t4_badge_percent" class="t4-badge t4-badge-sale">-<t t-esc="t4_badge_percent"/>%</span>
+            </t>
+        </span>
+    </template>
+</odoo>

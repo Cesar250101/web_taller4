@@ -67,8 +67,8 @@
         .oe_price { color: var(--t4-fg); }
         .oe_price.t4-price-sale { color: var(--t4-red); }
         .t4-product-price-old { font-size: 15px; color: var(--t4-fg-muted); text-decoration: line-through; }
-        .t4-badge { padding: 4px 8px; font-size: 11px; letter-spacing: .08em; background: var(--t4-graphite); color: white; }
-        .t4-badge-sale { background: var(--t4-red); }
+        // Beside the price there is no image behind the white badge.
+        .t4-badge-sale { border: 1px solid var(--t4-border); }
     }
     .t4-pdp-payment {
         display: flex;
@@ -233,7 +233,6 @@
     .t4-pdp-related {
         .t4-product-media { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: transparent; }
         .t4-product-media img { width: 100%; height: 100%; object-fit: cover; }
-        .t4-badges { position: absolute; top: 12px; left: 12px; }
         .t4-product-cat { margin: 12px 0 4px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--t4-fg-muted); }
         .t4-product-name { display: block; color: var(--t4-fg); font-size: 14px; }
         .t4-product-price { display: flex; gap: 8px; margin: 6px 0 0; font-size: 14px; }

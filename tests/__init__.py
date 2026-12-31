@@ -15,3 +15,4 @@ from . import test_contact_form
 from . import test_checkout_pickup
 from . import test_checkout_gift
 from . import test_order_alert
+from . import test_badges

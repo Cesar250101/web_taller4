@@ -201,6 +201,7 @@
         <t t-set="t4_on_sale" t-value="'base_price' in t4_prices and t4_prices['base_price'] &gt; t4_prices['price_reduce']"/>
         <t t-set="t4_categ_label" t-value="website._t4_product_category_label(product)"/>
         <t t-set="t4_variant_id" t-value="product._get_first_possible_variant_id()"/>
+        <t t-set="t4_sold_out" t-value="product._t4_is_sold_out(website)"/>
         <form class="t4-product-card oe_product_cart" action="/shop/cart/update" method="post"
               t-att-data-t4-configure="'1' if product.valid_product_template_attribute_line_ids else '0'">
             <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()" t-nocache="The CSRF token must stay current."/>
@@ -211,11 +212,12 @@
                     <img t-att-src="'/web/image/product.template/%s/image_512' % product.id"
                          t-att-alt="product.name" loading="lazy"/>
                 </a>
-                <div class="t4-badges">
-                    <span t-if="product.sudo().website_ribbon_id.tipo == 'nuevo'" class="t4-badge">NUEVO</span>
-                    <span t-if="t4_on_sale" class="t4-badge t4-badge-sale">-<t t-esc="product._t4_discount_percent(t4_prices['base_price'], t4_prices['price_reduce'])"/>%</span>
-                </div>
-                <div t-if="t4_variant_id and product._website_show_quick_add()" class="o_wsale_product_btn">
+                <t t-call="web_taller4.t4_badges">
+                    <t t-set="t4_badge_product" t-value="product"/>
+                    <t t-set="t4_badge_percent" t-value="product._t4_discount_percent(t4_prices['base_price'], t4_prices['price_reduce']) if t4_on_sale else 0"/>
+                    <t t-set="t4_badge_sold_out" t-value="t4_sold_out"/>
+                </t>
+                <div t-if="t4_variant_id and not t4_sold_out and product._website_show_quick_add()" class="o_wsale_product_btn">
                     <button type="submit" class="t4-quick-add a-submit" aria-label="Agregar al carro">
                         <t t-call="web_taller4.t4_quick_add_icon"/>
                     </button>

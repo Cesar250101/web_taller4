@@ -150,6 +150,22 @@ class ProductTemplate(models.Model):
             'price': price,
         }
 
+    def _t4_is_sold_out(self, website):
+        """Whether the "AGOTADO" badge applies: a sold-out ribbon, or a
+        tracked product that cannot be ordered and has no free quantity in
+        the website warehouse. The stock rule needs ``website_sale_stock``."""
+        self.ensure_one()
+        product = self.sudo()
+        if product.website_ribbon_id.tipo in ('agotado', 'fuera_stock'):
+            return True
+        if ('allow_out_of_stock_order' not in product._fields
+                or product.type != 'product' or product.allow_out_of_stock_order
+                or product.has_dynamic_attributes()):
+            return False
+        variants = product.product_variant_ids.with_context(
+            warehouse=website._get_warehouse_available())
+        return bool(variants) and all(variant.free_qty <= 0 for variant in variants)
+
     @api.model
     def _t4_offer_prefilter_domain(self, pricelist):
         """Products that a currently valid item of ``pricelist`` may

@@ -20,20 +20,25 @@
             <t t-foreach="t4_products" t-as="product">
                 <t t-set="t4_info" t-value="product._get_combination_info(only_template=True, add_qty=1, pricelist=t4_pricelist)"/>
                 <t t-set="t4_categ_label" t-value="website._t4_product_category_label(product)"/>
+                <t t-set="t4_sold_out" t-value="product._t4_is_sold_out(website)"/>
                 <article class="t4-product-card t4r-product">
                     <div class="t4-product-media t4r-photo">
                         <a t-att-href="product.website_url" tabindex="-1">
                             <img t-att-src="'/web/image/product.template/%s/image_512' % product.id" t-att-alt="product.name" loading="lazy"/>
                         </a>
-                        <span class="t4-badge t4r-badge" t-if="product.website_ribbon_id.tipo == 'nuevo'">NUEVO</span>
-                        <button t-if="product.product_variant_count == 1" type="button" class="t4-quick-add t4r-quick" t-att-data-product-id="product.product_variant_id.id" aria-label="Agregar al carro">
+                        <t t-call="web_taller4.t4_badges">
+                            <t t-set="t4_badge_product" t-value="product"/>
+                            <t t-set="t4_badge_percent" t-value="product._t4_discount_percent(t4_info['list_price'], t4_info['price']) if t4_info['has_discounted_price'] else 0"/>
+                            <t t-set="t4_badge_sold_out" t-value="t4_sold_out"/>
+                        </t>
+                        <button t-if="not t4_sold_out and product.product_variant_count == 1" type="button" class="t4-quick-add t4r-quick" t-att-data-product-id="product.product_variant_id.id" aria-label="Agregar al carro">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" class="t4r-ico">
                                 <path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2"/>
                                 <circle cx="9" cy="20" r="1.2"/>
                                 <circle cx="17" cy="20" r="1.2"/>
                             </svg>
                         </button>
-                        <a t-else="" class="t4-quick-add t4r-quick" t-att-href="product.website_url" aria-label="Elegir opciones">
+                        <a t-elif="not t4_sold_out" class="t4-quick-add t4r-quick" t-att-href="product.website_url" aria-label="Elegir opciones">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" class="t4r-ico">
                                 <path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2"/>
                                 <circle cx="9" cy="20" r="1.2"/>

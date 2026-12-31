@@ -88,6 +88,24 @@ class Website(models.Model):
         self.ensure_one()
         return self.name == TALLER4_WEBSITE_NAME
 
+    def _t4_is_brand_user(self):
+        """Whether the current user manages an active brand: as its user, or
+        as a contact of its associated company. With sudo: portal users
+        cannot read ``method_minori.marcas``."""
+        user = self.env.user
+        if user._is_public():
+            return False
+        return bool(self.env['method_minori.marcas'].sudo().search_count([
+            '|',
+            ('user_id', '=', user.id),
+            ('partner_id', 'child_of', user.partner_id.commercial_partner_id.id),
+        ], limit=1))
+
+    def _t4_can_use_sales_system(self):
+        """Whether Mi cuenta offers the sales system: brands and
+        administrators."""
+        return self.env.user.has_group('base.group_system') or self._t4_is_brand_user()
+
     def _t4_brands_rotated(self, category=None, offset=None, rng=None, require_logo=True):
         """Active brands sorted by name, rotated by an offset (research.md R3).
 

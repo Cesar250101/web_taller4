@@ -37,6 +37,11 @@
                      t-att-data-image_width="website.product_page_image_width if website.product_page_image_width != 'none' else '50_pc'"
                      t-att-data-image_layout="website.product_page_image_layout">
                     <div class="t4-pdp-gallery o_wsale_product_images position-relative">
+                        <t t-call="web_taller4.t4_badges">
+                            <t t-set="t4_badge_product" t-value="product"/>
+                            <t t-set="t4_badge_percent" t-value="0"/>
+                            <t t-set="t4_badge_sold_out" t-value="product._t4_is_sold_out(website)"/>
+                        </t>
                         <t t-call="website_sale.shop_product_images"/>
                     </div>
 
@@ -205,7 +210,11 @@
                         <article class="t4-product-card">
                             <a class="t4-product-media" t-att-href="t4_item.website_url" tabindex="-1">
                                 <img t-att-src="'/web/image/product.template/%s/image_512' % t4_item.id" t-att-alt="t4_item.name" loading="lazy"/>
-                                <span t-if="t4_info['on_sale']" class="t4-badges"><span class="t4-badge t4-badge-sale">-<t t-esc="t4_info['percent']"/>%</span></span>
+                                <t t-call="web_taller4.t4_badges">
+                                    <t t-set="t4_badge_product" t-value="t4_item"/>
+                                    <t t-set="t4_badge_percent" t-value="t4_info['percent']"/>
+                                    <t t-set="t4_badge_sold_out" t-value="t4_item._t4_is_sold_out(website)"/>
+                                </t>
                             </a>
                             <p t-if="t4_item_label" class="t4-product-cat" t-esc="t4_item_label"/>
                             <a class="t4-product-name" t-att-href="t4_item.website_url" t-esc="t4_item.name"/>

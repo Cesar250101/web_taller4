@@ -1,0 +1,46 @@
+// ============================================================
+// Taller4 — ajustes de usabilidad en smartphones.
+// No cambia la composición del sitio: solo evita el zoom
+// automático de iOS y amplía el área táctil de controles chicos.
+// ============================================================
+
+// iOS Safari hace zoom al enfocar campos con letra menor a 16px.
+@media (max-width: 991.98px) and (pointer: coarse) {
+    // El ID supera a los selectores de cada componente sin usar !important.
+    #wrapwrap.t4-body {
+        input:not([type="checkbox"]):not([type="radio"]),
+        select,
+        textarea {
+            font-size: 16px;
+        }
+    }
+}
+
+// Área táctil invisible: el control se ve igual, pero es más fácil de tocar.
+@media (pointer: coarse) {
+    .t4-body {
+        .t4r-iconbtn,
+        .t4r-dot,
+        .t4r-controls > button:not(.t4r-dot),
+        .js_add_cart_json,
+        .js_delete_product,
+        .t4r-textlink,
+        .t4r-footer a {
+            position: relative;
+
+            &::after {
+                content: "";
+                position: absolute;
+                inset: var(--t4-hit, -8px);
+            }
+        }
+
+        // Los márgenes negativos se ajustan para no pisar al control vecino.
+        .t4r-iconbtn { --t4-hit: -10px -7px; }
+        .t4r-controls > button { --t4-hit: -12px -9px; }
+        .js_add_cart_json { --t4-hit: -8px 0; }
+        .js_delete_product { --t4-hit: -10px -14px; }
+        .t4r-textlink { --t4-hit: -8px 0; }
+        .t4r-footer a { --t4-hit: -3px 0; }
+    }
+}

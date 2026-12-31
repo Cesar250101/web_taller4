@@ -240,6 +240,30 @@ class TestHttpProduct(T4HttpCase):
         tree = self._page('/my')
         self.assertTrue(tree.xpath('//*[contains(@class, "o_portal_my_security")]//a[@href="/web/session/logout?redirect=/"][contains(normalize-space(), "Cerrar sesión")]'))
 
+    def test_brand_user_reaches_the_sales_system_from_my_account(self):
+        user = new_test_user(self.env, login='t4_portal_brand', password='t4_portal_brand',
+                             groups='base.group_portal', website_id=False)
+        self.brands[0].partner_id = user.partner_id
+        self.authenticate('t4_portal_brand', 't4_portal_brand')
+        tree = self._page('/my')
+        link = tree.xpath('//*[contains(@class, "t4-portal-sales-system")]//a[@href="https://conceptstore.method.cl"]')
+        self.assertTrue(link)
+        self.assertEqual(link[0].get('target'), '_blank')
+
+    def test_shopper_without_a_brand_has_no_sales_system_link(self):
+        new_test_user(self.env, login='t4_portal_shopper', password='t4_portal_shopper',
+                      groups='base.group_portal', website_id=False)
+        self.authenticate('t4_portal_shopper', 't4_portal_shopper')
+        tree = self._page('/my')
+        self.assertFalse(tree.xpath('//a[@href="https://conceptstore.method.cl"]'))
+
+    def test_administrator_reaches_the_sales_system_from_my_account(self):
+        new_test_user(self.env, login='t4_portal_admin', password='t4_portal_admin',
+                      groups='base.group_system', website_id=False)
+        self.authenticate('t4_portal_admin', 't4_portal_admin')
+        tree = self._page('/my')
+        self.assertTrue(tree.xpath('//*[contains(@class, "t4-portal-sales-system")]//a[@href="https://conceptstore.method.cl"]'))
+
     # -- Backend field (T057) -------------------------------------------------
 
     def test_materials_care_is_on_the_product_form(self):

@@ -1,6 +1,6 @@
 {
     'name': 'Web Taller4',
-    'version': '16.0.2.0.13',
+    'version': '16.0.2.0.14',
     'summary': 'Sitio web del marketplace chileno Taller4',
     'description': 'Módulo que implementa el sitio web Taller4 con snippets reutilizables y override visual de website_sale.',
     'category': 'Website',
@@ -28,6 +28,7 @@
         'views/layout/t4_mega_menu.xml',
         'views/layout/t4_footer.xml',
         'views/layout/t4_cookies.xml',
+        'views/shop/t4_badges.xml',
         'views/snippets/s_t4_hero.xml',
         'views/snippets/s_t4_ribbon.xml',
         'views/snippets/s_t4_new_arrivals.xml',
@@ -102,6 +103,8 @@
             'web_taller4/static/src/scss/shop/t4_cart.scss',
             'web_taller4/static/src/scss/t4_reference.scss',
             'web_taller4/static/src/scss/shop/t4_delivery_method.scss',
+            'web_taller4/static/src/scss/shop/t4_badges.scss',
+            'web_taller4/static/src/scss/t4_mobile.scss',
             # JavaScript
             'web_taller4/static/src/js/snippets/s_t4_hero/000.js',
             'web_taller4/static/src/js/snippets/s_t4_new_arrivals/000.js',

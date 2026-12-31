@@ -1,0 +1,19 @@
+// Product badges and sale price (mockup pp. 11-12).
+.t4-body {
+    .t4-badges { position: absolute; top: 12px; left: 12px; z-index: 2; display: flex; flex-wrap: wrap; gap: 5px; pointer-events: none; }
+    .t4-badge {
+        padding: 6px 10px;
+        background: #fff;
+        color: var(--t4-graphite);
+        font: 500 10px/1 var(--t4-font-sans);
+        letter-spacing: .14em;
+        text-transform: uppercase;
+    }
+    .t4-badge-sale { color: var(--t4-red); font-weight: 700; }
+    .t4-product-price .t4-price-sale, .t4-product-price .t4r-saleprice { color: var(--t4-red); font-weight: 600; }
+    .t4-product-price del { text-decoration: line-through; }
+
+    @media (max-width: 575.98px) {
+        .t4-badges { top: 7px; left: 7px; }
+    }
+}

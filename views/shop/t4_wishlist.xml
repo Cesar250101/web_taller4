@@ -51,7 +51,11 @@
                                             <a t-att-href="t4_variant.website_url">
                                                 <img t-attf-src="/web/image/product.product/#{t4_variant.id}/image_512" t-att-alt="t4_variant.name" loading="lazy"/>
                                             </a>
-                                            <span t-if="t4_on_sale" class="t4-badges"><span class="t4-badge t4-badge-sale">-<t t-esc="t4_variant.product_tmpl_id._t4_discount_percent(combination_info['list_price'], combination_info['price'])"/>%</span></span>
+                                            <t t-call="web_taller4.t4_badges">
+                                                <t t-set="t4_badge_product" t-value="t4_variant.product_tmpl_id"/>
+                                                <t t-set="t4_badge_percent" t-value="t4_variant.product_tmpl_id._t4_discount_percent(combination_info['list_price'], combination_info['price']) if t4_on_sale else 0"/>
+                                                <t t-set="t4_badge_sold_out" t-value="t4_variant.product_tmpl_id._t4_is_sold_out(website)"/>
+                                            </t>
                                         </td>
                                         <td class="t4-wish-info">
                                             <p t-if="t4_brand" class="t4-product-cat" t-esc="t4_brand.name"/>
@@ -104,6 +108,21 @@
         <xpath expr="//div[hasclass('o_portal_my_security')]" position="inside">
             <a t-if="website and website._t4_is_taller4()" href="/web/session/logout?redirect=/"
                class="d-block mt-2 t4-portal-logout"><i class="fa fa-sign-out mx-1"/>Cerrar sesión</a>
+        </xpath>
+    </template>
+
+    <!-- Sales system shortcut in the Mi cuenta side column, for brands and
+         administrators. ConceptStore asks for its own sign in. -->
+    <template id="t4_portal_sales_system" inherit_id="portal.portal_layout" name="Taller4 Sistema de ventas en Mi cuenta" priority="20">
+        <xpath expr="//div[hasclass('o_portal_my_security')]" position="after">
+            <div t-if="website and website._t4_is_taller4() and website._t4_can_use_sales_system()"
+                 class="t4-portal-sales-system mt-4">
+                <h4>Sistema de ventas</h4>
+                <hr class="mt-1 mb-2"/>
+                <a href="https://conceptstore.method.cl" target="_blank" rel="noopener">
+                    <i class="fa fa-external-link mx-1" aria-hidden="true"/>Gestionar mis productos
+                </a>
+            </div>
         </xpath>
     </template>
 </odoo>
