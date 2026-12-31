@@ -1,6 +1,6 @@
 {
     'name': 'Web Taller4',
-    'version': '16.0.2.0.12',
+    'version': '16.0.2.0.13',
     'summary': 'Sitio web del marketplace chileno Taller4',
     'description': 'Módulo que implementa el sitio web Taller4 con snippets reutilizables y override visual de website_sale.',
     'category': 'Website',
@@ -18,7 +18,6 @@
         'crm',
     ],
     'data': [
-        'security/t4_security.xml',
         'security/ir.model.access.csv',
         'data/website_data.xml',
         'data/t4_cron.xml',
@@ -54,6 +53,7 @@
         'views/shop/t4_delivery_method.xml',
         'views/shop/t4_gift.xml',
         'views/sale_order_views.xml',
+        'views/crm_team_views.xml',
         'views/product_ribbon_views.xml',
         'views/product_template_views.xml',
         'views/res_config_settings_views.xml',

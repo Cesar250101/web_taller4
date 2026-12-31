@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_team_view_form_t4_orders" model="ir.ui.view">
+        <field name="name">crm.team.form.t4.orders</field>
+        <field name="model">crm.team</field>
+        <field name="inherit_id" ref="sales_team.crm_team_view_form"/>
+        <field name="arch" type="xml">
+            <group name="left" position="inside">
+                <field name="t4_notify_orders"/>
+            </group>
+        </field>
+    </record>
+
+    <record id="crm_team_view_tree_t4_orders" model="ir.ui.view">
+        <field name="name">crm.team.tree.t4.orders</field>
+        <field name="model">crm.team</field>
+        <field name="inherit_id" ref="sales_team.crm_team_view_tree"/>
+        <field name="arch" type="xml">
+            <field name="user_id" position="after">
+                <field name="t4_notify_orders" optional="show"/>
+            </field>
+        </field>
+    </record>
+</odoo>

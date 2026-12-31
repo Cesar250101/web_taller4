@@ -8,12 +8,14 @@
             <xpath expr="//sheet" position="inside">
                 <field name="t4_is_gift" invisible="1"/>
                 <field name="t4_order_completed" invisible="1"/>
+                <field name="t4_can_handle_order" invisible="1"/>
             </xpath>
             <xpath expr="//header" position="inside">
                 <button name="action_t4_mark_order_handled" type="object"
                         string="Marcar pedido como atendido"
-                        groups="web_taller4.group_t4_store_team"
-                        attrs="{'invisible': ['|', '|',
+                        groups="sales_team.group_sale_salesman"
+                        attrs="{'invisible': ['|', '|', '|',
+                            ('t4_can_handle_order', '=', False),
                             ('t4_order_completed', '=', False),
                             ('t4_order_handled', '=', True),
                             ('state', 'not in', ['sent', 'sale', 'done'])]}"/>

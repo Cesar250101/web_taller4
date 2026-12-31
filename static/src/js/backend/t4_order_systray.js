@@ -9,8 +9,9 @@ import { Component, onMounted, onWillUnmount, useState } from "@odoo/owl";
 const POLL_MS = 30000;
 
 /**
- * Aviso de pedidos web pendientes. El servidor responde False a quien no
- * es del equipo de tienda: en ese caso no se muestra nada ni se vuelve a consultar.
+ * Aviso de pedidos web pendientes. El servidor responde False a quien no es miembro
+ * ni responsable de un equipo de ventas con el aviso: en ese caso no se muestra nada
+ * ni se vuelve a consultar.
  */
 export class T4OrderSystray extends Component {
     setup() {

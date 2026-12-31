@@ -1,6 +1,7 @@
 import runpy
 from unittest.mock import patch
 
+from odoo.exceptions import AccessError
 from odoo.modules.module import get_module_resource
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
@@ -18,25 +19,18 @@ class TestOrderAlert(TransactionCase):
         cls.website_taller4 = Website.search([('name', '=', 'Taller4')], limit=1) \
             or Website.create({'name': 'Taller4'})
         cls.website_other = Website.create({'name': 'T4 Other Site'})
-        cls.group = cls.env.ref('web_taller4.group_t4_store_team')
-        Users = cls.env['res.users'].with_context(no_reset_password=True)
-        cls.store_user = Users.create({
-            'name': 'T4 Store Member', 'login': 't4_store_member',
-            'email': 'store.member@example.com',
-            'company_id': cls.website_taller4.company_id.id,
-            'company_ids': [(6, 0, cls.website_taller4.company_id.ids)],
-            'groups_id': [(6, 0, [cls.env.ref('base.group_user').id, cls.group.id])],
-        })
-        cls.other_user = Users.create({
-            'name': 'T4 Outsider', 'login': 't4_outsider',
-            'email': 'outsider@example.com',
-            'groups_id': [(6, 0, [
-                cls.env.ref('base.group_user').id,
-                cls.env.ref('sales_team.group_sale_salesman_all_leads').id,
-            ])],
-        })
-        # Solo el usuario de la prueba integra el equipo.
-        cls.group.write({'users': [(6, 0, [cls.store_user.id])]})
+        cls.company = cls.website_taller4.company_id
+        salesman = 'sales_team.group_sale_salesman_all_leads'
+        # Solo los equipos de la prueba quedan marcados.
+        cls.env['crm.team'].search([]).write({'t4_notify_orders': False})
+        cls.store_user = cls._user('t4_store_member', salesman)
+        cls.leader = cls._user('t4_store_leader', salesman)
+        cls.second_member = cls._user('t4_second_member', salesman)
+        cls.other_user = cls._user('t4_outsider', salesman)
+        cls.team = cls._team('T4 Tienda', True, cls.leader, cls.store_user)
+        # El responsable de este equipo ya es miembro del anterior.
+        cls.second_team = cls._team('T4 Bodega', True, cls.store_user, cls.second_member)
+        cls.unchecked_team = cls._team('T4 Sin aviso', False, None, cls.other_user)
         cls.customer = cls.env['res.partner'].create({
             'name': 'T4 Cliente <script>alert(1)</script>',
             'phone': '+56 9 2222 2222',
@@ -44,6 +38,25 @@ class TestOrderAlert(TransactionCase):
         })
         cls.product = cls.env['product.product'].create({
             'name': 'T4 Alert Product <b>x</b>', 'type': 'consu', 'list_price': 1000,
+        })
+
+    @classmethod
+    def _user(cls, login, group=None, **values):
+        groups = [cls.env.ref('base.group_user').id]
+        if group:
+            groups.append(cls.env.ref(group).id)
+        return cls.env['res.users'].with_context(no_reset_password=True).create(dict({
+            'name': login, 'login': login, 'email': '%s@example.com' % login,
+            'company_id': cls.company.id, 'company_ids': [(6, 0, cls.company.ids)],
+            'groups_id': [(6, 0, groups)],
+        }, **values))
+
+    @classmethod
+    def _team(cls, name, notify, leader, members):
+        return cls.env['crm.team'].create({
+            'name': name, 'company_id': False, 't4_notify_orders': notify,
+            'user_id': leader.id if leader else False,
+            'member_ids': [(6, 0, members.ids)],
         })
 
     def _order(self, method='shipping', website=None):
@@ -71,7 +84,7 @@ class TestOrderAlert(TransactionCase):
     def _mails(self, order):
         return self.env['mail.mail'].sudo().search([
             ('model', '=', 'sale.order'), ('res_id', '=', order.id),
-            ('recipient_ids', 'in', self.store_user.partner_id.ids),
+            ('subject', '=', 'Nuevo pedido web: %s' % order.name),
         ])
 
     def _pending(self):
@@ -81,9 +94,58 @@ class TestOrderAlert(TransactionCase):
     def _count(self, user=None):
         return self.env['sale.order'].with_user(user or self.store_user).t4_pending_order_count()
 
-    def test_group_can_see_all_orders(self):
-        self.assertIn(
-            self.env.ref('sales_team.group_sale_salesman_all_leads'), self.group.implied_ids)
+    def _recipients(self):
+        order = self._order()
+        order.action_confirm()
+        return self._mails(order).recipient_ids
+
+    def test_recipients_are_members_and_leaders_of_checked_teams(self):
+        expected = (self.store_user | self.leader | self.second_member).partner_id
+        order = self._order()
+        # El equipo asignado al pedido no limita los destinatarios.
+        order.team_id = self.unchecked_team
+        order.action_confirm()
+        recipients = self._mails(order).recipient_ids
+        self.assertEqual(recipients.sorted('id'), expected.sorted('id'))
+
+    def test_recipients_need_email_active_user_and_order_company(self):
+        Company = self.env['res.company']
+        other_company = Company.search([('id', '!=', self.company.id)], limit=1) \
+            or Company.create({'name': 'T4 Otra compañía'})
+        self.leader.partner_id.email = False
+        self.second_member.write({
+            'company_id': other_company.id, 'company_ids': [(6, 0, other_company.ids)]})
+        self.assertEqual(self._recipients(), self.store_user.partner_id)
+
+    def test_archived_user_and_archived_team_are_excluded(self):
+        self.second_team.active = False
+        self.leader.active = False
+        self.assertEqual(self._recipients(), self.store_user.partner_id)
+
+    def test_no_checked_team_logs_warning_and_stays_pending(self):
+        (self.team | self.second_team).t4_notify_orders = False
+        order = self._order()
+        with self.assertLogs('odoo.addons.web_taller4.models.sale_order', 'WARNING'):
+            order.action_confirm()
+        self.assertIn(order.state, ('sale', 'done'))
+        self.assertIn(order, self._pending())
+        self.assertFalse(self._mails(order))
+
+    def test_replaced_group_is_gone(self):
+        self.assertFalse(self.env.ref(
+            'web_taller4.group_t4_store_team', raise_if_not_found=False))
+
+    def test_team_views_show_the_check(self):
+        for view_type in ('form', 'tree'):
+            arch = self.env['crm.team'].get_view(view_type=view_type)['arch']
+            self.assertIn('t4_notify_orders', arch)
+
+    def test_only_sales_managers_edit_the_check(self):
+        manager = self._user('t4_sales_manager', 'sales_team.group_sale_manager')
+        self.team.with_user(manager).t4_notify_orders = False
+        self.assertFalse(self.team.t4_notify_orders)
+        with self.assertRaises(AccessError):
+            self.team.with_user(self.other_user).t4_notify_orders = True
 
     def test_draft_cart_has_no_alert(self):
         order = self._order()
@@ -98,7 +160,7 @@ class TestOrderAlert(TransactionCase):
             mail = self._mails(order)
             self.assertEqual(len(mail), 1)
             self.assertEqual(mail.state, 'outgoing')
-            self.assertEqual(mail.recipient_ids, self.store_user.partner_id)
+            self.assertIn(self.store_user.partner_id, mail.recipient_ids)
             self.assertIn(order.name, mail.subject)
             body = str(mail.body_html)
             for expected in (order.name, label, 'Confirmado', 'T4 Cliente', '+56 9 2222 2222',
@@ -169,14 +231,6 @@ class TestOrderAlert(TransactionCase):
         order.action_confirm()
         self.assertEqual(len(self._mails(order)), 1)
 
-    def test_no_recipient_logs_warning_and_stays_pending(self):
-        self.group.write({'users': [(5, 0, 0)]})
-        order = self._order()
-        with self.assertLogs('odoo.addons.web_taller4.models.sale_order', 'WARNING'):
-            order.action_confirm()
-        self.assertIn(order.state, ('sale', 'done'))
-        self.assertIn(order, self._pending())
-
     def test_mail_failure_does_not_block_checkout(self):
         confirmed = self._order()
         sent = self._order()
@@ -210,9 +264,27 @@ class TestOrderAlert(TransactionCase):
         order._action_cancel()
         self.assertNotIn(order, self._pending())
 
-    def test_count_is_false_for_non_members(self):
+    def test_count_is_for_members_and_leaders_of_checked_teams(self):
         self._order().action_confirm()
+        for user in (self.store_user, self.leader, self.second_member):
+            self.assertGreaterEqual(self._count(user), 1)
         self.assertIs(self._count(self.other_user), False)
+
+    def test_count_is_false_for_a_member_without_sales_access(self):
+        clerk = self._user('t4_clerk')
+        self.unchecked_team.write({'t4_notify_orders': True, 'member_ids': [(4, clerk.id)]})
+        self.assertIs(self._count(clerk), False)
+
+    def test_only_members_or_leaders_mark_as_handled(self):
+        order = self._order()
+        order.action_confirm()
+        self.assertFalse(order.with_user(self.other_user).t4_can_handle_order)
+        with self.assertRaises(AccessError):
+            order.with_user(self.other_user).action_t4_mark_order_handled()
+        self.assertFalse(order.t4_order_handled)
+        self.assertTrue(order.with_user(self.leader).t4_can_handle_order)
+        order.with_user(self.leader).action_t4_mark_order_handled()
+        self.assertTrue(order.t4_order_handled)
 
     def test_count_respects_record_rules(self):
         order = self._order()

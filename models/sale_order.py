@@ -1,6 +1,7 @@
 import logging
 
 from odoo import api, fields, models
+from odoo.exceptions import AccessError
 
 _logger = logging.getLogger(__name__)
 
@@ -50,6 +51,11 @@ class SaleOrder(models.Model):
         copy=False,
         readonly=True,
     )
+    t4_can_handle_order = fields.Boolean(compute='_compute_t4_can_handle_order')
+
+    @api.depends_context('uid')
+    def _compute_t4_can_handle_order(self):
+        self.t4_can_handle_order = self.env.user in self.env['crm.team']._t4_order_alert_users()
 
     @api.depends('t4_delivery_method')
     def _compute_t4_delivery_label(self):
@@ -86,22 +92,22 @@ class SaleOrder(models.Model):
             order._t4_queue_order_alert()
 
     def _t4_queue_order_alert(self):
-        """Encola el aviso al equipo de tienda, una sola vez por pedido."""
+        """Encola el aviso a los equipos marcados, una sola vez por pedido."""
         self.ensure_one()
         if self.t4_order_alert_sent:
             return
         try:
             with self.env.cr.savepoint():
                 order = self.sudo()
-                team = self.env.ref('web_taller4.group_t4_store_team').sudo()
                 # Solo quienes pueden abrir pedidos de la compañía del pedido.
-                partners = team.users.filtered(
+                partners = self.env['crm.team']._t4_order_alert_users().filtered(
                     lambda user: order.company_id in user.company_ids and user.email
                 ).partner_id
                 if not partners:
                     _logger.warning(
-                        'Pedido web %s: el equipo de tienda no tiene usuarios con correo '
-                        'en su compañía; no se envía el aviso.', order.name)
+                        'Pedido web %s: ningún equipo de ventas con "Notificar nuevos '
+                        'pedidos por correo" tiene miembros o responsable con correo en su '
+                        'compañía; no se envía el aviso.', order.name)
                     return
                 template = self.env.ref('web_taller4.mail_template_t4_order_alert').sudo()
                 template.send_mail(order.id, email_values={
@@ -123,13 +129,18 @@ class SaleOrder(models.Model):
         return '%s/web#id=%s&model=sale.order&view_type=form' % (base_url, self.id)
 
     def action_t4_mark_order_handled(self):
+        if not self.env.su and self.env.user not in self.env['crm.team']._t4_order_alert_users():
+            raise AccessError(
+                'Solo los miembros o responsables de un equipo de ventas que recibe los '
+                'pedidos pueden marcarlos como atendidos.')
         self.write({'t4_order_handled': True})
         return True
 
     @api.model
     def t4_pending_order_count(self):
-        """Pedidos pendientes que ve el usuario; False si no es del equipo."""
-        if not self.env.user.has_group('web_taller4.group_t4_store_team'):
+        """Pedidos pendientes que ve el usuario; False si no le corresponde el aviso."""
+        if self.env.user not in self.env['crm.team']._t4_order_alert_users() \
+                or not self.check_access_rights('read', raise_exception=False):
             return False
         return self.search_count(T4_PENDING_DOMAIN)
 
